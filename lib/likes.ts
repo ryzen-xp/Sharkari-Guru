@@ -4,8 +4,9 @@ import { dummyLikeCount } from "@/lib/likes-count";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 const KEY = "sharkari-liked-ids";
+const EMPTY_IDS: string[] = [];
 const listeners = new Set<() => void>();
-let ids: string[] = [];
+let ids: string[] = EMPTY_IDS;
 let didRead = false;
 
 function emit() {
@@ -15,11 +16,13 @@ function emit() {
 function read(): string[] {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return [];
+    if (!raw) return EMPTY_IDS;
     const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+    if (!Array.isArray(parsed)) return EMPTY_IDS;
+    const next = parsed.filter((x): x is string => typeof x === "string");
+    return next.length === 0 ? EMPTY_IDS : next;
   } catch {
-    return [];
+    return EMPTY_IDS;
   }
 }
 
@@ -37,6 +40,10 @@ function snapshot() {
   return ids;
 }
 
+function getServerSnapshot() {
+  return EMPTY_IDS;
+}
+
 function write(next: string[]) {
   ids = next;
   try {
@@ -48,7 +55,7 @@ function write(next: string[]) {
 }
 
 export function useLikes() {
-  const likedIds = useSyncExternalStore(subscribe, snapshot, () => [] as string[]);
+  const likedIds = useSyncExternalStore(subscribe, snapshot, getServerSnapshot);
 
   const isLiked = useCallback((id: string) => likedIds.includes(id), [likedIds]);
 
