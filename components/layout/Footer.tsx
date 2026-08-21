@@ -9,8 +9,8 @@ import Link from "next/link";
 export function Footer() {
   const { t } = useApp();
   return (
-    <footer className="mt-16 border-t border-navy-100 bg-navy-900 text-navy-100 dark:border-navy-800">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+    <footer className="mt-10 border-t border-navy-100 bg-navy-900 text-navy-100 sm:mt-16 dark:border-navy-800">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="inline-block rounded-2xl bg-white/95 p-2">
             <Logo />
@@ -88,7 +88,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-navy-300">
+      <div className="border-t border-white/10 px-4 py-4 text-center text-xs leading-5 text-navy-300">
         © {new Date().getFullYear()} Sharkari Guru · {t("weDontConduct")}
       </div>
     </footer>

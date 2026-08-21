@@ -11,8 +11,8 @@ export default function ExpertsPage() {
   const [sent, setSent] = useState(false);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-2xl font-bold text-navy-900 dark:text-white">{t("expertsTitle")}</h1>
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+      <h1 className="text-xl font-bold text-navy-900 sm:text-2xl dark:text-white">{t("expertsTitle")}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-navy-600 dark:text-navy-200">
         {t("expertsIntro")}
       </p>
@@ -54,7 +54,7 @@ export default function ExpertsPage() {
             </div>
             <Link
               href={`/experts/hire?expert=${ex.id}`}
-              className="mt-4 inline-flex rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white dark:bg-saffron-500 dark:text-navy-950"
+              className="mt-4 inline-flex min-h-11 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white dark:bg-saffron-500 dark:text-navy-950"
             >
               {t("requestHelp")}
             </Link>

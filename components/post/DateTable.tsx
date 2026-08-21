@@ -11,7 +11,7 @@ export function DetailSection({
 }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-navy-100 dark:border-navy-800">
-      <h2 className="bg-navy-900 px-4 py-2.5 text-sm font-bold tracking-wide text-white dark:bg-navy-800">
+      <h2 className="bg-navy-900 px-3 py-2.5 text-sm font-bold tracking-wide text-white sm:px-4 dark:bg-navy-800">
         {title}
       </h2>
       <div className="bg-white dark:bg-navy-900">{children}</div>
@@ -30,13 +30,13 @@ export function DetailTable({
         {rows.map((row) => (
           <tr
             key={row.label}
-            className="border-b border-navy-100 last:border-0 dark:border-navy-800"
+            className="flex flex-col border-b border-navy-100 last:border-0 sm:table-row dark:border-navy-800"
           >
-            <th className="w-[42%] bg-navy-50 px-4 py-2.5 text-left font-medium text-navy-700 dark:bg-navy-800 dark:text-navy-100">
+            <th className="w-full break-words bg-navy-50 px-3 py-2 text-left font-medium text-navy-700 sm:w-[42%] sm:px-4 sm:py-2.5 dark:bg-navy-800 dark:text-navy-100">
               {row.label}
             </th>
             <td
-              className={`px-4 py-2.5 font-semibold ${
+              className={`w-full break-words px-3 py-2 font-semibold sm:px-4 sm:py-2.5 ${
                 row.highlight
                   ? "text-saffron-600 dark:text-saffron-400"
                   : "text-navy-900 dark:text-white"
@@ -71,7 +71,9 @@ export function ShortDetails({
 }) {
   return (
     <div className="space-y-5">
-      <h2 className="text-center text-base font-bold text-navy-900 dark:text-white">{title}</h2>
+      <h2 className="break-words text-center text-sm font-bold text-navy-900 sm:text-base dark:text-white">
+        {title}
+      </h2>
       <DetailSection title={labels.dates}>
         <DetailTable rows={model.timeline} />
       </DetailSection>

@@ -19,12 +19,12 @@ export function ImportantLinks({
           {links.map((link) => (
             <tr
               key={`${link.label}-${link.href}`}
-              className="border-b border-navy-100 last:border-0 dark:border-navy-800"
+              className="flex flex-col border-b border-navy-100 last:border-0 sm:table-row dark:border-navy-800"
             >
-              <th className="w-[55%] bg-navy-50 px-4 py-2.5 text-left font-medium text-navy-800 dark:bg-navy-800 dark:text-navy-50">
+              <th className="w-full break-words bg-navy-50 px-3 py-2 text-left font-medium text-navy-800 sm:w-[55%] sm:px-4 sm:py-2.5 dark:bg-navy-800 dark:text-navy-50">
                 {link.label}
               </th>
-              <td className="px-4 py-2.5">
+              <td className="px-3 py-2 sm:px-4 sm:py-2.5">
                 <a
                   href={link.href}
                   target="_blank"

@@ -49,25 +49,25 @@ export function Pagination({
 
   return (
     <nav className="mt-8 flex flex-col items-center gap-3" aria-label={t("page")}>
-      <p className="text-sm text-navy-600 dark:text-navy-200">
+      <p className="text-center text-xs text-navy-600 sm:text-sm dark:text-navy-200">
         {t("showing")} {from}–{to} {t("of")} {total} · {t("page")} {page} {t("of")} {totalPages}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-1">
         <Link
           href={href(prev)}
           aria-disabled={page <= 1}
-          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium ${
+          className={`inline-flex min-h-10 items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium ${
             page <= 1
               ? "pointer-events-none border-navy-100 text-navy-300 dark:border-navy-800"
               : "border-navy-200 text-navy-800 hover:border-saffron-400 dark:border-navy-600 dark:text-navy-50"
           }`}
         >
           <ChevronIcon size={14} className="rotate-180" />
-          {t("previous")}
+          <span className="hidden sm:inline">{t("previous")}</span>
         </Link>
         {pageList(page, totalPages).map((item, i) =>
           item === "gap" ? (
-            <span key={`g-${i}`} className="px-1 text-navy-400">
+            <span key={`g-${i}`} className="hidden px-1 text-navy-400 sm:inline">
               …
             </span>
           ) : (
@@ -75,10 +75,10 @@ export function Pagination({
               key={item}
               href={href(item)}
               aria-current={item === page ? "page" : undefined}
-              className={`inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 text-sm font-semibold ${
+              className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full px-2 text-sm font-semibold ${
                 item === page
                   ? "bg-navy-900 text-white dark:bg-saffron-500 dark:text-navy-950"
-                  : "border border-navy-200 text-navy-800 hover:border-saffron-400 dark:border-navy-600 dark:text-navy-50"
+                  : "hidden border border-navy-200 text-navy-800 hover:border-saffron-400 sm:inline-flex dark:border-navy-600 dark:text-navy-50"
               }`}
             >
               {item}
@@ -88,13 +88,13 @@ export function Pagination({
         <Link
           href={href(nxt)}
           aria-disabled={page >= totalPages}
-          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium ${
+          className={`inline-flex min-h-10 items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium ${
             page >= totalPages
               ? "pointer-events-none border-navy-100 text-navy-300 dark:border-navy-800"
               : "border-navy-200 text-navy-800 hover:border-saffron-400 dark:border-navy-600 dark:text-navy-50"
           }`}
         >
-          {t("next")}
+          <span className="hidden sm:inline">{t("next")}</span>
           <ChevronIcon size={14} />
         </Link>
       </div>

@@ -51,20 +51,20 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
   const meta = CATEGORY_META[post.category];
 
   return (
-    <article className="group relative rounded-2xl border border-navy-100 bg-white p-4 shadow-sm transition hover:border-saffron-300 hover:shadow-md dark:border-navy-800 dark:bg-navy-900 dark:hover:border-saffron-500/50">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+    <article className="group relative min-w-0 overflow-hidden rounded-2xl border border-navy-100 bg-white p-3.5 shadow-sm transition hover:border-saffron-300 hover:shadow-md sm:p-4 dark:border-navy-800 dark:bg-navy-900 dark:hover:border-saffron-500/50">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${meta.accent}`}>
             {t(meta.labelKey)}
           </span>
           <StatusChip post={post} />
         </div>
-        <div className="relative z-10 flex items-center gap-1.5">
+        <div className="relative z-10 flex shrink-0 items-center gap-1">
           <LikeButton id={post.id} />
           <SaveButton id={post.id} compact />
         </div>
       </div>
-      <h3 className={`mt-3 font-semibold leading-snug text-navy-900 dark:text-white ${compact ? "text-sm" : "text-base"}`}>
+      <h3 className={`mt-3 min-w-0 break-words font-semibold leading-snug text-navy-900 dark:text-white ${compact ? "text-sm" : "text-base"}`}>
         <Link href={href} className="after:absolute after:inset-0 after:z-0">
           {title}
         </Link>

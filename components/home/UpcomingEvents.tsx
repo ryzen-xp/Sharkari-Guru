@@ -50,11 +50,11 @@ export function UpcomingEvents({
                     {formatDate(e.iso, lang).split(" ")[1]}
                   </span>
                 </span>
-                <span>
+                <span className="min-w-0">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-navy-500">
                     {t(KIND_KEY[e.kind])}
                   </span>
-                  <span className="mt-0.5 block text-sm font-medium leading-snug text-navy-900 dark:text-white">
+                  <span className="mt-0.5 block min-w-0 break-words text-sm font-medium leading-snug text-navy-900 dark:text-white">
                     {title}
                   </span>
                 </span>

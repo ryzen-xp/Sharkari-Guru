@@ -11,11 +11,11 @@ export function UrgentTicker({ posts }: { posts: Post[] }) {
   const items = [...posts, ...posts];
   return (
     <div className="border-y border-saffron-100 bg-saffron-50 dark:border-saffron-500/20 dark:bg-saffron-500/10">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
-        <span className="shrink-0 rounded-full bg-saffron-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+      <div className="mx-auto flex max-w-6xl min-w-0 items-center gap-2 px-3 py-2 sm:gap-4 sm:px-4 sm:py-2.5">
+        <span className="shrink-0 rounded-full bg-saffron-500 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white sm:px-2.5 sm:text-[11px]">
           {t("urgentUpdates")}
         </span>
-        <div className="overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-hidden">
           <div className="animate-marquee flex w-max gap-8">
             {items.map((post, i) => {
               const title = lang === "hi" ? post.titleHi : post.titleEn;

@@ -31,7 +31,9 @@ export function PostList({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <div key={post.id} className="min-w-0">
+          <PostCard post={post} />
+        </div>
       ))}
     </div>
   );

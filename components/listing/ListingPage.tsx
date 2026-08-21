@@ -33,8 +33,8 @@ export function ListingPage({
 }) {
   const { t } = useApp();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold tracking-tight text-navy-900 dark:text-white">
+    <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl dark:text-white">
         {t(titleKey)}
       </h1>
       <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">

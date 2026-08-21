@@ -32,13 +32,13 @@ export default function ProfilePage() {
       <div className="mt-3">
         <DummyBanner />
       </div>
-      <div className="mt-6 flex items-center gap-4 rounded-2xl border border-navy-100 bg-white p-4 dark:border-navy-800 dark:bg-navy-900">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-xl font-bold text-white dark:bg-saffron-500 dark:text-navy-950">
+      <div className="mt-6 flex min-w-0 items-center gap-4 rounded-2xl border border-navy-100 bg-white p-4 dark:border-navy-800 dark:bg-navy-900">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xl font-bold text-white dark:bg-saffron-500 dark:text-navy-950">
           {user.name.slice(0, 1)}
         </span>
-        <div>
+        <div className="min-w-0">
           <p className="font-semibold text-navy-900 dark:text-white">{user.name}</p>
-          <p className="text-sm text-navy-600 dark:text-navy-200">{user.email}</p>
+          <p className="break-all text-sm text-navy-600 dark:text-navy-200">{user.email}</p>
           <p className="mt-1 text-xs text-navy-500">
             {t("signedInAs")} {user.provider} · {t("dummyAccount")}
           </p>

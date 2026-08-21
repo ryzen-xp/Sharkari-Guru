@@ -8,8 +8,8 @@ export default function ContactPage() {
   const [sent, setSent] = useState(false);
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-12">
-      <h1 className="text-3xl font-bold text-navy-900 dark:text-white">{t("contact")}</h1>
+    <div className="mx-auto max-w-lg px-4 py-8 sm:py-12">
+      <h1 className="text-2xl font-bold text-navy-900 sm:text-3xl dark:text-white">{t("contact")}</h1>
       <p className="mt-3 text-sm leading-7 text-navy-700 dark:text-navy-200">{t("contactIntro")}</p>
       {sent ? (
         <p className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">
@@ -28,7 +28,7 @@ export default function ContactPage() {
             <input
               required
               name="name"
-              className="mt-1 w-full rounded-xl border border-navy-200 bg-white px-3 py-2 dark:border-navy-700 dark:bg-navy-900"
+              className="mt-1 min-h-11 w-full rounded-xl border border-navy-200 bg-white px-3 py-2.5 dark:border-navy-700 dark:bg-navy-900"
             />
           </label>
           <label className="block text-sm font-medium">
@@ -37,7 +37,7 @@ export default function ContactPage() {
               required
               type="email"
               name="email"
-              className="mt-1 w-full rounded-xl border border-navy-200 bg-white px-3 py-2 dark:border-navy-700 dark:bg-navy-900"
+              className="mt-1 min-h-11 w-full rounded-xl border border-navy-200 bg-white px-3 py-2.5 dark:border-navy-700 dark:bg-navy-900"
             />
           </label>
           <label className="block text-sm font-medium">
@@ -46,7 +46,7 @@ export default function ContactPage() {
               required
               name="message"
               rows={5}
-              className="mt-1 w-full rounded-xl border border-navy-200 bg-white px-3 py-2 dark:border-navy-700 dark:bg-navy-900"
+              className="mt-1 min-h-11 w-full rounded-xl border border-navy-200 bg-white px-3 py-2.5 dark:border-navy-700 dark:bg-navy-900"
             />
           </label>
           <button

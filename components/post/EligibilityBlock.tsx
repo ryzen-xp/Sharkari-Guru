@@ -14,7 +14,21 @@ export function EligibilityBlock({
 }) {
   return (
     <DetailSection title={educationLabel}>
-      <div className="overflow-x-auto">
+      <div className="space-y-3 p-3 sm:hidden">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-navy-500">{examLabel}</p>
+          <p className="mt-1 break-words font-medium text-navy-900 dark:text-white">{model.examName}</p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-navy-500">
+            {educationLabel}
+          </p>
+          <p className="mt-1 break-words leading-6 text-navy-700 dark:text-navy-100">
+            {model.education}
+          </p>
+        </div>
+      </div>
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-navy-100 bg-navy-50 text-left dark:border-navy-800 dark:bg-navy-800">

@@ -30,10 +30,10 @@ export function HomeView({
     <>
       <HeroSearch />
       <UrgentTicker posts={urgent} />
-      <div className="mx-auto max-w-6xl space-y-12 px-0 py-10">
+      <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">
         <CategoryGrid />
 
-        <div className="grid gap-4 px-4 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-4 px-4 lg:grid-cols-2">
           <PostColumn titleKey="latestJobs" href="/jobs" posts={jobs} />
           <PostColumn titleKey="latestResults" href="/results" posts={results} />
         </div>
@@ -46,9 +46,9 @@ export function HomeView({
                 {t("viewAll")}
               </Link>
             </div>
-            <div className="scrollbar-thin mt-4 flex gap-3 overflow-x-auto pb-2">
+            <div className="scrollbar-thin mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
               {closingSoon.map((post) => (
-                <div key={post.id} className="w-[min(100%,20rem)] shrink-0">
+                <div key={post.id} className="w-[min(85vw,20rem)] shrink-0 snap-start">
                   <PostCard post={post} compact />
                 </div>
               ))}

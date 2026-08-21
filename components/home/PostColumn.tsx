@@ -17,9 +17,9 @@ export function PostColumn({
 }) {
   const { lang, t } = useApp();
   return (
-    <section className="rounded-2xl border border-navy-100 bg-white p-5 dark:border-navy-800 dark:bg-navy-900">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-navy-900 dark:text-white">{t(titleKey)}</h2>
+    <section className="rounded-2xl border border-navy-100 bg-white p-4 sm:p-5 dark:border-navy-800 dark:bg-navy-900">
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h2 className="min-w-0 text-base font-bold text-navy-900 sm:text-lg dark:text-white">{t(titleKey)}</h2>
         <Link href={href} className="text-sm font-semibold text-saffron-600 hover:underline">
           {t("viewAll")}
         </Link>
@@ -31,7 +31,7 @@ export function PostColumn({
           return (
             <li key={post.id} className="py-3 first:pt-0 last:pb-0">
               <Link href={`/${post.category}/${post.slug}`} className="block hover:text-saffron-600">
-                <p className="text-sm font-medium leading-snug text-navy-900 dark:text-white">
+                <p className="break-words text-sm font-medium leading-snug text-navy-900 dark:text-white">
                   {title}
                 </p>
                 <p className="mt-1 text-xs text-navy-500 dark:text-navy-300">

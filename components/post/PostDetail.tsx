@@ -24,7 +24,7 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
   const d = getDetailModel(post, lang);
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-8">
+    <article className="mx-auto max-w-3xl overflow-x-clip px-3 py-6 sm:px-4 sm:py-8">
       <nav className="text-sm text-navy-600 dark:text-navy-200">
         <Link href="/" className="hover:text-saffron-600">
           {t("home")}
@@ -59,7 +59,7 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
         ) : null}
       </div>
 
-      <h1 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-navy-900 dark:text-white sm:text-3xl">
+      <h1 className="mt-3 text-xl font-bold leading-snug tracking-tight text-navy-900 break-words dark:text-white sm:text-3xl">
         {title}
       </h1>
       <p className="mt-2 text-sm text-navy-600 dark:text-navy-200">
@@ -108,14 +108,14 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
           href={post.officialUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-saffron-500 px-5 py-3.5 text-center text-sm font-bold text-white shadow-sm hover:bg-saffron-600 sm:flex-none"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-saffron-500 px-5 py-3.5 text-center text-sm font-bold text-white shadow-sm hover:bg-saffron-600 sm:flex-none"
         >
           {t(meta.ctaKey)}
           <ExternalIcon size={16} />
         </a>
         <Link
           href={`/experts/hire?post=${encodeURIComponent(post.slug)}&category=${post.category}`}
-          className="inline-flex flex-1 items-center justify-center rounded-2xl border-2 border-navy-800 px-5 py-3.5 text-center text-sm font-bold text-navy-900 hover:bg-navy-50 dark:border-saffron-400 dark:text-white dark:hover:bg-navy-800 sm:flex-none"
+          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border-2 border-navy-800 px-5 py-3.5 text-center text-sm font-bold text-navy-900 hover:bg-navy-50 dark:border-saffron-400 dark:text-white dark:hover:bg-navy-800 sm:flex-none"
         >
           {t("hireExpert")}
         </Link>

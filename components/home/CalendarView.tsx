@@ -65,45 +65,46 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
   const monthCount = eventIsos.size;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-navy-900 dark:text-white">{t("calendar")}</h1>
+    <div className="mx-auto max-w-6xl px-3 py-6 sm:px-4 sm:py-8">
+      <h1 className="text-xl font-bold text-navy-900 sm:text-2xl dark:text-white">{t("calendar")}</h1>
       <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">
         {t("calendarHint")} · {monthCount} {t("postsThisMonth")}
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-2xl border border-navy-100 bg-white p-4 dark:border-navy-800 dark:bg-navy-900">
-          <div className="mb-4 flex items-center justify-between">
+        <div className="min-w-0 overflow-x-auto rounded-2xl border border-navy-100 bg-white p-3 sm:p-4 dark:border-navy-800 dark:bg-navy-900">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => shift(-1)}
               aria-label={t("prevMonth")}
-              className="rounded-full border border-navy-200 p-2 dark:border-navy-700"
+              className="rounded-full border border-navy-200 p-2.5 dark:border-navy-700"
             >
               <ChevronIcon size={16} className="rotate-180" />
             </button>
-            <p className="font-semibold text-navy-900 dark:text-white">
+            <p className="min-w-0 truncate text-center text-sm font-semibold text-navy-900 sm:text-base dark:text-white">
               {formatMonthYear(year, month, lang)}
             </p>
             <button
               type="button"
               onClick={() => shift(1)}
               aria-label={t("nextMonth")}
-              className="rounded-full border border-navy-200 p-2 dark:border-navy-700"
+              className="rounded-full border border-navy-200 p-2.5 dark:border-navy-700"
             >
               <ChevronIcon size={16} />
             </button>
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-navy-500">
+          <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-medium text-navy-500 sm:gap-1 sm:text-xs">
             {week.map((d) => (
-              <div key={d} className="py-2">
-                {d}
+              <div key={d} className="py-1.5 sm:py-2">
+                <span className="sm:hidden">{d.slice(0, 1)}</span>
+                <span className="hidden sm:inline">{d}</span>
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
             {weeks.flat().map((day, i) => {
-              if (!day) return <div key={`e-${i}`} className="aspect-square" />;
+              if (!day) return <div key={`e-${i}`} className="aspect-square min-h-9" />;
               const iso = toIsoDay(year, month, day);
               const has = eventIsos.has(iso);
               const isToday = iso === todayIso;
@@ -113,7 +114,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
                   key={iso}
                   type="button"
                   onClick={() => setSelected(iso)}
-                  className={`aspect-square rounded-xl text-sm font-medium ${
+                  className={`aspect-square min-h-9 rounded-lg text-xs font-medium sm:rounded-xl sm:text-sm ${
                     isSel
                       ? "bg-navy-900 text-white dark:bg-saffron-500 dark:text-navy-950"
                       : isToday
