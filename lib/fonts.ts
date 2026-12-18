@@ -1,16 +1,19 @@
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./font-assets/Inter-Variable.ttf",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
 
-const noto = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
+const noto = localFont({
+  src: "./font-assets/NotoSansDevanagari-Variable.ttf",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-noto",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export { inter, noto };

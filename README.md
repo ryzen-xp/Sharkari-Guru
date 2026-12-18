@@ -4,17 +4,37 @@ A modern, mobile-first portal for Sarkari jobs, results, admit cards, and exam n
 
 ## Run locally
 
+Use Node.js 22.13 or newer and pnpm 11.9.0. Install pnpm once if needed:
+
 ```bash
-npm install
-npm run dev
+npm install --global pnpm@11.9.0
+```
+
+Then install dependencies and start the app:
+
+```bash
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
-npm run lint
-npm run build
+pnpm lint
+pnpm build
+pnpm start
 ```
+
+Commit `pnpm-lock.yaml` when dependencies change. In CI, use
+`pnpm install --frozen-lockfile` for reproducible installs.
+
+## Deployment URL
+
+Set `SITE_URL` to the full public URL (for example, `https://your-domain.com`)
+in your deployment environment before building. It is used to create absolute
+Open Graph and Twitter image URLs. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL`
+is used automatically when `SITE_URL` is unset. Local development defaults to
+`http://localhost:3000` (or the port in `PORT`).
 
 ## What’s included
 

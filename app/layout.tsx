@@ -17,6 +17,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : `http://localhost:${process.env.PORT || "3000"}`),
+  ),
   title: {
     default: "Sharkari Guru — Sarkari Jobs, Results & Exam Updates",
     template: "%s | Sharkari Guru",
@@ -39,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${noto.variable} h-full antialiased`}
     >
