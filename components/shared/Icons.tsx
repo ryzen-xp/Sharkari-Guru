@@ -227,3 +227,15 @@ export const CATEGORY_ICONS = {
   scholarship: GrantIcon,
   important: AlertIcon,
 } as const;
+
+export function ArrowRightIcon(props: IconProps) {
+  return <Svg {...props}><path d="M4 12h16m-6-6 6 6-6 6" /></Svg>;
+}
+
+export function SparklesIcon(props: IconProps) {
+  return <Svg {...props}><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 3v4m-2-2h4" /></Svg>;
+}
+
+export function LoaderIcon(props: IconProps) {
+  return <Svg {...props}><path d="M21 12a9 9 0 1 1-6-8.5" /></Svg>;
+}

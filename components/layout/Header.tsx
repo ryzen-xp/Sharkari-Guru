@@ -9,13 +9,14 @@ import { MORE_NAV, PRIMARY_NAV } from "@/lib/constants";
 import { useSession } from "@/lib/session";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function Header() {
   const { t, savedIds } = useApp();
   const { user } = useSession();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const moreActive = MORE_NAV.some(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
@@ -32,7 +33,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy-100/80 bg-cream/90 backdrop-blur-md dark:border-navy-800 dark:bg-navy-950/90">
+    <header className="sticky top-0 z-40 border-b border-navy-100/80 bg-white/95 backdrop-blur-xl dark:border-navy-800 dark:bg-navy-950/90">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-saffron-500 focus:px-3 focus:py-2 focus:text-navy-950"
@@ -43,22 +44,23 @@ export function Header() {
         <div className="min-w-0 shrink">
           <Logo compact />
         </div>
-        <nav className="ml-2 hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+        <nav className="ml-2 hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {PRIMARY_NAV.map((item) => (
-            <Link key={item.href} href={item.href} className={navClass(item.href)}>
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined} className={navClass(item.href)}>
               {t(item.labelKey)}
             </Link>
           ))}
-          <div className="relative group">
-            <button type="button" className={navClass(moreActive ? pathname : "")}>
-              {t("more")}
-            </button>
-            <div className="invisible absolute right-0 top-full z-20 min-w-48 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <details className="relative" onKeyDown={(e) => { if (e.key === "Escape") { e.currentTarget.open = false; e.currentTarget.querySelector("summary")?.focus(); } }}>
+            <summary className={`${navClass(moreActive ? pathname : "")} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+              {t("more")} <span aria-hidden="true">⌄</span>
+            </summary>
+            <div className="absolute right-0 top-full z-20 min-w-48 pt-2">
               <div className="rounded-2xl border border-navy-100 bg-white p-2 shadow-lg dark:border-navy-700 dark:bg-navy-900">
                 {MORE_NAV.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
+                    onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open"); }}
                     className="block rounded-xl px-3 py-2 text-sm text-navy-800 hover:bg-navy-50 dark:text-navy-50 dark:hover:bg-navy-800"
                   >
                     {t(item.labelKey)}
@@ -66,7 +68,7 @@ export function Header() {
                 ))}
               </div>
             </div>
-          </div>
+          </details>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
@@ -104,6 +106,7 @@ export function Header() {
           ) : (
             <Link
               href="/login"
+              aria-label={t("login")}
               className="inline-flex h-10 items-center gap-1.5 rounded-full bg-navy-900 px-2.5 text-sm font-semibold text-white sm:px-3 dark:bg-saffron-500 dark:text-navy-950"
             >
               <UserIcon size={16} />
@@ -112,7 +115,9 @@ export function Header() {
           )}
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 lg:hidden dark:border-navy-600"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy-200 xl:hidden dark:border-navy-600"
+            ref={menuButton}
+            aria-controls="mobile-menu"
             aria-expanded={open}
             aria-label="Menu"
             onClick={() => setOpen((v) => !v)}
@@ -122,13 +127,14 @@ export function Header() {
         </div>
       </div>
       {open ? (
-        <div className="max-h-[min(70vh,32rem)] overflow-y-auto border-t border-navy-100 px-3 py-3 lg:hidden dark:border-navy-800">
+        <div id="mobile-menu" onKeyDown={(e) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } }} className="max-h-[min(70vh,32rem)] overflow-y-auto border-t border-navy-100 px-3 py-3 xl:hidden dark:border-navy-800">
           <div className="grid grid-cols-2 gap-2">
             {[...PRIMARY_NAV, ...MORE_NAV].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-xl bg-white px-3 py-3 text-sm font-medium text-navy-800 dark:bg-navy-900 dark:text-navy-50"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`${navClass(item.href)} flex min-h-11 items-center !rounded-xl !px-3 !py-3`}
                 onClick={() => setOpen(false)}
               >
                 {t(item.labelKey)}

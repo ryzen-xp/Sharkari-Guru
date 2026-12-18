@@ -1,5 +1,7 @@
 "use client";
 
+import { useTransition } from "react";
+import { LoaderIcon } from "@/components/shared/Icons";
 import { useApp } from "@/components/providers/AppProvider";
 import { CATEGORY_META, QUALIFICATION_LABEL } from "@/lib/constants";
 import { CATEGORIES, EXAM_BODIES, INDIAN_STATES, QUALIFICATIONS, SORT_OPTIONS } from "@/lib/types";
@@ -44,6 +46,7 @@ export function FilterBar({
   lockedCategory?: Category;
 }) {
   const { t } = useApp();
+  const [pending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -54,7 +57,8 @@ export function FilterBar({
     else next.set(key, value);
     if (key !== "page") next.delete("page");
     const qs = next.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+    if (qs === searchParams.toString()) return;
+    startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
   }
 
   const sort = query.sort ?? "recent";
@@ -76,12 +80,15 @@ export function FilterBar({
 
   return (
     <form
-      className="grid min-w-0 gap-3 rounded-2xl border border-navy-100 bg-white p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4 dark:border-navy-800 dark:bg-navy-900"
+      aria-busy={pending}
+      className="surface grid min-w-0 gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4"
       onSubmit={(e) => e.preventDefault()}
     >
+      <div className="flex min-h-6 items-center justify-between gap-2 sm:col-span-2 lg:col-span-4"><h2 className="text-sm font-semibold">{t("filters")}</h2><span role="status" className="inline-flex items-center gap-2 text-xs text-navy-500 dark:text-navy-200">{pending ? <><LoaderIcon size={14} className="animate-spin" />{t("loading")}</> : null}</span></div>
       <label className="block text-xs font-medium text-navy-600 sm:col-span-2 lg:col-span-4 dark:text-navy-200">
         {t("search")}
         <input
+          key={query.q ?? ""}
           type="search"
           defaultValue={query.q ?? ""}
           placeholder={t("searchPlaceholder")}
@@ -156,6 +163,7 @@ export function FilterBar({
             <button
               key={s}
               type="button"
+              aria-pressed={sort === s}
               onClick={() => update("sort", s === "recent" ? "" : s)}
               className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold ${
                 sort === s
@@ -172,7 +180,7 @@ export function FilterBar({
         <div className="flex items-end sm:col-span-2 lg:col-span-4">
           <button
             type="button"
-            onClick={() => router.push(pathname)}
+            onClick={() => startTransition(() => router.push(pathname, { scroll: false }))}
             className="text-sm font-semibold text-saffron-600 hover:underline"
           >
             {t("clearFilters")}

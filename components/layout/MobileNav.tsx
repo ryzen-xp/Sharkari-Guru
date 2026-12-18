@@ -29,8 +29,9 @@ export function MobileNav() {
             <li key={href} className="min-w-0">
               <Link
                 href={href}
-                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[10px] font-medium leading-tight ${
-                  active ? "text-saffron-600 dark:text-saffron-400" : "text-navy-500 dark:text-navy-200"
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-2 text-[10px] font-medium leading-tight ${
+                  active ? "bg-saffron-50 text-saffron-700 dark:bg-saffron-500/10 dark:text-saffron-400" : "text-navy-500 dark:text-navy-200"
                 }`}
               >
                 <Icon size={20} />

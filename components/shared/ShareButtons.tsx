@@ -2,20 +2,22 @@
 
 import { useApp } from "@/components/providers/AppProvider";
 import { ShareIcon } from "@/components/shared/Icons";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+// Origin is stable for the lifetime of a document. React uses the empty
+// server snapshot during hydration, then reads the browser origin afterward.
+const subscribeToOrigin = () => () => {};
+const getBrowserOrigin = () => window.location.origin;
+const getServerOrigin = () => "";
 
 export function ShareButtons({ title, path }: { title: string; path: string }) {
   const { t } = useApp();
   const [copied, setCopied] = useState(false);
-
-  function fullUrl() {
-    if (typeof window === "undefined") return path;
-    return `${window.location.origin}${path}`;
-  }
+  const origin = useSyncExternalStore(subscribeToOrigin, getBrowserOrigin, getServerOrigin);
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(fullUrl());
+      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -23,7 +25,7 @@ export function ShareButtons({ title, path }: { title: string; path: string }) {
     }
   }
 
-  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${fullUrl()}`)}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${origin}${path}`)}`;
 
   return (
     <div className="flex flex-wrap gap-2">

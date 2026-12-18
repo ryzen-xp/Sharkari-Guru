@@ -1,0 +1,77 @@
+{
+  "yojana": [
+    {
+      "title": "PM Surya Ghar — rooftop solar scheme",
+      "titleHi": "पीएम सूर्य घर — रूफटॉप सोलर योजना",
+      "href": "https://www.pmsuryaghar.gov.in/",
+      "source": "PM Surya Ghar",
+      "detailPath": "/yojana/pm-surya-ghar"
+    },
+    {
+      "title": "PM Vishwakarma — scheme and beneficiary services",
+      "titleHi": "पीएम विश्वकर्मा — योजना और लाभार्थी सेवाएँ",
+      "href": "https://pmvishwakarma.gov.in/",
+      "source": "Ministry of MSME",
+      "detailPath": "/yojana/pm-vishwakarma"
+    },
+    {
+      "title": "PM-KISAN — scheme information",
+      "titleHi": "पीएम-किसान — योजना की जानकारी",
+      "href": "https://ghaziabad.nic.in/en/scheme/pradhan-mantri-kisan-samman-nidhi-yojana/",
+      "source": "Government of Uttar Pradesh",
+      "detailPath": "/yojana/pm-kisan"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Aadhaar — download, updates and online services",
+      "titleHi": "आधार — डाउनलोड, अपडेट और ऑनलाइन सेवाएँ",
+      "href": "https://www.uidai.gov.in/en/aadhaar-online-services",
+      "source": "UIDAI"
+    },
+    {
+      "title": "DigiLocker — access and share digital documents",
+      "titleHi": "डिजिलॉकर — डिजिटल दस्तावेज़ देखें और साझा करें",
+      "href": "https://www.digilocker.gov.in/",
+      "source": "DigiLocker"
+    },
+    {
+      "title": "Voter services — registration and corrections",
+      "titleHi": "मतदाता सेवाएँ — पंजीकरण और सुधार",
+      "href": "https://voters.eci.gov.in/",
+      "source": "Election Commission of India"
+    },
+    {
+      "title": "UMANG — government services in one place",
+      "titleHi": "उमंग — सरकारी सेवाएँ एक जगह",
+      "href": "https://web.umang.gov.in/",
+      "source": "UMANG"
+    }
+  ],
+  "syllabus": [
+    {
+      "title": "CTET 2026 — information bulletin and syllabus",
+      "titleHi": "सीटीईटी 2026 — सूचना पुस्तिका और पाठ्यक्रम",
+      "href": "https://ctet.nic.in/document/ctet-sept-2026-information-bulletin/",
+      "source": "CBSE / CTET"
+    },
+    {
+      "title": "UPSC Civil Services 2026 — exam notice and syllabus",
+      "titleHi": "यूपीएससी सिविल सेवा 2026 — परीक्षा सूचना और पाठ्यक्रम",
+      "href": "https://upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "source": "UPSC"
+    },
+    {
+      "title": "ITI — revised employability skills syllabus",
+      "titleHi": "आईटीआई — संशोधित रोजगार कौशल पाठ्यक्रम",
+      "href": "https://www.dgt.gov.in/hi/node/1347",
+      "source": "Directorate General of Training"
+    },
+    {
+      "title": "Apprenticeship — designated trades and syllabuses",
+      "titleHi": "अप्रेंटिसशिप — निर्धारित ट्रेड और पाठ्यक्रम",
+      "href": "https://dgt.gov.in/en/apprentices-syllabus",
+      "source": "Directorate General of Training"
+    }
+  ]
+}

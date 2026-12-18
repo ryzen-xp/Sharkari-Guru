@@ -8,6 +8,8 @@ import type { Post } from "@/lib/types";
 import Link from "next/link";
 import { CategoryGrid } from "./CategoryGrid";
 import { HeroSearch } from "./HeroSearch";
+import { PortalColumn, type PortalCategory } from "./PortalColumn";
+import portalUpdates from "@/data/home-updates.json";
 import { PostColumn } from "./PostColumn";
 import { UpcomingEvents } from "./UpcomingEvents";
 import { UrgentTicker } from "./UrgentTicker";
@@ -33,9 +35,12 @@ export function HomeView({
       <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">
         <CategoryGrid />
 
-        <div className="grid min-w-0 gap-4 px-4 lg:grid-cols-2">
+        <div className="grid min-w-0 gap-4 px-4 md:grid-cols-2 xl:grid-cols-3">
           <PostColumn titleKey="latestJobs" href="/jobs" posts={jobs} />
           <PostColumn titleKey="latestResults" href="/results" posts={results} />
+          {(["yojana", "admit-card", "answer-key", "admission", "documents", "10th-iti", "syllabus"] satisfies PortalCategory[]).map((category) => (
+            <PortalColumn key={category} category={category} entries={portalUpdates.groups[category]} fetchedAt={portalUpdates.fetchedAt} />
+          ))}
         </div>
 
         {closingSoon.length > 0 ? (
@@ -73,27 +78,6 @@ export function HomeView({
           </div>
         </section>
 
-        <section className="px-4">
-          <h2 className="text-lg font-bold text-navy-900 dark:text-white">{t("howItWorks")}</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {[
-              { n: "1", title: t("step1Title"), body: t("step1Body") },
-              { n: "2", title: t("step2Title"), body: t("step2Body") },
-              { n: "3", title: t("step3Title"), body: t("step3Body") },
-            ].map((s) => (
-              <div
-                key={s.n}
-                className="rounded-2xl border border-navy-100 bg-white p-5 dark:border-navy-800 dark:bg-navy-900"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-saffron-500 text-sm font-bold text-white">
-                  {s.n}
-                </span>
-                <h3 className="mt-3 font-semibold text-navy-900 dark:text-white">{s.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-navy-600 dark:text-navy-200">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
     </>
   );

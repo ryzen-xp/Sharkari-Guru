@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRightIcon, BriefcaseIcon, TrophyIcon } from "@/components/shared/Icons";
+import { UpdateColumn } from "./UpdateColumn";
 import { useApp } from "@/components/providers/AppProvider";
 import { daysUntil, formatDate } from "@/lib/filters";
 import type { MessageKey } from "@/data/i18n";
@@ -17,21 +19,15 @@ export function PostColumn({
 }) {
   const { lang, t } = useApp();
   return (
-    <section className="rounded-2xl border border-navy-100 bg-white p-4 sm:p-5 dark:border-navy-800 dark:bg-navy-900">
-      <div className="flex min-w-0 items-center justify-between gap-3">
-        <h2 className="min-w-0 text-base font-bold text-navy-900 sm:text-lg dark:text-white">{t(titleKey)}</h2>
-        <Link href={href} className="text-sm font-semibold text-saffron-600 hover:underline">
-          {t("viewAll")}
-        </Link>
-      </div>
+    <UpdateColumn titleKey={titleKey} href={href} icon={href === "/jobs" ? <BriefcaseIcon /> : <TrophyIcon />}>
       <ul className="mt-4 divide-y divide-navy-100 dark:divide-navy-800">
         {posts.map((post) => {
           const title = lang === "hi" ? post.titleHi : post.titleEn;
           const left = daysUntil(post.dates.last);
           return (
             <li key={post.id} className="py-3 first:pt-0 last:pb-0">
-              <Link href={`/${post.category}/${post.slug}`} className="block hover:text-saffron-600">
-                <p className="break-words text-sm font-medium leading-snug text-navy-900 dark:text-white">
+              <Link href={`/${post.category}/${post.slug}`} className="group flex items-center gap-3 rounded-xl py-1 transition hover:bg-navy-50/70 dark:hover:bg-navy-800/50">
+                <div className="min-w-0 flex-1"><p className="break-words text-sm font-medium leading-snug text-navy-900 dark:text-white">
                   {title}
                 </p>
                 <p className="mt-1 text-xs text-navy-500 dark:text-navy-300">
@@ -43,12 +39,12 @@ export function PostColumn({
                   {left !== null && left >= 0 && left <= 7
                     ? ` · ${left} ${left === 1 ? t("dayLeft") : t("daysLeft")}`
                     : ""}
-                </p>
+                </p></div><ArrowRightIcon size={16} className="shrink-0 text-navy-400 transition group-hover:translate-x-1 group-hover:text-saffron-600" />
               </Link>
             </li>
           );
         })}
       </ul>
-    </section>
+    </UpdateColumn>
   );
 }

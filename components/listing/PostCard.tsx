@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRightIcon, CATEGORY_ICONS } from "@/components/shared/Icons";
 import { LikeButton } from "@/components/shared/LikeButton";
 import { SaveButton } from "@/components/shared/SaveButton";
 import { useApp } from "@/components/providers/AppProvider";
@@ -49,13 +50,14 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
   const title = lang === "hi" ? post.titleHi : post.titleEn;
   const href = `/${post.category}/${post.slug}`;
   const meta = CATEGORY_META[post.category];
+  const Icon = CATEGORY_ICONS[post.category];
 
   return (
-    <article className="group relative min-w-0 overflow-hidden rounded-2xl border border-navy-100 bg-white p-3.5 shadow-sm transition hover:border-saffron-300 hover:shadow-md sm:p-4 dark:border-navy-800 dark:bg-navy-900 dark:hover:border-saffron-500/50">
+    <article className="surface group relative h-full min-w-0 overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:border-saffron-300 hover:shadow-md sm:p-5 dark:hover:border-saffron-500/50">
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${meta.accent}`}>
-            {t(meta.labelKey)}
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold ${meta.accent}`}>
+            <Icon size={13} />{t(meta.labelKey)}
           </span>
           <StatusChip post={post} />
         </div>
@@ -101,6 +103,7 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
           ) : null}
         </dl>
       ) : null}
+      <div aria-hidden="true" className="mt-4 flex items-center justify-between border-t border-navy-100 pt-3 text-xs font-semibold text-navy-500 dark:border-navy-800 dark:text-navy-200"><span>{t("step2Title")}</span><ArrowRightIcon size={16} className="transition group-hover:translate-x-1 group-hover:text-saffron-600" /></div>
     </article>
   );
 }
