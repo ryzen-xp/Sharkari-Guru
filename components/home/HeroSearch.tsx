@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRightIcon, BookmarkIcon, CalendarIcon, LoaderIcon, SearchIcon, SparklesIcon } from "@/components/shared/Icons";
+import { LoaderIcon, SearchIcon } from "@/components/shared/Icons";
 import { useApp } from "@/components/providers/AppProvider";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 
-export function HeroSearch() {
+export function HeroSearch({ children }: { children?: ReactNode }) {
   const { t } = useApp();
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -20,44 +20,26 @@ export function HeroSearch() {
 
   return (
     <section className="relative text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.55fr_1fr] lg:gap-16 lg:py-20">
-        <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-saffron-300">
-            <SparklesIcon size={15} />{t("heroEyebrow")}
-          </p>
-          <h1 className="mt-6 max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.12] tracking-tight">{t("heroTitle")}</h1>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-navy-200 sm:text-base">{t("heroSubtitle")}</p>
-          <form onSubmit={submit} aria-busy={pending} className="mt-7 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl sm:flex-row">
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:gap-10 sm:px-6 sm:py-14 lg:py-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] xl:gap-12">
+        <div className="min-w-0 max-w-3xl">
+          <h1 className="max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.12] tracking-tight">{t("heroTitle")}</h1>
+          <p className="mt-3 max-w-lg text-sm leading-6 text-navy-200 sm:mt-5 sm:text-base sm:leading-7">{t("heroSubtitle")}</p>
+          <form role="search" onSubmit={submit} aria-busy={pending} className="mt-5 flex min-w-0 items-center gap-1 rounded-2xl border border-white/20 bg-white p-1.5 shadow-lg focus-within:ring-2 focus-within:ring-saffron-400 sm:mt-7 sm:gap-2 sm:p-2">
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">{t("search")}</span>
-              <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-navy-500" />
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPlaceholder")} className="min-h-12 w-full rounded-xl bg-white py-3 pl-10 pr-3 text-sm text-navy-900 placeholder:text-navy-500" />
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("heroSearchPlaceholder")} enterKeyHint="search" className="min-h-11 w-full min-w-0 rounded-xl bg-white px-3 py-2.5 text-base text-navy-900 placeholder:text-navy-500" />
             </label>
-            <button disabled={pending} type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-saffron-600 px-5 text-sm font-semibold text-white transition hover:bg-saffron-700">
+            <button disabled={pending} type="submit" aria-label={pending ? t("loading") : t("searchButton")} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-saffron-600 px-3 text-sm font-semibold text-white transition hover:bg-saffron-700 sm:px-5">
               {pending ? <LoaderIcon size={18} className="animate-spin" /> : <SearchIcon size={18} />}
-              {pending ? t("loading") : t("searchButton")}
+              <span className="hidden sm:inline">{pending ? t("loading") : t("searchButton")}</span>
             </button>
           </form>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 text-xs sm:mt-3">
             <span className="text-navy-200">{t("popularSearches")}:</span>
-            {["SSC", "UPSC", "Railway", "Banking"].map((term) => <Link key={term} href={`/search?q=${term}`} className="rounded-md px-1 py-1 text-white/90 underline decoration-white/25 underline-offset-4 transition hover:text-saffron-300">{term}</Link>)}
+            {["SSC", "UPSC", "Railway", "Banking"].map((term) => <Link key={term} href={`/search?q=${term}`} className="inline-flex min-h-11 items-center rounded-md px-2 text-white/90 underline decoration-white/25 underline-offset-4 transition hover:text-saffron-300">{term}</Link>)}
           </div>
         </div>
-        <aside className="min-w-0 rounded-3xl border border-white/15 bg-white/[0.06] p-5 shadow-2xl backdrop-blur-sm sm:p-6">
-          <span className="mb-5 inline-flex size-11 items-center justify-center rounded-2xl bg-saffron-400/15 text-saffron-300"><SparklesIcon size={23} /></span>
-          <h2 className="text-xl font-semibold tracking-tight">{t("quickAccess")}</h2>
-          <p className="mt-2 text-sm leading-6 text-navy-200">{t("quickAccessHint")}</p>
-          <div className="mt-6 space-y-3">
-            {[{ href: "/calendar", Icon: CalendarIcon, title: t("calendar"), subtitle: t("upcomingEvents") }, { href: "/saved", Icon: BookmarkIcon, title: t("saved"), subtitle: t("noSavedHint") }].map(({ href, Icon, title, subtitle }) => (
-              <Link key={href} href={href} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-navy-900/40 p-4 transition hover:border-white/25 hover:bg-white/10">
-                <Icon size={22} className="shrink-0 text-saffron-300" />
-                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs leading-5 text-navy-200">{subtitle}</span></span>
-                <ArrowRightIcon size={17} className="shrink-0 text-navy-200 transition group-hover:translate-x-1" />
-              </Link>
-            ))}
-          </div>
-          <p className="mt-5 text-xs leading-5 text-navy-200">{t("heroAccent")}</p>
-        </aside>
+        {children}
       </div>
     </section>
   );

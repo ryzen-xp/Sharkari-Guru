@@ -9,17 +9,19 @@ import type { Post } from "@/lib/types";
 import Link from "next/link";
 
 export function PostColumn({
+  id,
   titleKey,
   href,
   posts,
 }: {
+  id?: string;
   titleKey: MessageKey;
   href: string;
   posts: Post[];
 }) {
   const { lang, t } = useApp();
   return (
-    <UpdateColumn titleKey={titleKey} href={href} icon={href === "/jobs" ? <BriefcaseIcon /> : <TrophyIcon />}>
+    <UpdateColumn id={id} titleKey={titleKey} href={href} icon={href === "/jobs" ? <BriefcaseIcon /> : <TrophyIcon />}>
       <ul className="mt-4 divide-y divide-navy-100 dark:divide-navy-800">
         {posts.map((post) => {
           const title = lang === "hi" ? post.titleHi : post.titleEn;

@@ -37,7 +37,6 @@ export function getAnnouncements(posts: Post[], now = new Date()): Announcement[
     items.push({ id: entry.detailPath, titleEn: entry.title, titleHi: entry.titleHi, href: entry.detailPath, badge: "latestYojana" });
   }
   items.push(
-    { id: "calendar", titleEn: "Plan ahead: check upcoming exam dates", titleHi: "तैयारी रखें: आगामी परीक्षाओं की तारीखें देखें", href: "/calendar", badge: "important" },
     { id: "documents", titleEn: "Aadhaar, DigiLocker and essential document services", titleHi: "आधार, डिजिलॉकर और ज़रूरी दस्तावेज़ सेवाएँ", href: "/#updates-documents", badge: "documents" },
     { id: "jobs", titleEn: "Browse job notices by state and qualification", titleHi: "राज्य और योग्यता के अनुसार नौकरी सूचनाएँ देखें", href: "/jobs", badge: "jobs" },
   );

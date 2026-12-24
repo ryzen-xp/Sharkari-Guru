@@ -66,11 +66,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/calendar" className="hover:text-white">
-                {t("calendar")}
-              </Link>
-            </li>
-            <li>
               <Link href="/events" className="hover:text-white">
                 {t("upcomingEvents")}
               </Link>

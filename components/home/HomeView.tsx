@@ -8,6 +8,7 @@ import type { CalendarEvent } from "@/lib/filters";
 import type { Post } from "@/lib/types";
 import Link from "next/link";
 import { CategoryGrid } from "./CategoryGrid";
+import { HeroHighlights } from "./HeroHighlights";
 import { HeroSearch } from "./HeroSearch";
 import { PortalColumn, type PortalCategory } from "./PortalColumn";
 import portalUpdates from "@/data/home-updates.json";
@@ -35,13 +36,15 @@ export function HomeView({
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(58,102,164,0.45),transparent_65%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-64 -z-10 size-[650px] rounded-full border border-white/10 shadow-[0_0_0_70px_rgba(255,255,255,0.025),0_0_0_140px_rgba(255,255,255,0.02)]" />
         <UrgentTicker items={announcements} />
-        <HeroSearch />
+        <HeroSearch>
+          <HeroHighlights jobs={jobs} schemes={portalUpdates.groups.yojana} />
+        </HeroSearch>
       </div>
       <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">
         <CategoryGrid />
 
         <div className="grid min-w-0 gap-4 px-4 md:grid-cols-2 xl:grid-cols-3">
-          <PostColumn titleKey="latestJobs" href="/jobs" posts={jobs} />
+          <PostColumn id="updates-jobs" titleKey="latestJobs" href="/jobs" posts={jobs} />
           <PostColumn titleKey="latestResults" href="/results" posts={results} />
           {(["yojana", "admit-card", "answer-key", "admission", "documents", "10th-iti", "syllabus"] satisfies PortalCategory[]).map((category) => (
             <PortalColumn key={category} category={category} entries={portalUpdates.groups[category]} fetchedAt={portalUpdates.fetchedAt} />

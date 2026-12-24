@@ -89,7 +89,6 @@ export const MORE_NAV: { href: string; labelKey: MessageKey }[] = [
   { href: "/admission", labelKey: "admission" },
   { href: "/scholarship", labelKey: "scholarship" },
   { href: "/important", labelKey: "important" },
-  { href: "/calendar", labelKey: "calendar" },
   { href: "/events", labelKey: "upcomingEvents" },
   { href: "/experts", labelKey: "expertsTitle" },
 ];
