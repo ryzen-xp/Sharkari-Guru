@@ -55,19 +55,13 @@ with eligibility, benefits, documents, fees and application steps; official
 portal links are inside those guides. Other sourced categories still open their
 source pages and do not claim that an application is still open.
 
-Refresh the public Sarkari Result category lists with Python 3:
-
-```sh
-python3 scripts/refresh-home-updates.py
-```
-
-The script validates the source structure and writes `data/home-updates.json`
-atomically. On fetch/parse failure the existing snapshot is retained. Official
-scheme, document, and syllabus resources are curated in
-`data/official-resources.json`; review those links when refreshing. The displayed
-update date records snapshot generation, not a notice's publication date.
-Snapshots are bundled with the app: refresh and rebuild/redeploy to publish new
-entries. No automatic background refresh is configured.
+Homepage links are maintained manually in `data/home-updates.json`. Review the
+source links and update `fetchedAt` when refreshing the snapshot. Official
+scheme, document, and syllabus resources are also curated in
+`data/official-resources.json`; keep the corresponding snapshot entries in sync.
+The displayed update date records snapshot generation, not a notice's publication
+date. Snapshots are bundled with the app: rebuild/redeploy to publish new entries.
+No automatic background refresh is configured.
 
 Yojana guide content and section-level sources are maintained in `data/yojana.ts`.
 Update `reviewedAt` only after checking the cited official guidance. The

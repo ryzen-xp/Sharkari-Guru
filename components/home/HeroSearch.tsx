@@ -19,9 +19,7 @@ export function HeroSearch() {
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(58,102,164,0.45),transparent_65%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-64 -z-10 size-[650px] rounded-full border border-white/10 shadow-[0_0_0_70px_rgba(255,255,255,0.025),0_0_0_140px_rgba(255,255,255,0.02)]" />
+    <section className="relative text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.55fr_1fr] lg:gap-16 lg:py-20">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-saffron-300">

@@ -239,3 +239,15 @@ export function SparklesIcon(props: IconProps) {
 export function LoaderIcon(props: IconProps) {
   return <Svg {...props}><path d="M21 12a9 9 0 1 1-6-8.5" /></Svg>;
 }
+
+export function MegaphoneIcon(props: IconProps) {
+  return <Svg {...props}><path d="m4 9 14-5v16L4 15zM8 16l1 5H5l-1-6M21 9v6" /></Svg>;
+}
+
+export function PauseIcon(props: IconProps) {
+  return <Svg {...props}><path d="M8 5v14M16 5v14" strokeWidth={3} /></Svg>;
+}
+
+export function PlayIcon(props: IconProps) {
+  return <Svg {...props}><path d="m8 4 12 8-12 8z" /></Svg>;
+}

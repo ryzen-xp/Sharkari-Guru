@@ -15,6 +15,8 @@
   --color-navy-200: #b7c9e3;
   --color-navy-100: #d7e3f4;
   --color-navy-50: #eef3fa;
+  --color-saffron-800: #873d10;
+  --color-saffron-200: #fbd2ac;
   --color-saffron-700: #a84d0c;
   --color-saffron-600: #c45e10;
   --color-saffron-500: #e87722;
@@ -118,4 +120,32 @@ body { overflow-wrap: break-word; }
     transition-duration: 0.01ms !important;
   }
   .animate-marquee { animation: none; width: auto; flex-wrap: wrap; }
+}
+
+/* Equal-width copies make the announcement loop seamless. */
+.announcement-viewport { overflow: hidden; }
+.announcement-track { display: flex; width: max-content; animation: marquee 70s linear infinite; }
+.announcement-group { display: flex; flex: none; align-items: center; gap: 1rem; padding-right: 1rem; }
+.announcement-link { white-space: nowrap; }
+.announcement-track[data-paused="true"] { animation-play-state: paused; }
+@keyframes announcement-important-blink {
+  0%, 100% { background-color: #dc2626; }
+  50% { background-color: #991b1b; }
+}
+.announcement-important { animation: announcement-important-blink 1.8s ease-in-out infinite; }
+[data-paused="true"] .announcement-important,
+.announcement-viewport:focus-within .announcement-important { animation-play-state: paused; }
+@media (hover: hover) {
+  .announcement-viewport:hover .announcement-track { animation-play-state: paused; }
+  .announcement-viewport:hover .announcement-important { animation-play-state: paused; }
+}
+/* Keyboard users receive a stable, scrollable list with one set of tab stops. */
+.announcement-viewport:has(:focus-visible) { overflow-x: auto; }
+.announcement-track:has(:focus-visible) { animation: none; transform: none; }
+.announcement-track:has(:focus-visible) .announcement-copy { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .announcement-viewport { overflow-x: auto; }
+  .announcement-track { animation: none; transform: none; }
+  .announcement-copy, .announcement-pause { display: none; }
+  .announcement-important { animation: none; }
 }

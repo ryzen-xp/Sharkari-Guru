@@ -1,5 +1,8 @@
 export const messages = {
   en: {
+    announcementTitle: "Latest & important",
+    pauseAnnouncements: "Pause announcements",
+    resumeAnnouncements: "Resume announcements",
     schemeShortDetails: "Scheme information • Short details",
     schemeName: "Scheme name",
     schemeBeneficiaries: "Beneficiaries",
@@ -249,6 +252,9 @@ export const messages = {
     backendNote: "Dummy UI. Ready to connect Auth.js, email, WhatsApp, and a jobs API later.",
   },
   hi: {
+    announcementTitle: "ताज़ा और महत्वपूर्ण",
+    pauseAnnouncements: "सूचनाएँ रोकें",
+    resumeAnnouncements: "सूचनाएँ चलाएँ",
     schemeShortDetails: "योजना की जानकारी • संक्षिप्त विवरण",
     schemeName: "योजना का नाम",
     schemeBeneficiaries: "लाभार्थी",

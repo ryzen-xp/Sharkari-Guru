@@ -3,6 +3,7 @@
 import { PostCard } from "@/components/listing/PostCard";
 import { useApp } from "@/components/providers/AppProvider";
 import { EXAM_BODY_HREF, FEATURED_BODIES } from "@/lib/constants";
+import type { Announcement } from "@/lib/announcements";
 import type { CalendarEvent } from "@/lib/filters";
 import type { Post } from "@/lib/types";
 import Link from "next/link";
@@ -18,20 +19,24 @@ export function HomeView({
   jobs,
   results,
   closingSoon,
-  urgent,
+  announcements,
   upcoming,
 }: {
   jobs: Post[];
   results: Post[];
   closingSoon: Post[];
-  urgent: Post[];
+  announcements: Announcement[];
   upcoming: CalendarEvent[];
 }) {
   const { t } = useApp();
   return (
     <>
-      <HeroSearch />
-      <UrgentTicker posts={urgent} />
+      <div className="relative isolate overflow-hidden bg-navy-900">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(58,102,164,0.45),transparent_65%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-64 -z-10 size-[650px] rounded-full border border-white/10 shadow-[0_0_0_70px_rgba(255,255,255,0.025),0_0_0_140px_rgba(255,255,255,0.02)]" />
+        <UrgentTicker items={announcements} />
+        <HeroSearch />
+      </div>
       <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">
         <CategoryGrid />
 
