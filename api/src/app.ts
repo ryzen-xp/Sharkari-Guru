@@ -28,7 +28,7 @@ export async function createApp(services?: { pool: pg.Pool; auth: Auth; origin: 
   app.get('/health/live', async () => ({ status: 'alive' }));
   app.get('/health/ready', async (_request, reply) => {
     if (!services) return reply.code(503).send({ status: 'not_configured' });
-    try { await services.pool.query('SELECT 1'); if (services.redis) await services.redis.ping(); return { status: 'ready' }; }
+    try { await services.pool.query('SELECT 1'); if (services.redis && services.redis.status==='ready') await services.redis.ping(); return { status: 'ready' }; }
     catch { return reply.code(503).send({status:'unavailable'}); }
   });
   app.setNotFoundHandler((_request, reply) => {

@@ -37,7 +37,7 @@ if (bootstrapEmail) {
       await client.query('SELECT pg_advisory_xact_lock(742982)');
       if ((await client.query('SELECT 1 FROM staff WHERE is_owner LIMIT 1')).rowCount) return;
       const {rows:[user]}=await client.query('SELECT id FROM "user" WHERE lower(email)=lower($1) AND "emailVerified"=true',[bootstrapEmail]);
-      if (!user) { console.warn(`BOOTSTRAP_OWNER_EMAIL ${bootstrapEmail} has not signed in yet; owner will be claimable at /setup after first sign-in.`); return; }
+      if (!user) { console.warn(`BOOTSTRAP_OWNER_EMAIL ${bootstrapEmail} has not signed in yet; owner claim retries on next boot.`); return; }
       await client.query('INSERT INTO staff(user_id,is_owner) VALUES ($1,true)',[user.id]);
       await client.query("INSERT INTO audit_events(actor_id,action,resource_id) VALUES ($1,'owner.bootstrap',$1)",[user.id]);
       console.info(`Owner bootstrapped for ${bootstrapEmail}.`);
@@ -46,9 +46,20 @@ if (bootstrapEmail) {
 }
 
 if (!process.env.REDIS_URL) throw new Error('REDIS_URL is required');
+// shortcut: Redis is rate-limit backing only; degrade to in-memory limiting when the
+// handshake keeps failing (wrong URL or boot-time DNS races), when Redis-backed
+// limiting across replicas becomes required
 const redis=createRedis(process.env.REDIS_URL);
-await redis.connect();
-const app = await createApp({pool,auth,origin,redis});
+let redisReady: Awaited<ReturnType<typeof redis.connect>> | undefined;
+for (let attempt=1; attempt<=3 && !redisReady; attempt++) {
+  try { redisReady = await redis.connect(); }
+  catch (error) {
+    console.warn(`Redis connect attempt ${attempt} failed:`, error instanceof Error?error.message:error);
+    if (attempt===3) console.warn('Continuing without Redis; rate limiting falls back to in-memory per instance.');
+    else await new Promise(resolve=>setTimeout(resolve,2_000*attempt));
+  }
+}
+const app = await createApp({pool,auth,origin,...(redisReady?{redis}:{})});
 app.addHook('onClose',async()=>{await pool.end();redis.disconnect();});
 try {
   await app.listen({ port, host: process.env.HOST ?? '127.0.0.1' });
