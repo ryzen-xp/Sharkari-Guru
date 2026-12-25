@@ -30,7 +30,10 @@ function subscribe(listener:()=>void) {
 async function signIn(next='/profile') {
   const destination=next.startsWith('/')&&!next.startsWith('//')&&!next.includes('\\') ? next:'/profile';
   const response=await fetch('/api/auth/sign-in/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:'google',callbackURL:destination})});
-  if (!response.ok) throw new Error('Sign-in is unavailable. Please try again later.');
+  if (!response.ok) {
+    const detail=(await response.text().catch(()=>'')).slice(0,200);
+    throw new Error(detail||`Sign-in is unavailable (HTTP ${response.status}).`);
+  }
   const data=await response.json() as {url?:string};
   if (!data.url) throw new Error('Sign-in is unavailable.');
   const url=new URL(data.url,window.location.origin);
