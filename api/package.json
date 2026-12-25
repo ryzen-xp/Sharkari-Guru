@@ -12,15 +12,23 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test test/*.test.mjs",
-    "check": "pnpm typecheck && pnpm build && pnpm test"
+    "check": "pnpm typecheck && pnpm build && pnpm test",
+    "db:migrate": "node --experimental-strip-types src/db/migrate.ts",
+    "db:migrate:auth": "node --experimental-strip-types src/db/migrate-auth.ts",
+    "owner:bootstrap": "node --experimental-strip-types src/db/bootstrap-owner.ts",
+    "worker": "node --experimental-strip-types src/worker.ts"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "typescript": "^5"
   },
   "dependencies": {
     "@fastify/helmet": "13.2.1",
     "@fastify/rate-limit": "11.3.1",
-    "fastify": "5.12.10"
+    "better-auth": "1.7.32",
+    "fastify": "5.12.10",
+    "ioredis": "6.2.0",
+    "pg": "8.23.1"
   }
 }

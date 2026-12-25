@@ -43,3 +43,26 @@ The new API exposes only health routes: no login, staff, upload, database, or co
 CI uses read-only repository permissions, does not deploy, does not use `pull_request_target`, and requires no production secrets. Actions are pinned to resolved commits; checkout credentials are not persisted. Dependency updates must keep those pins maintained.
 
 The API uses Fastify; PostgreSQL, Redis and RBAC are not implemented. No penetration-test or unhackability claim is made. Remaining controls and acceptance tests are listed in the backend plan.
+
+## Implementation progress — 25 December 2026
+
+- [x] Local Docker PostgreSQL and Redis (localhost ports, persistent development volumes).
+- [x] PostgreSQL migration runner with transaction/advisory lock and application schema.
+- [x] Real PostgreSQL tests for migration replay, review separation, concurrent publication and withdrawal.
+- [x] Better Auth PostgreSQL/Google provider integration and explicit auth schema migration command.
+- [x] Published-only list/detail endpoints; account access requires a session.
+- [x] Basic notice create/submit/review/publish/unpublish services with audit/outbox writes in one transaction.
+- [x] Basic scoped permission/delegation evaluator and negative tests.
+- [x] Staff mutations require verified identity, current staff status, per-session MFA verification and origin checks.
+- [x] Owner bootstrap command requires an existing verified account; no public owner signup.
+- [x] Saved-notice account routes use server-derived user identity.
+- [x] Redis-backed API quotas available in the configured server.
+- [ ] Real Google OAuth round trip with project credentials.
+- [ ] End-to-end MFA enrollment/recovery/session renewal acceptance tests.
+- [ ] Complete invitation, role editing/suspension and manager delegation administration.
+- [ ] Complete structured notice fields, draft editing, previews, translations, archive/restore and pagination.
+- [ ] Scheduled publication, robust outbox retries/dead-letter monitoring and shared public cache invalidation.
+- [ ] Media scanning/storage, import adapters and notification delivery.
+- [ ] Wire public Next.js pages and admin UI to the API and remove all demo auth.
+
+The current implementation is a development foundation, not the full production backend. The initial outbox worker only advances a Redis content generation; it does not yet invalidate frontend/CDN caches. Staff assignment currently requires an existing verified account, not a completed invitation delivery workflow. Do not expose the development stack publicly before the remaining acceptance tests and controls pass.
