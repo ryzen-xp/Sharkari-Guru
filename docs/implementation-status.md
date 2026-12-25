@@ -24,7 +24,7 @@ This checklist tracks actual implementation, not proposed capabilities. Checked 
 - [ ] Implement the admin interface and protected content API.
 - [ ] Provision PostgreSQL, implement schema/migrations and test transactions.
 - [ ] Google public sign-in and database sessions; remove demo auth.
-- [ ] Staff invitation-only authentication, MFA and session revocation.
+- [ ] Complete staff invitations and session revocation administration.
 - [ ] Super Admin bootstrap and last-owner protection.
 - [ ] Manager delegation ceilings, custom roles, scoped permissions and negative authorization tests.
 - [ ] CMS editor, revisions, review, publication and scheduling.
@@ -38,11 +38,9 @@ This checklist tracks actual implementation, not proposed capabilities. Checked 
 
 ## Security review of this change
 
-The new API exposes only health routes: no login, staff, upload, database, or content mutation endpoints exist. No credentials or permissive CORS configuration are included. Shared cache is disabled for health responses. The production demo-auth issue in `lib/session.ts` remains a release blocker; this workspace work does not make that authentication secure.
+Protected account, staff and content routes now use PostgreSQL sessions, verified staff identity and scoped authorization. Mutation requests require the configured Origin. Public owner setup is disabled; initial ownership requires the operator CLI. Application MFA is deliberately disabled by owner decision, increasing dependence on Google account security.
 
-CI uses read-only repository permissions, does not deploy, does not use `pull_request_target`, and requires no production secrets. Actions are pinned to resolved commits; checkout credentials are not persisted. Dependency updates must keep those pins maintained.
-
-The API uses Fastify; PostgreSQL, Redis and RBAC are not implemented. No penetration-test or unhackability claim is made. Remaining controls and acceptance tests are listed in the backend plan.
+CI uses read-only permissions and pinned actions, without production secrets or deployment. Integration tests cover review separation, concurrent writes, unauthorized access, scoped draft visibility, soft deletion and revoked staff access. This is not a penetration test or a guarantee against compromise.
 
 ## Implementation progress — 25 December 2026
 
@@ -53,16 +51,29 @@ The API uses Fastify; PostgreSQL, Redis and RBAC are not implemented. No penetra
 - [x] Published-only list/detail endpoints; account access requires a session.
 - [x] Basic notice create/submit/review/publish/unpublish services with audit/outbox writes in one transaction.
 - [x] Basic scoped permission/delegation evaluator and negative tests.
-- [x] Staff mutations require verified identity, current staff status, per-session MFA verification and origin checks.
+- [x] Staff mutations require verified identity, current staff status, scoped permissions and strict origin checks.
 - [x] Owner bootstrap command requires an existing verified account; no public owner signup.
 - [x] Saved-notice account routes use server-derived user identity.
 - [x] Redis-backed API quotas available in the configured server.
 - [ ] Real Google OAuth round trip with project credentials.
-- [ ] End-to-end MFA enrollment/recovery/session renewal acceptance tests.
+- [x] Disable application two-factor authentication at the owner’s request; keep verified Google identity and server-side staff authorization.
 - [ ] Complete invitation, role editing/suspension and manager delegation administration.
 - [ ] Complete structured notice fields, draft editing, previews, translations, archive/restore and pagination.
 - [ ] Scheduled publication, robust outbox retries/dead-letter monitoring and shared public cache invalidation.
 - [ ] Media scanning/storage, import adapters and notification delivery.
-- [ ] Wire public Next.js pages and admin UI to the API and remove all demo auth.
+- [x] Connect login, profile, staff editor and owner team administration to the API.
+- [ ] Wire public Next.js content pages to the API.
 
 The current implementation is a development foundation, not the full production backend. The initial outbox worker only advances a Redis content generation; it does not yet invalidate frontend/CDN caches. Staff assignment currently requires an existing verified account, not a completed invitation delivery workflow. Do not expose the development stack publicly before the remaining acceptance tests and controls pass.
+
+## Staff dashboard and account improvements
+
+- [x] Search and status filters, permission-aware content actions and draft editing.
+- [x] Confirmed soft deletion removes notices from API publication and retains audit/revision history.
+- [x] Owner team management assigns Writer, Reviewer or Content manager roles to existing verified accounts.
+- [x] Google login and profile have loading, error and save feedback; no application MFA challenge.
+- [x] Remove public owner bootstrap and cookie logging; reject account mutations without a matching Origin.
+- [x] Ten backend tests pass against local PostgreSQL/Redis; frontend lint/typecheck and production build pass.
+- [ ] Live Google login and browser-based maintainer acceptance test.
+
+See [staff dashboard guide](staff-dashboard.md) for everyday use and current limitations.

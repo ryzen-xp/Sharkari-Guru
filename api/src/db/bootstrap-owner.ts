@@ -13,5 +13,5 @@ try {
     await client.query('INSERT INTO staff(user_id,is_owner) VALUES ($1,true)',[user.id]);
     await client.query("INSERT INTO audit_events(actor_id,action,resource_id) VALUES ($1,'owner.bootstrap',$1)",[user.id]);
   });
-  console.info('Owner created. Enroll and verify MFA before using staff endpoints.');
+  console.info('Owner created. Sign in with the verified Google account to use staff endpoints.');
 } finally {await pool.end();}

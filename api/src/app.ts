@@ -1,3 +1,4 @@
+import { HttpError } from './policy.ts';
 import type { Redis } from 'ioredis';
 import type pg from 'pg';
 import type { Auth } from './auth.ts';
@@ -34,9 +35,10 @@ export async function createApp(services?: { pool: pg.Pool; auth: Auth; origin: 
     return reply.code(404).send({ error: 'not_found' });
   });
   app.setErrorHandler((error, _request, reply) => {
+    if(error && typeof error==='object' && 'code' in error && error.code==='23505')return reply.code(409).send({error:'An entry with these details already exists.'});
     const code = error instanceof Error && 'statusCode' in error ? error.statusCode : undefined;
     const status = typeof code === 'number' && code >= 400 && code < 500 ? code : 500;
-    return reply.code(status).send({ error: status === 500 ? 'internal_error' : 'invalid_request' });
+    return reply.code(status).send({ error: error instanceof HttpError ? error.message : status === 500 ? 'internal_error' : 'invalid_request' });
   });
   if (services) await registerRoutes(app,services.pool,services.auth,services.origin);
   return app;

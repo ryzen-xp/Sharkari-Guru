@@ -1,3 +1,5 @@
+> **Current implementation override (25 December 2026):** Fastify + Better Auth replace the original Payload/Auth.js design. At the owner’s request, application two-factor authentication is disabled for now; historical MFA requirements below are deferred, not implemented. Verified Google sign-in, active staff status, scoped server permissions and exact-origin mutation checks remain required. Use [implementation status](implementation-status.md), [Fastify decision](fastify-architecture.md) and [staff guide](staff-dashboard.md) for current behavior.
+
 # Sharkari Guru: production backend implementation plan
 
 Architecture update: [Fastify decision](fastify-architecture.md) supersedes all Payload-specific choices, routes, authentication ownership, migration ownership and compatibility gates below. The security and editorial requirements remain applicable.

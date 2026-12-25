@@ -15,13 +15,6 @@ export async function registerRoutes(app: FastifyInstance, pool: pg.Pool, auth: 
         method: request.method, headers,
         ...(request.body === undefined ? {} : { body: JSON.stringify(request.body) }),
       }));
-      if (response.ok && new URL(request.url,origin).pathname === '/api/auth/two-factor/verify-totp') {
-        const result=await response.clone().json() as {token?:string};
-        if (typeof result.token === 'string') await pool.query(`INSERT INTO staff_verifications(session_id,user_id,authz_version)
-          SELECT se.id,s.user_id,s.authz_version FROM session se JOIN staff s ON s.user_id=se."userId"
-          WHERE se.token=$1 AND se."expiresAt">now() AND s.active
-          ON CONFLICT(session_id) DO UPDATE SET verified_at=now(),last_seen_at=now(),authz_version=EXCLUDED.authz_version`,[result.token]);
-      }
       reply.code(response.status);
       response.headers.forEach((value,key) => { if (key !== 'set-cookie') reply.header(key,value); });
       const cookies = response.headers.getSetCookie();
@@ -35,6 +28,18 @@ export async function registerRoutes(app: FastifyInstance, pool: pg.Pool, auth: 
     const session = await auth.api.getSession({headers:fromNodeHeaders(request.headers)});
     if (!session) return reply.code(401).send({error:'unauthenticated'});
     return { id:session.user.id, name:session.user.name, email:session.user.email };
+  });
+
+  app.get('/api/v1/me/staff-status', async (request, reply) => {
+    const session = await auth.api.getSession({headers:fromNodeHeaders(request.headers)});
+    if (!session) return reply.code(401).send({error:'unauthenticated'});
+    const {rows:[staff]} = await pool.query('SELECT is_owner,active FROM staff WHERE user_id=$1',[session.user.id]);
+    return {
+      isStaff: !!staff,
+      isOwner: staff?.is_owner ?? false,
+      active: staff?.active ?? false,
+
+    };
   });
   app.get('/api/v1/notices', {
     schema:{querystring:{type:'object',additionalProperties:false,properties:{

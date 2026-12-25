@@ -2,7 +2,14 @@ import type pg from 'pg';
 import { transaction } from './db/database.ts';
 import { HttpError, requirePermission, type Actor } from './policy.ts';
 
-export type Content = { titleEn: string; titleHi?: string; summary: string; sourceUrl: string; officialUrl: string };
+export type Content = {
+  titleEn: string;
+  titleHi?: string;
+  summary: string;
+  sourceUrl: string;
+  officialUrl: string;
+  [key: string]: unknown;
+};
 async function audit(client: pg.PoolClient, actor: string, action: string, resource: string) {
   await client.query('INSERT INTO audit_events(actor_id,action,resource_id) VALUES ($1,$2,$3)', [actor,action,resource]);
 }
@@ -18,7 +25,7 @@ export async function createNotice(pool: pg.Pool, actor: Actor, input: { categor
 export async function transition(pool: pg.Pool, actor: Actor, id: string, version: number, action: 'submit'|'review'|'publish'|'unpublish') {
   return transaction(pool, async client => {
     const { rows: [notice] } = await client.query('SELECT * FROM notices WHERE id=$1 FOR UPDATE', [id]);
-    if (!notice) throw new HttpError(404,'Not found');
+    if (!notice || notice.archived) throw new HttpError(404,'Not found');
     requirePermission(actor,`content.${action}`,{ category: notice.category, authorId: notice.author_id });
     if (notice.version !== version) throw new HttpError(409,'Stale revision');
     const { rows: [revision] } = await client.query('SELECT * FROM revisions WHERE notice_id=$1 ORDER BY number DESC LIMIT 1 FOR UPDATE', [id]);
@@ -40,5 +47,30 @@ export async function transition(pool: pg.Pool, actor: Actor, id: string, versio
     await audit(client,actor.id,`content.${action}`,id);
     if (action === 'publish' || action === 'unpublish') await client.query("INSERT INTO outbox(event_type,resource_id) VALUES ('content.changed',$1)",[id]);
     return { id, version: version+1 };
+  });
+}
+
+export async function editNotice(pool: pg.Pool,actor: Actor,id: string,version: number,content: Content) {
+  return transaction(pool,async client=>{
+    const {rows:[notice]}=await client.query('SELECT * FROM notices WHERE id=$1 FOR UPDATE',[id]);
+    if(!notice || notice.archived)throw new HttpError(404,'Not found');
+    requirePermission(actor,'content.edit',{category:notice.category,authorId:notice.author_id});
+    if(notice.version!==version)throw new HttpError(409,'Stale revision');
+    await client.query(`INSERT INTO revisions(notice_id,number,content,author_id) SELECT $1,coalesce(max(number),0)+1,$2,$3 FROM revisions WHERE notice_id=$1`,[id,content,actor.id]);
+    await client.query('UPDATE notices SET version=version+1,updated_at=now() WHERE id=$1',[id]);
+    await audit(client,actor.id,'content.edit',id);
+    return {id,version:version+1};
+  });
+}
+export async function deleteNotice(pool: pg.Pool,actor: Actor,id: string,version: number) {
+  return transaction(pool,async client=>{
+    const {rows:[notice]}=await client.query('SELECT * FROM notices WHERE id=$1 FOR UPDATE',[id]);
+    if(!notice || notice.archived)throw new HttpError(404,'Not found');
+    requirePermission(actor,'content.delete',{category:notice.category,authorId:notice.author_id});
+    if(notice.version!==version)throw new HttpError(409,'Stale revision');
+    await client.query('UPDATE notices SET archived=true,published_revision=NULL,version=version+1,updated_at=now() WHERE id=$1',[id]);
+    await audit(client,actor.id,'content.delete',id);
+    await client.query("INSERT INTO outbox(event_type,resource_id) VALUES ('content.changed',$1)",[id]);
+    return {id,deleted:true};
   });
 }

@@ -4,7 +4,7 @@ import { requirePermission, requireDelegation } from '../dist/policy.js';
 const writer = { id:'writer',active:true,owner:false,mfa:true,grants:[{ permission:'content.create',categories:['jobs'],ownership:'own' }],delegation:[] };
 test('deny unauthenticated scope, ownership and elevated actions', () => {
   assert.doesNotThrow(() => requirePermission(writer,'content.create',{category:'jobs',authorId:'writer'}));
-  for (const actor of [{...writer,active:false},{...writer,mfa:false}]) assert.throws(() => requirePermission(actor,'content.create',{category:'jobs',authorId:'writer'}));
+  for (const actor of [{...writer,active:false}]) assert.throws(() => requirePermission(actor,'content.create',{category:'jobs',authorId:'writer'}));
   assert.throws(() => requirePermission(writer,'content.create',{category:'yojana',authorId:'writer'}));
   assert.throws(() => requirePermission(writer,'content.create',{category:'jobs',authorId:'other'}));
   assert.throws(() => requirePermission(writer,'content.publish',{category:'jobs',authorId:'writer'}));
