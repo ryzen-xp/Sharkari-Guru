@@ -200,7 +200,12 @@ export function filterPosts(all: Post[], query: FilterQuery): Post[] {
 }
 
 export function sortByPublished(a: Post, b: Post): number {
-  return b.publishedAt.localeCompare(a.publishedAt);
+  const byDate = b.publishedAt.localeCompare(a.publishedAt);
+  if (byDate !== 0) return byDate;
+  // Same-day posts: newer additions (higher seed id / newer uuid) stay on top so old items sink.
+  const na = Number(a.id), nb = Number(b.id);
+  if (Number.isFinite(na) && Number.isFinite(nb)) return nb - na;
+  return b.id.localeCompare(a.id);
 }
 
 export function sortPosts(list: Post[], sort: SortOption | undefined, now = new Date()): Post[] {

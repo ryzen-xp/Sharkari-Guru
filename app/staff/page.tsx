@@ -20,7 +20,7 @@ export default function StaffPage(){
     try{
       const response=await fetch('/api/v1/staff/notices',{cache:'no-store'});
       if(!response.ok)throw new Error(response.status===403?'You do not have staff access. Ask the owner to assign a role.':'Could not load posts. Please try again.');
-      setNotices((await response.json()).items);setError('');
+      setNotices(((await response.json()).items as Notice[]).sort((a,b)=>b.updated_at.localeCompare(a.updated_at)));setError('');
     }catch(error){setError(error instanceof Error?error.message:'Unable to load posts');}
     finally{setFetching(false);}
   },[]);
