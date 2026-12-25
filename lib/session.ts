@@ -11,11 +11,11 @@ const listeners=new Set<()=>void>();
 function emit() {listeners.forEach(listener=>listener());}
 async function refresh() {
   try {
-    const response=await fetch('/api/v1/me',{cache:'no-store'});
+    const response=await fetch('/api/v1/me',{cache:'no-store',signal:AbortSignal.timeout(8_000)});
     const user=response.ok ? await response.json() as Omit<AuthUser,'provider'> : null;
     let notify=defaultNotify;
     if (user) {
-      const prefs=await fetch('/api/v1/me/preferences',{cache:'no-store'});
+      const prefs=await fetch('/api/v1/me/preferences',{cache:'no-store',signal:AbortSignal.timeout(8_000)});
       if (prefs.ok) notify=(await prefs.json() as NotificationPrefs|null)??defaultNotify;
     }
     state={user:user ? {...user,provider:'google'} : null,notify,loading:false};
