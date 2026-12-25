@@ -41,16 +41,16 @@ type CategoryMeta = {
 };
 
 const CATEGORIES: Record<string, CategoryMeta> = {
-  jobs: { label: "Jobs", description: "Government job recruitment notices", template: "jobs" },
+  jobs: { label: "Jobs", description: "Government job recruitment posts", template: "jobs" },
   results: { label: "Results", description: "Exam results and merit lists", template: "results" },
-  "admit-card": { label: "Admit Card", description: "Hall ticket download notices", template: "admit-card" },
+  "admit-card": { label: "Admit Card", description: "Hall ticket download posts", template: "admit-card" },
   "answer-key": { label: "Answer Key", description: "Provisional / final answer keys", template: "answer-key" },
   admission: { label: "Admission", description: "College / university admissions", template: "jobs" },
   scholarship: { label: "Scholarship", description: "Scholarship schemes and applications", template: "jobs" },
   syllabus: { label: "Syllabus", description: "Official exam syllabus", template: "simple" },
-  important: { label: "Important", description: "Important notices and circulars", template: "simple" },
+  important: { label: "Important", description: "Important posts and circulars", template: "simple" },
   yojana: { label: "Yojana", description: "Government scheme guides", template: "yojana" },
-  documents: { label: "Documents", description: "Document-related notices", template: "simple" },
+  documents: { label: "Documents", description: "Document-related posts", template: "simple" },
   "10th-iti": { label: "10th / ITI", description: "Jobs requiring 10th or ITI qualification", template: "jobs" },
 };
 
@@ -80,12 +80,12 @@ function CoreFields({
           placeholder="हिंदी शीर्षक"
         />
       </Field>
-      <Field label="Summary" hint="required — 1–3 sentences about the notice">
+      <Field label="Summary" hint="required — 1–3 sentences about the post">
         <textarea
           className={textareaCls}
           value={form.summary ?? ""}
           onChange={e => set("summary", e.target.value)}
-          placeholder="Brief description of this notice..."
+          placeholder="Brief description of this post..."
         />
       </Field>
       <Field label="Official URL" hint="required — must start with https://">
@@ -311,7 +311,7 @@ function SimpleFields({ form, set }: { form: Record<string, string>; set: (k: st
         </Field>
       </div>
       <Field label="Eligibility / details (English)">
-        <textarea className={textareaCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="Who this notice applies to..." />
+        <textarea className={textareaCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="Who this post applies to..." />
       </Field>
       <Field label="How to apply / action (English)">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Steps to follow..." />
@@ -382,7 +382,7 @@ export function NoticeEditor({ editId }: { editId?: string }) {
     if (!editId || !user) return;
     const controller = new AbortController();
     fetch(`/api/v1/staff/notices/${encodeURIComponent(editId)}`, {signal:controller.signal,cache:'no-store'})
-      .then(async response => {if(!response.ok)throw new Error('Unable to open this notice. Check your access.');return response.json();})
+      .then(async response => {if(!response.ok)throw new Error('Unable to open this post. Check your access.');return response.json();})
       .then(data => {
         const values: Record<string,string> = {};
         for (const [key,value] of Object.entries(data.content)) {
@@ -431,7 +431,7 @@ export function NoticeEditor({ editId }: { editId?: string }) {
         >
           ← Back
         </button>
-        <h1 className="text-2xl font-bold text-navy-900 dark:text-white">{editId ? "Edit notice" : "New notice"}</h1>
+        <h1 className="text-2xl font-bold text-navy-900 dark:text-white">{editId ? "Edit post" : "New post"}</h1>
       </div>
 
       {!category && (

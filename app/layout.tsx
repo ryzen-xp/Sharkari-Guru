@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sharkari Guru — Sarkari Jobs, Results & Exam Updates",
     description:
-      "A modern student portal for government jobs, results, admit cards, and exam notices.",
+      "A modern student portal for government jobs, results, admit cards, and exam posts.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sharkari Guru" }],
   },
   twitter: {

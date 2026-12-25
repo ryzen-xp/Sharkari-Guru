@@ -38,7 +38,7 @@ export function getAnnouncements(posts: Post[], now = new Date()): Announcement[
   }
   items.push(
     { id: "documents", titleEn: "Aadhaar, DigiLocker and essential document services", titleHi: "आधार, डिजिलॉकर और ज़रूरी दस्तावेज़ सेवाएँ", href: "/#updates-documents", badge: "documents" },
-    { id: "jobs", titleEn: "Browse job notices by state and qualification", titleHi: "राज्य और योग्यता के अनुसार नौकरी सूचनाएँ देखें", href: "/jobs", badge: "jobs" },
+    { id: "jobs", titleEn: "Browse job posts by state and qualification", titleHi: "राज्य और योग्यता के अनुसार नौकरी पोस्ट देखें", href: "/jobs", badge: "jobs" },
   );
   return items;
 }
