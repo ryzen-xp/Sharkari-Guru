@@ -27,9 +27,20 @@ const pool=createDatabase(databaseUrl);
 const auth=createAuth(pool,{origin,secret,googleId,googleSecret});
 
 // Terminal-free deploys: apply SQL + better-auth table migrations and (best-effort) claim the owner on every boot.
-await migrate(pool);
-await (await getMigrations(auth.options)).runMigrations();
-console.info('Database migrations applied.');
+// Bounded retries absorb provider cold starts (sleeping databases/DNS races) inside the platform healthcheck window.
+let migrated=false;
+for (let attempt=1; attempt<=3 && !migrated; attempt++) {
+  try {
+    await migrate(pool);
+    await (await getMigrations(auth.options)).runMigrations();
+    migrated=true;
+    console.info('Database migrations applied.');
+  } catch (error) {
+    console.warn(`Migration attempt ${attempt} failed:`, error instanceof Error?error.message:error);
+    if (attempt<3) await new Promise(resolve=>setTimeout(resolve,5_000));
+    else { console.error('Migrations failed after retries; exiting so the platform surfaces the failure.'); process.exit(1); }
+  }
+}
 const bootstrapEmail=process.env.BOOTSTRAP_OWNER_EMAIL;
 if (bootstrapEmail) {
   try {
@@ -62,7 +73,7 @@ for (let attempt=1; attempt<=3 && !redisReady; attempt++) {
 const app = await createApp({pool,auth,origin,...(redisReady?{redis}:{})});
 app.addHook('onClose',async()=>{await pool.end();redis.disconnect();});
 try {
-  await app.listen({ port, host: process.env.HOST ?? '127.0.0.1' });
+  await app.listen({ port, host: process.env.HOST ?? '0.0.0.0' });
   console.info(`API listening on port ${port}`);
 } catch {
   console.error('API failed to start');
