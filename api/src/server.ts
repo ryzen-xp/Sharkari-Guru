@@ -1,7 +1,9 @@
 import { createRedis } from './redis.ts';
-import { createDatabase } from './db/database.ts';
+import { createDatabase,transaction } from './db/database.ts';
 import { createAuth } from './auth.ts';
 import { createApp } from './app.ts';
+import { migrate } from './db/migrate.ts';
+import { getMigrations } from 'better-auth/db/migration';
 
 const rawPort = process.env.PORT ?? '4000';
 const port = Number(rawPort);
@@ -23,6 +25,26 @@ if (parsedOrigin.origin !== origin || (parsedOrigin.protocol !== 'https:' && !(p
 }
 const pool=createDatabase(databaseUrl);
 const auth=createAuth(pool,{origin,secret,googleId,googleSecret});
+
+// Terminal-free deploys: apply SQL + better-auth table migrations and (best-effort) claim the owner on every boot.
+await migrate(pool);
+await (await getMigrations(auth.options)).runMigrations();
+console.info('Database migrations applied.');
+const bootstrapEmail=process.env.BOOTSTRAP_OWNER_EMAIL;
+if (bootstrapEmail) {
+  try {
+    await transaction(pool,async client=>{
+      await client.query('SELECT pg_advisory_xact_lock(742982)');
+      if ((await client.query('SELECT 1 FROM staff WHERE is_owner LIMIT 1')).rowCount) return;
+      const {rows:[user]}=await client.query('SELECT id FROM "user" WHERE lower(email)=lower($1) AND "emailVerified"=true',[bootstrapEmail]);
+      if (!user) { console.warn(`BOOTSTRAP_OWNER_EMAIL ${bootstrapEmail} has not signed in yet; owner will be claimable at /setup after first sign-in.`); return; }
+      await client.query('INSERT INTO staff(user_id,is_owner) VALUES ($1,true)',[user.id]);
+      await client.query("INSERT INTO audit_events(actor_id,action,resource_id) VALUES ($1,'owner.bootstrap',$1)",[user.id]);
+      console.info(`Owner bootstrapped for ${bootstrapEmail}.`);
+    });
+  } catch (error) { console.warn('Owner bootstrap skipped:', error instanceof Error?error.message:error); }
+}
+
 if (!process.env.REDIS_URL) throw new Error('REDIS_URL is required');
 const redis=createRedis(process.env.REDIS_URL);
 await redis.connect();
