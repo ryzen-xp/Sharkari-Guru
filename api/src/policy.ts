@@ -3,7 +3,8 @@ export type Permission = typeof permissions[number];
 export type Grant = { permission: Permission; categories: string[]; ownership: 'own' | 'any' };
 export type Actor = { id: string; active: boolean; owner: boolean; mfa: boolean; grants: Grant[]; delegation: Grant[] };
 export class HttpError extends Error {
-  constructor(public statusCode: number, message: string) { super(message); }
+  statusCode: number;
+  constructor(statusCode: number, message: string) { super(message); this.statusCode = statusCode; }
 }
 export function requirePermission(actor: Actor, permission: Permission, resource: { category: string; authorId: string }) {
   if (!actor.active || !actor.mfa) throw new HttpError(403, 'Access denied');

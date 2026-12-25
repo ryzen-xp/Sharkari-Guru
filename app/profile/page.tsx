@@ -1,6 +1,5 @@
 "use client";
 
-import { DummyBanner } from "@/components/shared/DummyBanner";
 import { useApp } from "@/components/providers/AppProvider";
 import { useSession } from "@/lib/session";
 import type { NotificationPrefs } from "@/lib/types";
@@ -10,15 +9,16 @@ import { useEffect, useState } from "react";
 
 export default function ProfilePage() {
   const { t, savedIds } = useApp();
-  const { user, notify, signOut, saveNotify } = useSession();
+  const { user, loading, notify, signOut, saveNotify } = useSession();
   const router = useRouter();
   const [local, setLocal] = useState<NotificationPrefs | null>(null);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
   const prefs = local ?? notify;
 
   useEffect(() => {
-    if (!user) router.replace("/login?next=/profile");
-  }, [user, router]);
+    if (!loading && !user) router.replace("/login?next=/profile");
+  }, [user, loading, router]);
 
   if (!user) return null;
 
@@ -29,9 +29,7 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-lg px-4 py-10">
       <h1 className="text-2xl font-bold text-navy-900 dark:text-white">{t("profile")}</h1>
-      <div className="mt-3">
-        <DummyBanner />
-      </div>
+
       <div className="mt-6 flex min-w-0 items-center gap-4 rounded-2xl border border-navy-100 bg-white p-4 dark:border-navy-800 dark:bg-navy-900">
         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xl font-bold text-white dark:bg-saffron-500 dark:text-navy-950">
           {user.name.slice(0, 1)}
@@ -40,7 +38,7 @@ export default function ProfilePage() {
           <p className="font-semibold text-navy-900 dark:text-white">{user.name}</p>
           <p className="break-all text-sm text-navy-600 dark:text-navy-200">{user.email}</p>
           <p className="mt-1 text-xs text-navy-500">
-            {t("signedInAs")} {user.provider} · {t("dummyAccount")}
+            {t("signedInAs")} {user.provider}
           </p>
         </div>
       </div>
@@ -55,11 +53,11 @@ export default function ProfilePage() {
       <p className="mt-1 text-sm text-navy-600 dark:text-navy-200">{t("notifyIntro")}</p>
       <form
         className="mt-4 space-y-4 rounded-2xl border border-navy-100 bg-white p-4 dark:border-navy-800 dark:bg-navy-900"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          saveNotify(prefs);
-          setSaved(true);
-          setTimeout(() => setSaved(false), 2000);
+          setError("");
+          try { await saveNotify(prefs); setSaved(true); }
+          catch (error) { setError(error instanceof Error ? error.message : "Save failed"); }
         }}
       >
         <label className="flex items-center justify-between gap-3 text-sm font-medium">
@@ -116,11 +114,12 @@ export default function ProfilePage() {
         </button>
         {saved ? <p className="text-center text-sm text-emerald-700">{t("prefsSaved")}</p> : null}
       </form>
+      {error ? <p role="alert" className="mt-4 text-sm text-rose-600">{error}</p> : null}
       <button
         type="button"
-        onClick={() => {
-          signOut();
-          router.push("/");
+        onClick={async () => {
+          try { await signOut(); router.push("/"); }
+          catch (error) { setError(error instanceof Error ? error.message : "Sign-out failed"); }
         }}
         className="mt-6 w-full rounded-2xl border border-navy-200 py-2.5 text-sm font-semibold dark:border-navy-700"
       >

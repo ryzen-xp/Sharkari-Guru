@@ -1,141 +1,52 @@
 "use client";
 
-import type { AuthProviderId, AuthUser, NotificationPrefs } from "@/lib/types";
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import type { AuthUser, NotificationPrefs } from "@/lib/types";
+import { useSyncExternalStore } from "react";
 
-const USER_KEY = "sharkari-user";
-const NOTIFY_KEY = "sharkari-notify";
-
-const defaultNotify: NotificationPrefs = {
-  emailEnabled: true,
-  whatsappEnabled: false,
-  phone: "",
-  topics: {
-    jobs: true,
-    results: true,
-    admitCard: true,
-    exams: true,
-    closingSoon: true,
-  },
-};
-
-type SessionState = {
-  user: AuthUser | null;
-  notify: NotificationPrefs;
-};
-
-const defaultState: SessionState = { user: null, notify: defaultNotify };
-
-let state: SessionState = defaultState;
-let didRead = false;
-const listeners = new Set<() => void>();
-
-function emit() {
-  listeners.forEach((l) => l());
-}
-
-function readState(): SessionState {
+const defaultNotify: NotificationPrefs = {emailEnabled:false,whatsappEnabled:false,phone:"",topics:{jobs:true,results:true,admitCard:true,exams:true,closingSoon:true}};
+const initial = {user:null as AuthUser|null,notify:defaultNotify,loading:true};
+let state=initial;
+let started=false;
+const listeners=new Set<()=>void>();
+function emit() {listeners.forEach(listener=>listener());}
+async function refresh() {
   try {
-    const u = localStorage.getItem(USER_KEY);
-    const n = localStorage.getItem(NOTIFY_KEY);
-    let user: AuthUser | null = null;
-    let notify = defaultNotify;
-    if (u) {
-      const parsed = JSON.parse(u) as Partial<AuthUser>;
-      if (parsed && typeof parsed.email === "string" && typeof parsed.id === "string") {
-        user = {
-          id: parsed.id,
-          name: typeof parsed.name === "string" ? parsed.name : parsed.email,
-          email: parsed.email,
-          provider: parsed.provider === "google" ? "google" : "email",
-        };
-      }
+    const response=await fetch('/api/v1/me',{cache:'no-store'});
+    const user=response.ok ? await response.json() as Omit<AuthUser,'provider'> : null;
+    let notify=defaultNotify;
+    if (user) {
+      const prefs=await fetch('/api/v1/me/preferences',{cache:'no-store'});
+      if (prefs.ok) notify=(await prefs.json() as NotificationPrefs|null)??defaultNotify;
     }
-    if (n) {
-      const parsed = JSON.parse(n) as Partial<NotificationPrefs>;
-      notify = {
-        emailEnabled: parsed.emailEnabled !== false,
-        whatsappEnabled: Boolean(parsed.whatsappEnabled),
-        phone: typeof parsed.phone === "string" ? parsed.phone : "",
-        topics: { ...defaultNotify.topics, ...parsed.topics },
-      };
-    }
-    return { user, notify };
-  } catch {
-    return defaultState;
-  }
-}
-
-function persist(next: SessionState) {
-  state = next;
-  try {
-    if (next.user) localStorage.setItem(USER_KEY, JSON.stringify(next.user));
-    else localStorage.removeItem(USER_KEY);
-    localStorage.setItem(NOTIFY_KEY, JSON.stringify(next.notify));
-  } catch {
-    /* ignore */
-  }
+    state={user:user ? {...user,provider:'google'} : null,notify,loading:false};
+  } catch {state={...initial,loading:false};}
   emit();
 }
-
-function subscribe(listener: () => void) {
+function subscribe(listener:()=>void) {
   listeners.add(listener);
-  if (!didRead && typeof window !== "undefined") {
-    didRead = true;
-    state = readState();
-    queueMicrotask(emit);
-  }
-  return () => listeners.delete(listener);
+  if (!started) {started=true;void refresh();}
+  return ()=>{listeners.delete(listener);};
 }
-
-function nameFromEmail(email: string) {
-  const local = email.split("@")[0] ?? "Student";
-  return local.replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+async function signIn(next='/profile') {
+  const destination=next.startsWith('/')&&!next.startsWith('//')&&!next.includes('\\') ? next:'/profile';
+  const response=await fetch('/api/auth/sign-in/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:'google',callbackURL:destination})});
+  if (!response.ok) throw new Error('Sign-in is unavailable. Please try again later.');
+  const data=await response.json() as {url?:string};
+  if (!data.url) throw new Error('Sign-in is unavailable.');
+  const url=new URL(data.url,window.location.origin);
+  if (url.origin!==window.location.origin && url.origin!=='https://accounts.google.com') throw new Error('Unexpected sign-in destination');
+  window.location.assign(url.href);
 }
-
-/** Dummy sign-in. Production: Auth.js Google / email magic link. */
-export function dummySignIn(provider: AuthProviderId, email?: string): AuthUser {
-  const user: AuthUser =
-    provider === "google"
-      ? {
-          id: "google-demo",
-          name: "Asha Sharma",
-          email: "asha.sharma@gmail.com",
-          provider: "google",
-        }
-      : {
-          id: `email-${(email ?? "student@example.com").toLowerCase()}`,
-          name: nameFromEmail(email ?? "student@example.com"),
-          email: (email ?? "student@example.com").toLowerCase(),
-          provider: "email",
-        };
-  persist({ ...state, user });
-  return user;
+async function signOut() {
+  const response=await fetch('/api/auth/sign-out',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  if (!response.ok) throw new Error('Could not sign out. Please try again.');
+  state={...initial,loading:false};emit();
 }
-
-export function dummySignOut() {
-  persist({ ...state, user: null });
+async function saveNotify(notify:NotificationPrefs) {
+  const response=await fetch('/api/v1/me/preferences',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(notify)});
+  if (!response.ok) throw new Error('Could not save preferences. Please check the fields and try again.');
+  state={...state,notify};emit();
 }
-
-export function dummySaveNotify(notify: NotificationPrefs) {
-  persist({ ...state, notify });
-}
-
 export function useSession() {
-  const current = useSyncExternalStore(subscribe, () => state, () => defaultState);
-
-  const signIn = useCallback((provider: AuthProviderId, email?: string) => dummySignIn(provider, email), []);
-  const signOut = useCallback(() => dummySignOut(), []);
-  const saveNotify = useCallback((notify: NotificationPrefs) => dummySaveNotify(notify), []);
-
-  return useMemo(
-    () => ({
-      user: current.user,
-      notify: current.notify,
-      signIn,
-      signOut,
-      saveNotify,
-    }),
-    [current.user, current.notify, signIn, signOut, saveNotify],
-  );
+  return {...useSyncExternalStore(subscribe,()=>state,()=>initial),signIn,signOut,saveNotify};
 }
