@@ -74,3 +74,16 @@ beneficiaries, eligibility, documents, application channels, numbered steps,
 source-link tables and FAQs. FAQ answers reuse the scheme sections so fees and
 requirements remain consistent. Review dates are labelled separately from
 application dates; the template does not invent announcement or closing dates.
+
+## Monorepo development
+
+The repository root is the Next.js frontend; `api/` is the independent TypeScript backend workspace. Install all packages with `pnpm install` at the root.
+
+- `pnpm dev`: frontend on port 3000.
+- `pnpm dev:api`: API bootstrap on port 4000.
+- `pnpm dev:all`: both development processes.
+- `pnpm build:all`: both production builds.
+- `pnpm check:api`: backend type checking, compilation and HTTP tests.
+- `pnpm typecheck`: frontend route types and TypeScript checks.
+
+See [API setup](api/README.md) and [implementation checklist](docs/implementation-status.md). The API currently exposes health checks only; database/CMS/auth integration remains pending. GitHub Actions independently checks frontend and backend on pull requests and pushes to main.

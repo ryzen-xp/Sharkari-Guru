@@ -10,7 +10,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:api": "pnpm --filter @sharkari/api dev",
+    "dev:all": "pnpm --parallel --filter sharkari-job --filter @sharkari/api dev",
+    "build:all": "pnpm run build && pnpm --filter @sharkari/api build",
+    "check:api": "pnpm --filter @sharkari/api check",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "16.3.2",

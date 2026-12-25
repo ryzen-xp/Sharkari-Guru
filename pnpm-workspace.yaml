@@ -1,2 +1,5 @@
+packages:
+  - api
+
 allowBuilds:
   unrs-resolver: true

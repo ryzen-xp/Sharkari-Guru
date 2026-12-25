@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Workspace outputs
+**/node_modules/
+**/dist/
+**/coverage/
+!**/.env.example
