@@ -1,6 +1,5 @@
 "use client";
 
-import { LanguageToggle } from "@/components/shared/LanguageToggle";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Logo } from "@/components/shared/Logo";
 import { BookmarkIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/shared/Icons";
@@ -90,7 +89,6 @@ export function Header() {
               </span>
             ) : null}
           </Link>
-          <LanguageToggle />
           <ThemeToggle />
           {user ? (
             <Link

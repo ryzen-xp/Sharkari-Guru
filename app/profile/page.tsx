@@ -2,7 +2,6 @@
 
 import { useApp } from "@/components/providers/AppProvider";
 import { ArrowRightIcon, BookmarkIcon, BriefcaseIcon, KeyIcon, UserIcon } from "@/components/shared/Icons";
-import { LanguageToggle } from "@/components/shared/LanguageToggle";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { useSession } from "@/lib/session";
 import Link from "next/link";
@@ -116,7 +115,6 @@ export default function ProfilePage() {
           <h2 id="preferences-heading" className="text-lg font-bold">Make it yours</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-8">
             <div className="flex items-center justify-between gap-4"><div><p className="text-sm font-semibold">Appearance</p><p className="mt-1 text-xs text-navy-500 dark:text-navy-200">Switch between light and dark</p></div><ThemeToggle /></div>
-            <div className="flex items-center justify-between gap-4"><div><p className="text-sm font-semibold">Language</p><p className="mt-1 text-xs text-navy-500 dark:text-navy-200">English or हिन्दी</p></div><LanguageToggle /></div>
           </div>
         </section>
       </div>

@@ -35,7 +35,6 @@ function readPreference(key: string): string | null {
 }
 
 function readStorage(): Prefs {
-  const storedLang = readPreference(LANG_KEY);
   const storedTheme = readPreference(THEME_KEY);
   let savedIds: string[] = [];
   try {
@@ -43,14 +42,14 @@ function readStorage(): Prefs {
     if (Array.isArray(parsed)) savedIds = parsed.filter((id): id is string => typeof id === "string");
   } catch { /* A damaged saved list must not reset the user's theme. */ }
   return {
-    lang: storedLang === "hi" ? "hi" : "en",
+    lang: "en",
     theme: storedTheme === "dark" || storedTheme === "light" ? storedTheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
     savedIds,
   };
 }
 
 function applyDom(next: Prefs) {
-  document.documentElement.lang = next.lang === "hi" ? "hi" : "en";
+  document.documentElement.lang = "en";
   document.documentElement.classList.toggle("dark", next.theme === "dark");
   document.documentElement.style.colorScheme = next.theme;
 }
@@ -121,12 +120,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const current = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const hydrated = useSyncExternalStore(mountedSubscribe, () => true, () => false);
 
-  const setLang = useCallback((lang: Lang) => {
-    writePrefs({ ...prefs, lang });
+  const setLang = useCallback((_lang: Lang) => {
+    void _lang;
+    writePrefs({ ...prefs, lang: "en" });
   }, []);
 
   const toggleLang = useCallback(() => {
-    writePrefs({ ...prefs, lang: prefs.lang === "en" ? "hi" : "en" });
+    writePrefs({ ...prefs, lang: "en" });
   }, []);
 
   const toggleTheme = useCallback(() => {

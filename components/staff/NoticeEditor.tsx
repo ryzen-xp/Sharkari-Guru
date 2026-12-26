@@ -76,14 +76,6 @@ function CoreFields({
           required minLength={3} maxLength={300}
         />
       </Field>
-      <Field label="Title (Hindi)" hint="optional">
-        <input
-          className={inputCls}
-          value={form.titleHi ?? ""}
-          onChange={e => set("titleHi", e.target.value)}
-          placeholder="हिंदी शीर्षक" maxLength={300}
-        />
-      </Field>
       <Field label="Summary" hint="required — 1–3 sentences about the post">
         <textarea
           className={textareaCls}
@@ -159,17 +151,20 @@ function JobsFields({
       <Field label="Age limit" hint="e.g. 18–32 years or Minimum 21 years">
         <input className={inputCls} value={form.ageLimit ?? ""} onChange={e => set("ageLimit", e.target.value)} placeholder="18–32 years" />
       </Field>
-      <Field label="Eligibility (English)" hint="as stated in the official notice">
+      <Field label="Eligibility" hint="as stated in the official notice">
         <textarea className={textareaCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="B.Sc. / B.Tech in relevant discipline..." />
       </Field>
-      <Field label="Eligibility (Hindi)" hint="optional">
-        <textarea className={textareaCls} value={form.eligibilityHi ?? ""} onChange={e => set("eligibilityHi", e.target.value)} placeholder="संबंधित विषय में बी.एससी / बी.टेक…" />
-      </Field>
-      <Field label="How to apply (English)" hint="paragraph or numbered steps">
+      <Field label="How to apply" hint="paragraph or numbered steps">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Visit the official website. Click on the Apply Online link..." />
       </Field>
-      <Field label="How to apply (Hindi)" hint="optional">
-        <textarea className={textareaCls} value={form.howToHi ?? ""} onChange={e => set("howToHi", e.target.value)} placeholder="आधिकारिक वेबसाइट पर जाएँ…" />
+      <Field label="Vacancy breakdown" hint="optional — one post per line">
+        <textarea className={textareaCls} value={form.vacancyDetails ?? ""} onChange={e => set("vacancyDetails", e.target.value)} placeholder="Track Maintainer — 14,000\nPointsman-B — 12,000" />
+      </Field>
+      <Field label="Selection process" hint="optional">
+        <textarea className={textareaCls} value={form.selectionProcess ?? ""} onChange={e => set("selectionProcess", e.target.value)} placeholder="CBT → Physical test → Document verification → Medical examination" />
+      </Field>
+      <Field label="Required documents" hint="optional">
+        <textarea className={textareaCls} value={form.requiredDocuments ?? ""} onChange={e => set("requiredDocuments", e.target.value)} placeholder="Photo, signature, ID proof, certificates" />
       </Field>
     </>
   );
@@ -196,10 +191,10 @@ function ResultsFields({ form, set }: { form: Record<string, string>; set: (k: s
           <input className={inputCls} type="date" value={form["dates.exam"] ?? ""} onChange={e => set("dates.exam", e.target.value)} />
         </Field>
       </div>
-      <Field label="Eligibility / post name (English)">
+      <Field label="Eligibility / post name">
         <input className={inputCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="CGL Tier-I 2024" />
       </Field>
-      <Field label="How to check result (English)">
+      <Field label="How to check result">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Go to the official site. Click Check Result..." />
       </Field>
     </>
@@ -227,10 +222,10 @@ function AdmitCardFields({ form, set }: { form: Record<string, string>; set: (k:
           <input className={inputCls} type="date" value={form["dates.start"] ?? ""} onChange={e => set("dates.start", e.target.value)} />
         </Field>
       </div>
-      <Field label="Exam / post name (English)">
+      <Field label="Exam / post name">
         <input className={inputCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="SSC CGL 2024 Tier-I" />
       </Field>
-      <Field label="How to download (English)">
+      <Field label="How to download">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Go to the official site. Enter registration no and DOB..." />
       </Field>
     </>
@@ -258,10 +253,10 @@ function AnswerKeyFields({ form, set }: { form: Record<string, string>; set: (k:
           <input className={inputCls} type="date" value={form["dates.last"] ?? ""} onChange={e => set("dates.last", e.target.value)} />
         </Field>
       </div>
-      <Field label="Exam / post name (English)">
+      <Field label="Exam / post name">
         <input className={inputCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="SSC CGL 2024 Tier-I" />
       </Field>
-      <Field label="How to view / raise objection (English)">
+      <Field label="How to view / raise objection">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Go to official site. Download the PDF answer key..." />
       </Field>
     </>
@@ -271,7 +266,7 @@ function AnswerKeyFields({ form, set }: { form: Record<string, string>; set: (k:
 function YojanaFields({ form, set }: { form: Record<string, string>; set: (k: string, v: string) => void }) {
   return (
     <>
-      <Field label="Benefit (English)" hint="e.g. Subsidy up to ₹78,000">
+      <Field label="Benefit" hint="e.g. Subsidy up to ₹78,000">
         <input className={inputCls} value={form.benefit ?? ""} onChange={e => set("benefit", e.target.value)} placeholder="Subsidy up to ₹78,000" />
       </Field>
       <Field label="Beneficiaries" hint="who can apply">
@@ -283,7 +278,7 @@ function YojanaFields({ form, set }: { form: Record<string, string>; set: (k: st
       <Field label="Fee summary">
         <input className={inputCls} value={form.fee ?? ""} onChange={e => set("fee", e.target.value)} placeholder="₹0 registration fee" />
       </Field>
-      <Field label="Eligibility details (English)" hint="full paragraph">
+      <Field label="Eligibility details" hint="full paragraph">
         <textarea className={textareaCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="Must be an Indian household..." />
       </Field>
       <Field label="How to apply / steps (English)">
@@ -326,10 +321,10 @@ function SimpleFields({ form, set }: { form: Record<string, string>; set: (k: st
           <input className={inputCls} type="date" value={form["dates.start"] ?? ""} onChange={e => set("dates.start", e.target.value)} />
         </Field>
       </div>
-      <Field label="Eligibility / details (English)">
+      <Field label="Eligibility / details">
         <textarea className={textareaCls} value={form.eligibilityEn ?? ""} onChange={e => set("eligibilityEn", e.target.value)} placeholder="Who this post applies to..." />
       </Field>
-      <Field label="How to apply / action (English)">
+      <Field label="How to apply / action">
         <textarea className={textareaCls} value={form.howToEn ?? ""} onChange={e => set("howToEn", e.target.value)} placeholder="Steps to follow..." />
       </Field>
     </>
@@ -349,7 +344,6 @@ function buildContent(form: Record<string, string>) {
   };
   const sourceUrl = form.sourceUrl || form.officialUrl || "";
   if (sourceUrl) content.sourceUrl = sourceUrl;
-  if (form.titleHi) content.titleHi = form.titleHi;
   if (form.examBody) content.examBody = form.examBody;
   if (form.state) content.state = form.state;
   if (form.qualification) content.qualification = form.qualification;
@@ -358,12 +352,15 @@ function buildContent(form: Record<string, string>) {
   if (form.fee) content.fee = form.fee;
   if (form.ageLimit) content.ageLimit = form.ageLimit;
   if (form.eligibilityEn) content.eligibilityEn = form.eligibilityEn;
-  if (form.eligibilityHi) content.eligibilityHi = form.eligibilityHi;
   if (form.howToEn) content.howToEn = form.howToEn;
-  if (form.howToHi) content.howToHi = form.howToHi;
   if (form.benefit) content.benefit = form.benefit;
   if (form.beneficiaries) content.beneficiaries = form.beneficiaries;
   if (form.requiredDocuments) content.requiredDocuments = form.requiredDocuments;
+  const sections = [
+    form.vacancyDetails && `## Vacancy breakdown\n${form.vacancyDetails}`,
+    form.selectionProcess && `## Selection process\n${form.selectionProcess}`,
+  ].filter(Boolean);
+  if (sections.length) content.bodyMarkdown = sections.join("\n\n");
   return content;
 }
 
@@ -376,7 +373,7 @@ export function NoticeEditor({ editId }: { editId?: string }) {
   const [version, setVersion] = useState<number | null>(null);
   const [category, setCategory] = useState("");
   const [mode, setMode] = useState<'template' | 'markdown'>('template');
-  const [preview, setPreview] = useState(false);
+  const [preview, setPreview] = useState(true);
   const [slug, setSlug] = useState("");
   const [slugManual, setSlugManual] = useState(false);
   const [form, setForm] = useState<Record<string, string>>({ examBody: 'Other', state: 'All India', qualification: 'any' });
