@@ -18,6 +18,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  other: {
+    "google-adsense-account": "ca-pub-2705999165319394",
+  },
   metadataBase: new URL(
     process.env.SITE_URL ||
       (process.env.VERCEL_PROJECT_PRODUCTION_URL
