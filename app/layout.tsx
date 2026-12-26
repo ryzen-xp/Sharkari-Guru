@@ -52,6 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2705999165319394"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-full bg-cream font-sans text-navy-900 dark:bg-navy-950 dark:text-navy-50">
         <AppProvider>
