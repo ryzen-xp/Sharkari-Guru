@@ -9,11 +9,6 @@ import { HttpError, requirePermission } from './policy.ts';
 import { transaction } from './db/database.ts';
 
 export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.Pool, auth: Auth) {
-  const owner = async (request: FastifyRequest) => {
-    const actor = await getStaff(pool, auth, request);
-    if (!actor.owner) throw new HttpError(403, 'Owner access required');
-    return actor;
-  };
   const authenticate = async (request: FastifyRequest) => {
     const token = request.headers.authorization?.match(/^Bearer (sg_[a-f0-9]{64})$/)?.[1];
     if (!token) throw new HttpError(401, 'A valid integration token is required');
@@ -28,13 +23,16 @@ export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.P
   };
 
   app.get('/api/v1/staff/integrations', async request => {
-    const actor = await owner(request);
+    const actor = await getStaff(pool, auth, request);
     const { rows } = await pool.query('SELECT id,name,categories,created_at,expires_at,revoked_at FROM integration_tokens WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100', [actor.id]);
     return { items: rows };
   });
   app.post('/api/v1/staff/integrations', { schema: { body: { type: 'object', additionalProperties: false, required: ['name', 'categories'], properties: { name: { type: 'string', minLength: 1, maxLength: 80, pattern: '\\S' }, categories: { type: 'array', minItems: 1, maxItems: categories.length, uniqueItems: true, items: { type: 'string', enum: categories } } } } } }, async (request, reply) => {
-    const actor = await owner(request);
+    const actor = await getStaff(pool, auth, request);
     const input = request.body as { name: string; categories: string[] };
+    for (const category of input.categories) {
+      requirePermission(actor, 'content.create', { category, authorId: actor.id });
+    }
     const token = `sg_${randomBytes(32).toString('hex')}`;
     const hash = createHash('sha256').update(token).digest('hex');
     const integration = await transaction(pool, async client => {
@@ -45,7 +43,7 @@ export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.P
     return reply.code(201).send({ ...integration, token });
   });
   app.delete('/api/v1/staff/integrations/:id', { schema: { params: { type: 'object', required: ['id'], properties: { id: { type: 'string', format: 'uuid' } } } } }, async (request, reply) => {
-    const actor = await owner(request);
+    const actor = await getStaff(pool, auth, request);
     await transaction(pool, async client => {
       const { rowCount } = await client.query('UPDATE integration_tokens SET revoked_at=now() WHERE id=$1 AND user_id=$2 AND revoked_at IS NULL', [(request.params as { id: string }).id, actor.id]);
       if (!rowCount) throw new HttpError(404, 'Active connection not found');

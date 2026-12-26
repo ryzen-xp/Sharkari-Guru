@@ -6,7 +6,7 @@ This local MCP server lets an AI assistant submit source-backed drafts. It does 
 
 1. Install dependencies (`pnpm install`) and build (`pnpm --filter @sharkari/api build`).
 2. Restart the API. Its normal startup applies migration `004_publication_integrations.sql`, which adds publication timestamps and connection tokens.
-3. Sign in as the owner. Open **Team & roles → AI connections** (`/admin/integrations`). Create a token restricted to the required categories. Copy it once; only its SHA-256 hash is stored in the database. Tokens expire in 30 days and can be revoked from this page.
+3. Sign in as an active staff member or owner. Open **AI connections** in your workspace (`/staff/integrations`; the owner’s existing `/admin/integrations` link also works). Create a token restricted to the required categories. Copy it once; only its SHA-256 hash is stored in the database. Tokens expire in 30 days and can be revoked from this page. Staff can select only categories where they currently have permission to create posts. Each person can list and revoke only their own connections. The page also provides a copyable MCP configuration with a token placeholder.
 4. Add this stdio server to an MCP-compatible local client. Replace the path, origin, and token placeholders:
 
 ```json

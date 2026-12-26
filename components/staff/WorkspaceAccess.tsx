@@ -61,7 +61,7 @@ export function WorkspaceGuard({ children, ownerOnly = false }: { children: Reac
     <div className="mx-auto max-w-6xl px-4 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy-100 pb-4 dark:border-navy-800">
         <nav aria-label="Workspace" className="flex flex-wrap gap-1">
-          {[['/profile', 'My profile'], ['/staff', 'Posts'], ...(current.access.isOwner ? [['/admin', 'Team & roles'], ['/admin/integrations', 'AI connections']] : [])].map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} className={`rounded-xl px-4 py-3 text-sm font-semibold ${pathname === href ? 'bg-navy-900 text-white dark:bg-navy-800' : 'text-navy-600 hover:bg-navy-50 dark:text-navy-200 dark:hover:bg-navy-800'}`}>{label}</Link>)}
+          {[['/profile', 'My profile'], ['/staff', 'Posts'], ...(current.access.isOwner ? [['/admin', 'Team & roles']] : []), ['/staff/integrations', 'AI connections']].map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} className={`rounded-xl px-4 py-3 text-sm font-semibold ${pathname === href ? 'bg-navy-900 text-white dark:bg-navy-800' : 'text-navy-600 hover:bg-navy-50 dark:text-navy-200 dark:hover:bg-navy-800'}`}>{label}</Link>)}
         </nav>
         <div className="flex flex-wrap gap-2" aria-label="Your roles">{(current.access.isOwner ? ['Owner'] : current.access.roles.length ? current.access.roles : ['No roles assigned']).map(role => <span key={role} className="rounded-full bg-saffron-50 px-3 py-1.5 text-xs font-semibold text-saffron-800 dark:bg-navy-800 dark:text-saffron-300">{role}</span>)}</div>
       </div>

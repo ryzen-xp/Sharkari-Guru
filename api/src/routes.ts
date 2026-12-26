@@ -29,7 +29,7 @@ export async function registerRoutes(app: FastifyInstance, pool: pg.Pool, auth: 
   app.get('/api/v1/me', async (request,reply) => {
     const session = await auth.api.getSession({headers:fromNodeHeaders(request.headers)});
     if (!session) return reply.code(401).send({error:'unauthenticated'});
-    return { id:session.user.id, name:session.user.name, email:session.user.email };
+    return { id:session.user.id, name:session.user.name, email:session.user.email, image:session.user.image ?? null };
   });
 
   app.get('/api/v1/me/staff-status', async (request, reply) => {

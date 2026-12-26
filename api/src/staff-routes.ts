@@ -37,14 +37,14 @@ export async function registerStaffRoutes(app: FastifyInstance,pool: pg.Pool,aut
     if (!actor.owner) return reply.code(403).send({error:'forbidden'});
     const {rows} = await pool.query(`
       SELECT s.user_id, s.active, s.is_owner,
-             u.name, u.email,
+             u.name, u.email, u.image,
              COALESCE(json_agg(r.name) FILTER (WHERE r.name IS NOT NULL), '[]') AS roles,
              COALESCE(json_agg(r.id) FILTER (WHERE r.id IS NOT NULL), '[]') AS role_ids
       FROM staff s
       JOIN "user" u ON u.id = s.user_id
       LEFT JOIN staff_roles sr ON sr.user_id = s.user_id
       LEFT JOIN roles r ON r.id = sr.role_id
-      GROUP BY s.user_id, s.active, s.is_owner, u.name, u.email
+      GROUP BY s.user_id, s.active, s.is_owner, u.name, u.email, u.image
       ORDER BY s.is_owner DESC, u.name`);
     return {items: rows};
   });
@@ -77,6 +77,15 @@ export async function registerStaffRoutes(app: FastifyInstance,pool: pg.Pool,aut
       await client.query("INSERT INTO audit_events(actor_id,action,resource_id) VALUES ($1,'staff.remove',$2)",[actor.id,id]);
     });
     return reply.code(204).send();
+  });
+  app.put('/api/v1/staff/users/:id', {schema:{params:{type:'object',required:['id'],properties:{id:{type:'string',minLength:1,maxLength:100}}},body:{type:'object',additionalProperties:false,required:['name'],properties:{name:{type:'string',minLength:1,maxLength:120,pattern:'\\S'}}}}}, async request => {
+    const actor = await getStaff(pool, auth, request);
+    if (!actor.owner) throw new HttpError(403, 'Owner access required');
+    const { id } = request.params as { id: string };
+    const name = (request.body as { name: string }).name.trim();
+    const { rows: [user] } = await pool.query('UPDATE "user" SET name=$1 WHERE id=$2 RETURNING id,name,email,image', [name, id]);
+    if (!user) throw new HttpError(404, 'Staff member not found');
+    return user;
   });
   app.put('/api/v1/staff/users/:id/roles',{schema:{params:{type:'object',required:['id'],properties:{id:{type:'string',minLength:1,maxLength:100}}},body:{type:'object',additionalProperties:false,required:['roleIds'],properties:{roleIds:{type:'array',maxItems:20,uniqueItems:true,items:{type:'string',format:'uuid'}}}}}},async request=>{
     const actor=await getStaff(pool,auth,request);

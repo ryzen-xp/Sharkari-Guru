@@ -76,7 +76,7 @@ export default function ProfilePage() {
         </div>
         <div className="px-5 pb-6 sm:px-8 sm:pb-8">
           <div className="relative -mt-8 flex flex-wrap items-end justify-between gap-3">
-            <span className="flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white bg-saffron-100 text-2xl font-bold text-saffron-800 shadow-sm dark:border-navy-900">{initials}</span>
+            <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-saffron-100 text-2xl font-bold text-saffron-800 shadow-sm dark:border-navy-900" style={user.image ? { backgroundImage: `url(${user.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>{!user.image && initials}</span>
             <span className="mb-1 inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-700 dark:bg-navy-800 dark:text-navy-100">
               {isOwner ? <KeyIcon size={14} /> : <UserIcon size={14} />}{role}
             </span>

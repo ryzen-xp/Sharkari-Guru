@@ -7,7 +7,7 @@ import { categories } from './content-schema.ts';
 export function createDraftServer(origin: string, token: string) {
   const url = new URL(origin);
   if (url.origin !== origin || url.username || url.password || (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)))) throw new Error('SHARKARI_API_URL must be an HTTPS origin, or HTTP localhost for development.');
-  if (!/^sg_[a-f0-9]{64}$/.test(token)) throw new Error('Set SHARKARI_API_TOKEN to a connection token created in Team & roles → AI connections.');
+  if (!/^sg_[a-f0-9]{64}$/.test(token)) throw new Error('Set SHARKARI_API_TOKEN to a connection token created in the staff workspace → AI connections.');
   const server = new McpServer({ name: 'sharkari-guru-drafts', version: '1.0.0' });
   const call = async (path: string, body?: unknown) => {
     try {
