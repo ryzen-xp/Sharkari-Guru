@@ -4,24 +4,11 @@ import { CATEGORY_META } from "@/lib/constants";
 import { filterPosts, paginate, queryFromSearchParams, sortPosts } from "@/lib/filters";
 import type { Category } from "@/lib/types";
 import { Suspense } from "react";
-import { SkeletonCard } from "@/components/shared/EmptyState";
+import { ListingSkeleton } from "@/components/shared/PageSkeletons";
 
 export type SearchParamsPromise = Promise<
   Record<string, string | string[] | undefined>
 >;
-
-function ListingFallback() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <div className="h-8 w-48 animate-pulse rounded bg-navy-100 dark:bg-navy-800" />
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <SkeletonCard key={i} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 async function CategoryListing({
   category,
@@ -49,15 +36,16 @@ async function CategoryListing({
   );
 }
 
-export function CategoryRoute({
+export async function CategoryRoute({
   category,
   searchParams,
 }: {
   category: Category;
   searchParams: SearchParamsPromise;
 }) {
+  const params = await searchParams;
   return (
-    <Suspense fallback={<ListingFallback />}>
+    <Suspense key={JSON.stringify([category, params])} fallback={<ListingSkeleton />}>
       <CategoryListing category={category} searchParams={searchParams} />
     </Suspense>
   );

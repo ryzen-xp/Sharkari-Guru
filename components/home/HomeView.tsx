@@ -32,6 +32,17 @@ export function HomeView({
   upcoming: CalendarEvent[];
 }) {
   const { t } = useApp();
+  const schemes = portalPosts.filter(post => post.category === "yojana").map(post => ({
+    title: post.titleEn,
+    titleHi: post.titleHi,
+    href: `/${post.category}/${post.slug}`,
+    detailPath: `/${post.category}/${post.slug}`,
+    source: "Sharkari Guru",
+  }));
+  const highlightedSchemes = [
+    ...schemes,
+    ...portalUpdates.groups.yojana.filter(entry => !schemes.some(scheme => scheme.detailPath === entry.detailPath)),
+  ];
   return (
     <>
       <div className="relative isolate overflow-hidden bg-navy-900">
@@ -39,7 +50,7 @@ export function HomeView({
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-64 -z-10 size-[650px] rounded-full border border-white/10 shadow-[0_0_0_70px_rgba(255,255,255,0.025),0_0_0_140px_rgba(255,255,255,0.02)]" />
         <UrgentTicker items={announcements} />
         <HeroSearch>
-          <HeroHighlights jobs={jobs} schemes={portalUpdates.groups.yojana} />
+          <HeroHighlights jobs={jobs} schemes={highlightedSchemes} />
         </HeroSearch>
       </div>
       <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">

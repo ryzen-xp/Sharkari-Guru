@@ -1,11 +1,13 @@
+import { Suspense } from "react";
+import { HomeSkeleton } from "@/components/shared/PageSkeletons";
 import { HomeView } from "@/components/home/HomeView";
 import { getAnnouncements } from "@/lib/announcements";
 import { getPublicPosts } from "@/lib/public-posts";
 import { getClosingSoon, getLatestByCategory, getUpcomingEvents } from "@/lib/filters";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
-export default async function Home() {
+async function HomeContent() {
   const posts = await getPublicPosts();
   const now = new Date();
   return (
@@ -18,4 +20,8 @@ export default async function Home() {
       upcoming={getUpcomingEvents(posts, now, 8)}
     />
   );
+}
+
+export default function Home() {
+  return <Suspense fallback={<HomeSkeleton />}><HomeContent /></Suspense>;
 }

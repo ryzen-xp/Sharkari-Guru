@@ -1,5 +1,5 @@
 import { ListingPage } from "@/components/listing/ListingPage";
-import { SkeletonCard } from "@/components/shared/EmptyState";
+import { ListingSkeleton } from "@/components/shared/PageSkeletons";
 import { getPublicPosts } from "@/lib/public-posts";
 import { filterPosts, paginate, queryFromSearchParams, sortPosts } from "@/lib/filters";
 import type { Metadata } from "next";
@@ -31,23 +31,14 @@ async function SearchResults({
   );
 }
 
-export default function SearchPage({
+export default async function SearchPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const params = await searchParams;
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <SkeletonCard key={i} />
-            ))}
-          </div>
-        </div>
-      }
-    >
+    <Suspense key={JSON.stringify(params)} fallback={<ListingSkeleton />}>
       <SearchResults searchParams={searchParams} />
     </Suspense>
   );

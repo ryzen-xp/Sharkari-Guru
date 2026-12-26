@@ -36,7 +36,7 @@ export function toPublicPost(notice: PublishedNotice): Post {
   };
 }
 
-// No persistent cache: publishing, taking offline, and deleting are reflected on the next request.
+// Cache public responses across requests; refresh stale content in the background after 60 seconds.
 export const getPublicPosts = cache(async (category?: Category, slug?: string): Promise<Post[]> => {
   const origin = process.env.API_ORIGIN;
   if (!origin) return samplePosts.filter(post => (!category || post.category === category) && (!slug || post.slug === slug)).sort(sortByPublished);
@@ -47,7 +47,7 @@ export const getPublicPosts = cache(async (category?: Category, slug?: string): 
     url.searchParams.set('offset', String(offset));
     if (category) url.searchParams.set('category', category);
     if (slug) url.searchParams.set('slug', slug);
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    const response = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Published posts are temporarily unavailable. Please try again.');
     const { items } = await response.json() as { items: PublishedNotice[] };
     posts.push(...items.filter(item => CATEGORIES.includes(item.category)).map(toPublicPost));

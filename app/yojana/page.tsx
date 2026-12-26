@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 import { getPublicPosts } from "@/lib/public-posts";
 import { PostList } from "@/components/listing/PostList";
 import type { Metadata } from "next";
