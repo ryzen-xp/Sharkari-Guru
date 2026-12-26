@@ -1,0 +1,42 @@
+# AI draft connector
+
+This local MCP server lets an AI assistant submit source-backed drafts. It does not fetch arbitrary websites or publish posts. The host assistant uses its browsing tools to read official sources, then calls the connector. Writers edit the draft; another reviewer approves it before publication.
+
+## Setup
+
+1. Install dependencies (`pnpm install`) and build (`pnpm --filter @sharkari/api build`).
+2. Restart the API. Its normal startup applies migration `004_publication_integrations.sql`, which adds publication timestamps and connection tokens.
+3. Sign in as the owner. Open **Team & roles → AI connections** (`/admin/integrations`). Create a token restricted to the required categories. Copy it once; only its SHA-256 hash is stored in the database. Tokens expire in 30 days and can be revoked from this page.
+4. Add this stdio server to an MCP-compatible local client. Replace the path, origin, and token placeholders:
+
+```json
+{
+  "mcpServers": {
+    "sharkari-guru": {
+      "command": "node",
+      "args": ["/absolute/path/to/Sharkari-Guru/api/dist/mcp.js"],
+      "env": {
+        "SHARKARI_API_URL": "https://your-site.example",
+        "SHARKARI_API_TOKEN": "YOUR_CONNECTION_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Use the site origin that proxies `/api` to Fastify, or the API origin directly. HTTP is supported only for localhost development. This is a **stdio** connector for clients that launch local processes; it is not a remotely hosted HTTP MCP endpoint. Keep tokens in the client's private configuration, never in source control or frontend environment variables.
+
+## Tools
+
+- `get_posting_access`: checks token validity and lists categories currently allowed by both the token and its creator's role.
+- `create_draft`: accepts category, slug, and content. Required content fields: `titleEn`, `summary`, `officialUrl`, `sourceUrl`. Optional `bodyMarkdown` enables freeform posts; structured fields include dates, fee, eligibility, vacancies, and application instructions. Markdown is limited to 30,000 characters. URLs must use HTTPS.
+
+Example prompt:
+
+> Read this official recruitment notice using your browser. Check my Sharkari Guru posting access, then create a jobs draft with a source link, verified dates and eligibility, and a Markdown table. Omit information the source does not provide. Do not publish it.
+
+Drafts appear in `/staff`. Saving never makes a post public. The existing workflow remains draft → submitted → approved → published. Self-approval is prohibited, including for owners. An AI draft is attributed to the connection creator, so another authorized reviewer must approve it. Reusing a category/slug returns a conflict instead of duplicating the post; after a timeout, check the dashboard before retrying.
+
+Revoking a token, removing staff access, or deactivating the creator blocks subsequent calls. Category permissions are rechecked on every request. The bearer token authorizes only the integration endpoints; it cannot authenticate to staff publishing routes.
+
+Implemented with the [official MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk). The editor uses [react-markdown](https://github.com/remarkjs/react-markdown) and GFM, with raw HTML disabled.

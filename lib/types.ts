@@ -7,6 +7,9 @@ export const CATEGORIES = [
   "admission",
   "scholarship",
   "important",
+  "yojana",
+  "documents",
+  "10th-iti",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -113,6 +116,9 @@ export type Post = {
   howToHi: string;
   officialUrl: string;
   publishedAt: string;
+  createdAt?: string;
+  bodyMarkdown?: string;
+  sourceUrl?: string;
   status: PostStatus;
   organizationEn?: string;
   organizationHi?: string;

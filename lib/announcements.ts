@@ -18,7 +18,7 @@ export function getAnnouncements(posts: Post[], now = new Date()): Announcement[
   }).format(now);
   const active = posts.filter((post) =>
     (post.category === "jobs" || post.category === "admission" || post.category === "scholarship") &&
-    post.status !== "closed" && post.publishedAt <= today &&
+    post.status !== "closed" && post.publishedAt.slice(0, 10) <= today &&
     post.dates.start && post.dates.last && post.dates.start <= today && post.dates.last >= today,
   ).sort((a, b) => a.dates.last!.localeCompare(b.dates.last!)).slice(0, 3);
 

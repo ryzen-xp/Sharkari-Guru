@@ -149,3 +149,33 @@ body { overflow-wrap: break-word; }
   .announcement-copy, .announcement-pause { display: none; }
   .announcement-important { animation: none; }
 }
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  input, textarea, select { color: inherit; }
+  input::placeholder, textarea::placeholder { color: var(--color-navy-400); opacity: 1; }
+  .dark input::placeholder, .dark textarea::placeholder { color: var(--color-navy-300); }
+  option { background: var(--color-cream); color: var(--color-navy-900); }
+  .dark option { background: var(--color-navy-950); color: var(--color-navy-50); }
+}
+
+@layer components {
+  .markdown-body { @apply space-y-4 break-words text-sm leading-7 text-navy-800 dark:text-navy-100; }
+  .markdown-body h1 { @apply mt-8 text-2xl font-bold; }
+  .markdown-body h2 { @apply mt-7 border-b border-navy-100 pb-2 text-xl font-bold dark:border-navy-700; }
+  .markdown-body h3 { @apply mt-6 text-lg font-semibold; }
+  .markdown-body h4 { @apply mt-5 font-semibold; }
+  .markdown-body ul { @apply list-disc space-y-1 pl-6; }
+  .markdown-body ol { @apply list-decimal space-y-1 pl-6; }
+  .markdown-body li > ul, .markdown-body li > ol { @apply mt-2; }
+  .markdown-body a { @apply text-saffron-700 underline underline-offset-4 dark:text-saffron-300; }
+  .markdown-body blockquote { @apply border-l-4 border-saffron-400 bg-navy-50 px-4 py-3 dark:bg-navy-800; }
+  .markdown-body pre { @apply overflow-x-auto rounded-xl bg-navy-50 p-4 dark:bg-navy-950; }
+  .markdown-body code { @apply rounded bg-navy-50 px-1 py-0.5 text-xs dark:bg-navy-800; }
+  .markdown-body pre code { @apply bg-transparent p-0; }
+  .markdown-body table { @apply w-full border-collapse text-left; }
+  .markdown-body th, .markdown-body td { @apply border border-navy-200 px-3 py-2 dark:border-navy-700; }
+  .markdown-body th { @apply bg-navy-50 font-semibold dark:bg-navy-800; }
+  .markdown-body hr { @apply border-navy-100 dark:border-navy-700; }
+}

@@ -1,6 +1,6 @@
 import { ListingPage } from "@/components/listing/ListingPage";
 import { SkeletonCard } from "@/components/shared/EmptyState";
-import { posts } from "@/data/posts";
+import { getPublicPosts } from "@/lib/public-posts";
 import { filterPosts, paginate, queryFromSearchParams, sortPosts } from "@/lib/filters";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -12,6 +12,7 @@ async function SearchResults({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const posts = await getPublicPosts();
   const query = queryFromSearchParams(await searchParams);
   const filtered = sortPosts(filterPosts(posts, query), query.sort);
   const paged = paginate(filtered, query.page ?? 1);

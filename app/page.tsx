@@ -1,14 +1,16 @@
 import { HomeView } from "@/components/home/HomeView";
 import { getAnnouncements } from "@/lib/announcements";
-import { posts } from "@/data/posts";
+import { getPublicPosts } from "@/lib/public-posts";
 import { getClosingSoon, getLatestByCategory, getUpcomingEvents } from "@/lib/filters";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getPublicPosts();
   const now = new Date();
   return (
     <HomeView
+      portalPosts={posts}
       jobs={getLatestByCategory(posts, "jobs", 8)}
       results={getLatestByCategory(posts, "results", 8)}
       closingSoon={getClosingSoon(posts, 6, now)}

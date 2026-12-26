@@ -50,6 +50,9 @@ const ORG: Record<ExamBody, { en: string; hi: string }> = {
 };
 
 const SELECTION: Record<Post["category"], { en: string; hi: string }> = {
+  yojana: { en: "Check the official scheme guidelines", hi: "आधिकारिक योजना निर्देश देखें" },
+  documents: { en: "Check the official document requirements", hi: "आधिकारिक दस्तावेज़ आवश्यकताएँ देखें" },
+  "10th-iti": { en: "Check the official recruitment notice", hi: "आधिकारिक भर्ती सूचना देखें" },
   jobs: { en: "CBT / Written examination (as per official notice)", hi: "सीबीटी / लिखित परीक्षा (आधिकारिक नोटिस के अनुसार)" },
   results: { en: "Result / allotment as published by the authority", hi: "विभाग द्वारा जारी रिजल्ट / आवंटन" },
   "admit-card": { en: "Download e-admit card and appear at the allotted centre", hi: "ई-एडमिट कार्ड डाउनलोड कर आवंटित केंद्र पर परीक्षा दें" },

@@ -41,7 +41,7 @@ export async function transition(pool: pg.Pool, actor: Actor, id: string, versio
     } else {
       const state = { submit: 'submitted', review: 'approved', publish: 'published' }[action];
       await client.query('UPDATE revisions SET state=$1, reviewer_id=CASE WHEN $2 THEN $3 ELSE reviewer_id END WHERE id=$4', [state,action==='review',actor.id,revision.id]);
-      if (action === 'publish') await client.query('UPDATE notices SET published_revision=$1,archived=false WHERE id=$2', [revision.id,id]);
+      if (action === 'publish') await client.query('UPDATE notices SET published_revision=$1,published_at=now(),archived=false WHERE id=$2', [revision.id,id]);
     }
     await client.query('UPDATE notices SET version=version+1,updated_at=now() WHERE id=$1', [id]);
     await audit(client,actor.id,`content.${action}`,id);

@@ -30,47 +30,52 @@ function emit() {
   listeners.forEach((l) => l());
 }
 
+function readPreference(key: string): string | null {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
 function readStorage(): Prefs {
+  const storedLang = readPreference(LANG_KEY);
+  const storedTheme = readPreference(THEME_KEY);
+  let savedIds: string[] = [];
   try {
-    const storedLang = localStorage.getItem(LANG_KEY);
-    const storedTheme = localStorage.getItem(THEME_KEY);
-    const storedSaved = localStorage.getItem(SAVED_KEY);
-    let lang: Lang = "en";
-    let theme: Theme = "light";
-    let savedIds: string[] = [];
-    if (storedLang === "hi" || storedLang === "en") lang = storedLang;
-    if (storedTheme === "dark" || storedTheme === "light") {
-      theme = storedTheme;
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      theme = "dark";
-    }
-    if (storedSaved) {
-      const parsed = JSON.parse(storedSaved) as unknown;
-      if (Array.isArray(parsed)) {
-        savedIds = parsed.filter((id): id is string => typeof id === "string");
-      }
-    }
-    return { lang, theme, savedIds };
-  } catch {
-    return defaultPrefs;
-  }
+    const parsed: unknown = JSON.parse(readPreference(SAVED_KEY) ?? "[]");
+    if (Array.isArray(parsed)) savedIds = parsed.filter((id): id is string => typeof id === "string");
+  } catch { /* A damaged saved list must not reset the user's theme. */ }
+  return {
+    lang: storedLang === "hi" ? "hi" : "en",
+    theme: storedTheme === "dark" || storedTheme === "light" ? storedTheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+    savedIds,
+  };
 }
 
 function applyDom(next: Prefs) {
   document.documentElement.lang = next.lang === "hi" ? "hi" : "en";
   document.documentElement.classList.toggle("dark", next.theme === "dark");
+  document.documentElement.style.colorScheme = next.theme;
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  if (!didRead && typeof window !== "undefined") {
+  const sync = () => { prefs = readStorage(); applyDom(prefs); emit(); };
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemTheme = () => { if (!readPreference(THEME_KEY)) sync(); };
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || [LANG_KEY, THEME_KEY, SAVED_KEY].includes(event.key)) sync();
+  };
+  if (!didRead) {
     didRead = true;
-    const next = readStorage();
-    prefs = next;
-    applyDom(next);
+    prefs = readStorage();
+    applyDom(prefs);
     queueMicrotask(emit);
   }
-  return () => listeners.delete(listener);
+  window.addEventListener("storage", onStorage);
+  media.addEventListener("change", onSystemTheme);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+    media.removeEventListener("change", onSystemTheme);
+  };
 }
 
 function getSnapshot() {
@@ -82,10 +87,11 @@ function getServerSnapshot() {
 }
 
 function writePrefs(next: Prefs) {
+  const themeChanged = next.theme !== prefs.theme;
   prefs = next;
   try {
     localStorage.setItem(LANG_KEY, next.lang);
-    localStorage.setItem(THEME_KEY, next.theme);
+    if (themeChanged) localStorage.setItem(THEME_KEY, next.theme);
     localStorage.setItem(SAVED_KEY, JSON.stringify(next.savedIds));
   } catch {
     /* ignore */

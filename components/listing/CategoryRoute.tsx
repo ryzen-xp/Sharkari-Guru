@@ -1,5 +1,5 @@
 import { ListingPage } from "@/components/listing/ListingPage";
-import { posts } from "@/data/posts";
+import { getPublicPosts } from "@/lib/public-posts";
 import { CATEGORY_META } from "@/lib/constants";
 import { filterPosts, paginate, queryFromSearchParams, sortPosts } from "@/lib/filters";
 import type { Category } from "@/lib/types";
@@ -30,6 +30,7 @@ async function CategoryListing({
   category: Category;
   searchParams: SearchParamsPromise;
 }) {
+  const posts = await getPublicPosts(category);
   const query = queryFromSearchParams(await searchParams);
   const filtered = sortPosts(filterPosts(posts, { ...query, category }), query.sort);
   const paged = paginate(filtered, query.page ?? 1);

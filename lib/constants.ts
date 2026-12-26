@@ -11,6 +11,9 @@ export const CATEGORY_META: Record<
     accent: string;
   }
 > = {
+  yojana: { href: "/yojana", labelKey: "latestYojana", listingKey: "latestYojana", ctaKey: "applyNow", accent: "bg-emerald-700 text-white" },
+  documents: { href: "/documents", labelKey: "documents", listingKey: "documents", ctaKey: "downloadNow", accent: "bg-sky-700 text-white" },
+  "10th-iti": { href: "/10th-iti", labelKey: "tradeJobs", listingKey: "tradeJobs", ctaKey: "applyNow", accent: "bg-navy-800 text-white" },
   jobs: {
     href: "/jobs",
     labelKey: "jobs",

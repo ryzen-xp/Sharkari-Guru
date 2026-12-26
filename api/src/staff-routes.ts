@@ -1,3 +1,4 @@
+import { categories, contentSchema, draftSchema } from './content-schema.ts';
 import { assignRoles } from './roles.ts';
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
@@ -7,14 +8,6 @@ import { createNotice,transition,editNotice,deleteNotice,type Content } from './
 import { HttpError,requireDelegation,requirePermission,permissions,type Grant } from './policy.ts';
 import { transaction } from './db/database.ts';
 
-const categories=['jobs','results','admit-card','answer-key','admission','scholarship','important','syllabus','yojana','documents','10th-iti'];
-const contentSchema={type:'object',additionalProperties:false,required:['titleEn','summary','sourceUrl','officialUrl'],properties:{
-  ...Object.fromEntries(['examBody','state','qualification','fee','ageLimit','eligibilityEn','eligibilityHi','howToEn','howToHi','beneficiaries','benefit'].map(key=>[key,{type:'string',maxLength:10000}])),
-  vacancies:{type:'integer',minimum:0},
-  dates:{type:'object',additionalProperties:false,properties:Object.fromEntries(['start','last','exam','result'].map(key=>[key,{type:'string',format:'date'}]))},
-  titleEn:{type:'string',minLength:3,maxLength:300}, titleHi:{type:'string',maxLength:300},summary:{type:'string',minLength:1,maxLength:10000},
-  sourceUrl:{type:'string',maxLength:2048,format:'uri',pattern:'^https://'},officialUrl:{type:'string',maxLength:2048,format:'uri',pattern:'^https://'},
-}};
 export async function registerStaffRoutes(app: FastifyInstance,pool: pg.Pool,auth: Auth,origin: string) {
   const allowedOrigins = new Set([origin]);
   app.addHook('preHandler',async(request,reply)=>{
@@ -26,13 +19,27 @@ export async function registerStaffRoutes(app: FastifyInstance,pool: pg.Pool,aut
     }
   });
 
+  app.get('/api/v1/staff/access', async request => {
+    const actor = await getStaff(pool, auth, request);
+    const { rows } = await pool.query('SELECT r.name FROM roles r JOIN staff_roles sr ON sr.role_id=r.id WHERE sr.user_id=$1 ORDER BY r.name', [actor.id]);
+    return {
+      isOwner: actor.owner,
+      roles: rows.map(row => row.name as string),
+      createCategories: categories.filter(category => {
+        try { requirePermission(actor, 'content.create', { category, authorId: actor.id }); return true; }
+        catch { return false; }
+      }),
+    };
+  });
+
   app.get('/api/v1/staff/users', async (request, reply) => {
     const actor = await getStaff(pool, auth, request);
     if (!actor.owner) return reply.code(403).send({error:'forbidden'});
     const {rows} = await pool.query(`
       SELECT s.user_id, s.active, s.is_owner,
              u.name, u.email,
-             COALESCE(json_agg(r.name) FILTER (WHERE r.name IS NOT NULL), '[]') AS roles
+             COALESCE(json_agg(r.name) FILTER (WHERE r.name IS NOT NULL), '[]') AS roles,
+             COALESCE(json_agg(r.id) FILTER (WHERE r.id IS NOT NULL), '[]') AS role_ids
       FROM staff s
       JOIN "user" u ON u.id = s.user_id
       LEFT JOIN staff_roles sr ON sr.user_id = s.user_id
@@ -105,11 +112,11 @@ export async function registerStaffRoutes(app: FastifyInstance,pool: pg.Pool,aut
     requirePermission(actor,'content.edit',{category:notice.category,authorId:notice.author_id});
     return notice;
   });
-  app.post('/api/v1/staff/notices',{schema:{body:{type:'object',additionalProperties:false,required:['category','slug','content'],properties:{category:{type:'string',enum:categories},slug:{type:'string',maxLength:180,pattern:'^[a-z0-9]+(-[a-z0-9]+)*$'},content:contentSchema}}}},async(request,reply)=>{
+  app.post('/api/v1/staff/notices',{bodyLimit:128000,schema:{body:draftSchema}},async(request,reply)=>{
     const actor=await getStaff(pool,auth,request);
     return reply.code(201).send(await createNotice(pool,actor,request.body as {category:string;slug:string;content:Content}));
   });
-  app.put('/api/v1/staff/notices/:id',{schema:{params:idSchema,body:{type:'object',additionalProperties:false,required:['version','content'],properties:{version:{type:'integer',minimum:1},content:contentSchema}}}},async request=>{
+  app.put('/api/v1/staff/notices/:id',{bodyLimit:128000,schema:{params:idSchema,body:{type:'object',additionalProperties:false,required:['version','content'],properties:{version:{type:'integer',minimum:1},content:contentSchema}}}},async request=>{
     const actor=await getStaff(pool,auth,request);
     const input=request.body as {version:number;content:Content};
     return editNotice(pool,actor,(request.params as {id:string}).id,input.version,input.content);

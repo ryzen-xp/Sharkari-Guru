@@ -3,10 +3,10 @@
 import { PostList } from "@/components/listing/PostList";
 import { useApp } from "@/components/providers/AppProvider";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { posts } from "@/data/posts";
+import type { Post } from "@/lib/types";
 import Link from "next/link";
 
-export function SavedView() {
+export function SavedView({ posts }: { posts: Post[] }) {
   const { savedIds, t, hydrated } = useApp();
   const saved = posts.filter((p) => savedIds.includes(p.id));
 

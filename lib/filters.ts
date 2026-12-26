@@ -16,7 +16,7 @@ const DAY_MS = 86_400_000;
 
 export function parseDate(iso?: string): Date | null {
   if (!iso) return null;
-  const d = new Date(`${iso}T12:00:00`);
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00` : iso);
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
@@ -42,7 +42,8 @@ export function getLiveStatus(post: Post, now = new Date()): PostStatus {
 export function isJustPublished(post: Post, now = new Date()): boolean {
   const published = parseDate(post.publishedAt);
   if (!published) return false;
-  return now.getTime() - published.getTime() <= 3 * DAY_MS;
+  const age = now.getTime() - published.getTime();
+  return age >= 0 && age <= 3 * DAY_MS;
 }
 
 const MONTHS_EN = [
@@ -200,12 +201,14 @@ export function filterPosts(all: Post[], query: FilterQuery): Post[] {
 }
 
 export function sortByPublished(a: Post, b: Post): number {
-  const byDate = b.publishedAt.localeCompare(a.publishedAt);
+  const timestamp = (value?: string) => value ? Date.parse(value) || 0 : 0;
+  const byDate = timestamp(b.publishedAt) - timestamp(a.publishedAt);
   if (byDate !== 0) return byDate;
-  // Same-day posts: newer additions (higher seed id / newer uuid) stay on top so old items sink.
+  const byCreated = timestamp(b.createdAt) - timestamp(a.createdAt);
+  if (byCreated !== 0) return byCreated;
+  // Numeric IDs order legacy samples only; UUIDs do not encode publication time.
   const na = Number(a.id), nb = Number(b.id);
-  if (Number.isFinite(na) && Number.isFinite(nb)) return nb - na;
-  return b.id.localeCompare(a.id);
+  return Number.isFinite(na) && Number.isFinite(nb) ? nb - na : 0;
 }
 
 export function sortPosts(list: Post[], sort: SortOption | undefined, now = new Date()): Post[] {

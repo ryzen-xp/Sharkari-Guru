@@ -218,6 +218,9 @@ export function UserIcon(props: IconProps) {
 }
 
 export const CATEGORY_ICONS = {
+  yojana: GrantIcon,
+  documents: CardIcon,
+  "10th-iti": BriefcaseIcon,
   jobs: BriefcaseIcon,
   results: TrophyIcon,
   "admit-card": CardIcon,

@@ -20,12 +20,15 @@ export { inter, noto };
 
 export const themeInitScript = `
 (function () {
+  var theme = null;
+  var lang = null;
   try {
-    var t = localStorage.getItem("sharkari-theme");
-    var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    if (dark) document.documentElement.classList.add("dark");
-    var l = localStorage.getItem("sharkari-lang");
-    if (l === "hi") document.documentElement.lang = "hi";
+    theme = localStorage.getItem("sharkari-theme");
+    lang = localStorage.getItem("sharkari-lang");
   } catch (e) {}
+  var dark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
 })();
 `;

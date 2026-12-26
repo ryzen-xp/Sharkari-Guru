@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/shared/Markdown";
 import { PostCard } from "@/components/listing/PostCard";
 import { ShortDetails } from "@/components/post/DateTable";
 import { EligibilityBlock, HowToSteps, SelectionMode } from "@/components/post/EligibilityBlock";
@@ -74,6 +75,7 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
 
       <p className="mt-6 text-sm leading-7 text-navy-800 dark:text-navy-100">{d.summary}</p>
 
+      {post.bodyMarkdown ? <section className="surface mt-8 p-5 sm:p-8" aria-label="Post details"><Markdown>{post.bodyMarkdown}</Markdown></section> : <>
       <div className="mt-8">
         <ShortDetails
           title={`${d.organization} : ${t("shortDetails")}`}
@@ -103,6 +105,7 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
         <FaqList title={t("faq")} faqs={d.faqs} />
       </div>
 
+      </>}
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={post.officialUrl}
