@@ -32,7 +32,7 @@ export function toPublicPost(notice: PublishedNotice): Post {
       text('howToEn') && `## How to apply\n${text('howToEn')}`,
     ].filter(Boolean).join('\n\n') : ''),
     status: notice.category === 'results' ? 'result-out' : 'open',
-    links: [{ labelEn: 'Official notification', labelHi: 'आधिकारिक सूचना', href: text('sourceUrl') }],
+    links: [{ labelEn: 'Official notification', labelHi: 'Official notification', href: text('sourceUrl') }, ...(Array.isArray(content.extraLinks) ? content.extraLinks.filter((link): link is {title: string; url: string} => typeof link?.title === 'string' && typeof link?.url === 'string').map(link => ({ labelEn: link.title, labelHi: link.title, href: link.url })) : [])],
   };
 }
 

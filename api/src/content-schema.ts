@@ -2,6 +2,8 @@ export const categories=['jobs','results','admit-card','answer-key','admission',
 export const contentSchema={type:'object',additionalProperties:false,required:['titleEn','summary','sourceUrl','officialUrl'],properties:{
   ...Object.fromEntries(['examBody','state','qualification','fee','ageLimit','eligibilityEn','eligibilityHi','howToEn','howToHi','beneficiaries','benefit','requiredDocuments'].map(key=>[key,{type:'string',maxLength:10000}])),
   vacancies:{type:'integer',minimum:0},
+  editorFields:{type:'object',maxProperties:200,additionalProperties:{type:'string',maxLength:30000}},
+  extraLinks:{type:'array',maxItems:30,items:{type:'object',additionalProperties:false,required:['title','url'],properties:{title:{type:'string',minLength:1,maxLength:120},url:{type:'string',maxLength:2048,format:'uri',pattern:'^https://'}}}},
   dates:{type:'object',additionalProperties:false,properties:Object.fromEntries(['start','last','exam','result'].map(key=>[key,{type:'string',format:'date'}]))},
   bodyMarkdown:{type:'string',minLength:1,maxLength:30000},
   titleEn:{type:'string',minLength:3,maxLength:300}, titleHi:{type:'string',maxLength:300},summary:{type:'string',minLength:1,maxLength:10000},

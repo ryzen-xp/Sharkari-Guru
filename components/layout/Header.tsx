@@ -96,8 +96,8 @@ export function Header() {
               className="inline-flex h-10 max-w-[7.5rem] items-center gap-1.5 rounded-full border border-navy-200 px-2 text-xs font-semibold text-navy-800 dark:border-navy-600 dark:text-navy-50"
               aria-label={t("profile")}
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-[10px] font-bold text-white dark:bg-saffron-500 dark:text-navy-950">
-                {user.name.slice(0, 1)}
+              <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-navy-900 text-[10px] font-bold text-white dark:bg-saffron-500 dark:text-navy-950" style={user.image ? { backgroundImage: `url(${user.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
+                {!user.image && user.name.slice(0, 1)}
               </span>
               <span className="hidden truncate sm:inline">{user.name.split(" ")[0]}</span>
             </Link>

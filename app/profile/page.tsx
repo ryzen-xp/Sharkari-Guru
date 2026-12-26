@@ -2,7 +2,6 @@
 
 import { useApp } from "@/components/providers/AppProvider";
 import { ArrowRightIcon, BookmarkIcon, BriefcaseIcon, KeyIcon, UserIcon } from "@/components/shared/Icons";
-import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { useSession } from "@/lib/session";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -111,12 +110,6 @@ export default function ProfilePage() {
           <section className="surface p-5 sm:p-6" aria-label="Workspace access"><p role="status" className="text-sm text-navy-600 dark:text-navy-200">We couldn’t check your workspace access.</p><button type="button" onClick={() => { setAccess(null); setAttempt(value => value + 1); }} className="mt-3 min-h-11 text-sm font-semibold text-saffron-700 dark:text-saffron-300">Try again</button></section>
         ) : null}
 
-        <section aria-labelledby="preferences-heading" className="surface p-5 sm:p-6 md:col-span-2">
-          <h2 id="preferences-heading" className="text-lg font-bold">Make it yours</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-8">
-            <div className="flex items-center justify-between gap-4"><div><p className="text-sm font-semibold">Appearance</p><p className="mt-1 text-xs text-navy-500 dark:text-navy-200">Switch between light and dark</p></div><ThemeToggle /></div>
-          </div>
-        </section>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy-100 pt-5 dark:border-navy-800">

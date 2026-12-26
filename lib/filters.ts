@@ -175,6 +175,10 @@ function haystack(post: Post): string {
     post.state,
     post.slug,
     post.eligibilityEn,
+    post.summaryEn,
+    post.bodyMarkdown,
+    post.qualification,
+    post.organizationEn,
     post.category,
   ]
     .join(" ")
@@ -195,7 +199,7 @@ export function filterPosts(all: Post[], query: FilterQuery): Post[] {
       }
     }
     if (query.examBody && post.examBody !== query.examBody) return false;
-    if (q && !haystack(post).includes(q)) return false;
+    if (q && !q.split(/\s+/).every(term => haystack(post).includes(term))) return false;
     return true;
   });
 }

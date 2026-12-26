@@ -82,7 +82,7 @@ export function FilterBar({
     <form
       aria-busy={pending}
       className="surface grid min-w-0 gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4"
-      onSubmit={(e) => e.preventDefault()}
+      onSubmit={(e) => { e.preventDefault(); update('q', String(new FormData(e.currentTarget).get('q') ?? '').trim()); }}
     >
       <div className="flex min-h-6 items-center justify-between gap-2 sm:col-span-2 lg:col-span-4"><h2 className="text-sm font-semibold">{t("filters")}</h2><span role="status" className="inline-flex items-center gap-2 text-xs text-navy-500 dark:text-navy-200">{pending ? <><LoaderIcon size={14} className="animate-spin" />{t("loading")}</> : null}</span></div>
       <label className="block text-xs font-medium text-navy-600 sm:col-span-2 lg:col-span-4 dark:text-navy-200">
@@ -90,6 +90,7 @@ export function FilterBar({
         <input
           key={query.q ?? ""}
           type="search"
+          name="q"
           defaultValue={query.q ?? ""}
           placeholder={t("searchPlaceholder")}
           className="mt-1 min-h-11 w-full rounded-xl border border-navy-200 bg-white px-3 py-2.5 text-sm text-navy-900 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
@@ -99,9 +100,9 @@ export function FilterBar({
               update("q", (e.target as HTMLInputElement).value.trim());
             }
           }}
-          onBlur={(e) => update("q", e.target.value.trim())}
         />
       </label>
+      <button type="submit" disabled={pending} className="min-h-11 rounded-xl bg-navy-900 px-4 py-2 font-semibold text-white dark:bg-saffron-600">{pending ? 'Searching…' : 'Search'}</button>
       {showCategory && !lockedCategory ? (
         <Select
           id="category"

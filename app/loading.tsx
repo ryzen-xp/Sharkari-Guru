@@ -2,12 +2,14 @@
 
 import { SkeletonCard } from "@/components/shared/EmptyState";
 import { useApp } from "@/components/providers/AppProvider";
+import { Logo } from "@/components/shared/Logo";
 
 export default function Loading() {
   const { t } = useApp();
   return (
     <div role="status" aria-busy="true" className="mx-auto max-w-6xl px-4 py-10">
       <span className="sr-only">{t("loading")}</span>
+      <div className="mb-6 flex items-center gap-3"><div className="animate-pulse"><Logo /></div><span className="text-sm text-navy-500">Loading…</span></div>
       <div aria-hidden="true">
         <div className="skeleton h-4 w-24" />
         <div className="skeleton mt-3 h-9 w-2/3 max-w-80" />
