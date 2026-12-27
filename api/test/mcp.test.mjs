@@ -1,3 +1,4 @@
+import { article } from './posting-guide.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -40,12 +41,12 @@ test('MCP stdio handshake, tool discovery, and draft submission work end to end'
   assert.deepEqual(list.result.tools.map(tool => tool.name).sort(), ['create_draft', 'get_posting_access']);
   const access = await request('tools/call', { name: 'get_posting_access', arguments: {} });
   assert.equal(access.result.isError, false);
-  const draft = await request('tools/call', { name: 'create_draft', arguments: { category: 'jobs', slug: 'verified-example', content: { titleEn: 'Verified example', summary: 'Official source summary.', officialUrl: 'https://example.gov', sourceUrl: 'https://example.gov/notice', bodyMarkdown: '## Eligibility\nSee official notice.' } } });
+  const draft = await request('tools/call', { name: 'create_draft', arguments: { category: 'jobs', slug: 'verified-example', content: { titleEn: 'Verified example', summary: 'Official source summary.', officialUrl: 'https://example.gov', sourceUrl: 'https://example.gov/notice', bodyMarkdown: article } } });
   assert.equal(draft.result.isError, false);
   assert.equal(JSON.parse(draft.result.content[0].text).state, 'draft');
   assert.equal(requests[1].path, '/api/v1/integrations/drafts');
   assert.equal(requests[1].authorization, `Bearer ${token}`);
-  assert.equal(requests[1].body.content.bodyMarkdown, '## Eligibility\nSee official notice.');
+  assert.equal(requests[1].body.content.bodyMarkdown, article);
   const invalid = await request('tools/call', { name: 'create_draft', arguments: { category: 'jobs', slug: 'bad' } });
   assert.equal(invalid.result.isError, true);
   assert.equal(requests.length, 2);

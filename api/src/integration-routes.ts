@@ -7,6 +7,7 @@ import { categories, draftSchema } from './content-schema.ts';
 import { createNotice, type Content } from './content.ts';
 import { HttpError, requirePermission } from './policy.ts';
 import { transaction } from './db/database.ts';
+import { postingGuide, draftQualityErrors } from './posting-guide.ts';
 
 export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.Pool, auth: Auth) {
   const authenticate = async (request: FastifyRequest) => {
@@ -54,12 +55,14 @@ export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.P
 
   app.get('/api/v1/integrations/access', async request => {
     const { allowedCategories } = await authenticate(request);
-    return { categories: allowedCategories, actions: ['create_draft'], reviewRequired: true };
+    return { categories: allowedCategories, actions: ['create_draft'], reviewRequired: true, postingGuide };
   });
   app.post('/api/v1/integrations/drafts', { bodyLimit: 128000, schema: { body: draftSchema }, config: { rateLimit: { max: 20, timeWindow: '1 minute' } } }, async (request, reply) => {
     const { actor, allowedCategories } = await authenticate(request);
     const input = request.body as { category: string; slug: string; content: Content };
     if (!allowedCategories.includes(input.category)) throw new HttpError(403, 'This connection cannot create posts in that category');
+    const qualityErrors = draftQualityErrors({ bodyMarkdown: input.content.bodyMarkdown });
+    if (qualityErrors.length) return reply.code(422).send({ error: 'Draft needs more verified detail', issues: qualityErrors });
     const notice = await createNotice(pool, actor, input);
     return reply.code(201).send({ id: notice.id, version: notice.version, state: 'draft', reviewRequired: true, editPath: `/staff/${notice.id}` });
   });

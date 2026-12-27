@@ -1,9 +1,18 @@
+import { article } from './posting-guide.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../dist/app.js';
 
 const token = `sg_${'a'.repeat(64)}`;
-const content = { titleEn: 'Verified recruitment', summary: 'Official notice summary', officialUrl: 'https://example.gov/jobs', sourceUrl: 'https://example.gov/notice.pdf', bodyMarkdown: '## Eligibility\nSee official notice.' };
+const content = { titleEn: 'Verified recruitment', summary: 'Official notice summary', officialUrl: 'https://example.gov/jobs', sourceUrl: 'https://example.gov/notice.pdf', bodyMarkdown: article };
+
+test('integration rejects thin drafts before database writes', async t => {
+  const { app, writes } = await setup(t);
+  const response = await app.inject({ method: 'POST', url: '/api/v1/integrations/drafts', headers: { authorization: `Bearer ${token}` }, payload: { category: 'jobs', slug: 'thin-draft', content: { ...content, bodyMarkdown: 'Please verify the details later.' } } });
+  assert.equal(response.statusCode, 422);
+  assert.ok(response.json().issues.length);
+  assert.ok(!writes.some(write => write.sql.startsWith('INSERT INTO notices')));
+});
 async function setup(t, { signedIn = false, validToken = true, active = true, owner = false, grants = [{ permission: 'content.create', categories: ['jobs'], ownership: 'own' }] } = {}) {
   const writes = [];
   const pool = {

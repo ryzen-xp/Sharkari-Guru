@@ -28,6 +28,10 @@ Use the site origin that proxies `/api` to Fastify, or the API origin directly. 
 
 ## Tools
 
+The connector sends a category-specific posting guide during initialization and in `get_posting_access`. AI drafts must include a complete `bodyMarkdown` article with at least 400 characters, three meaningful `##` sections, and a titled HTTPS source/action link. Short placeholders are rejected with actionable issues (HTTP 422 through the integration API). These are structural checks, not factual verification; never add filler or invent missing details. Brief source notices can still be handled manually through the staff editor.
+
+Use `extraLinks: [{ "title": "Apply online", "url": "https://official.example/application" }]` for additional verified actions. The portable skill is at `skills/sharkari-posting/SKILL.md` in the repository. Install it in your AI client's skill directory if supported; MCP instructions work independently of skill installation. Rebuild/restart the API and reconnect the local MCP process after updating to load the new schema and guide.
+
 - `get_posting_access`: checks token validity and lists categories currently allowed by both the token and its creator's role.
 - `create_draft`: accepts category, slug, and content. Required content fields: `titleEn`, `summary`, `officialUrl`, `sourceUrl`. Optional `bodyMarkdown` enables freeform posts; structured fields include dates, fee, eligibility, vacancies, and application instructions. Markdown is limited to 30,000 characters. URLs must use HTTPS.
 
