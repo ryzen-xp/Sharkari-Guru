@@ -65,7 +65,7 @@ export default function AdminPage() {
 
   const visible = staff.filter(member => `${member.name} ${member.email}`.toLowerCase().includes(query.toLowerCase()));
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-    <header><p className="eyebrow">Owner workspace</p><h1 className="mt-2 text-3xl font-bold tracking-tight">Team & roles</h1><p className="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">Give each person the access they need. Manage your team in one place.</p></header>
+    <header><p className="eyebrow">Administration</p><h1 className="mt-2 text-3xl font-bold tracking-tight">Team & permissions</h1><p className="mt-3 text-sm leading-6 text-navy-600 dark:text-navy-200">Give each person the access they need. Manage your team in one place.</p></header>
     {loading ? <p role="status" className="surface mt-6 p-8 text-center text-sm">Loading your team…</p> : loadError ? <div role="alert" className="surface mt-6 p-6"><p className="text-sm text-rose-700 dark:text-rose-300">{loadError}</p><button className={`${button} mt-4`} onClick={() => { setLoading(true); void load(); }}>Try again</button></div> : <>
       <div className="mt-6 grid grid-cols-3 gap-3">{[['Members', staff.length], ['Active', staff.filter(member => member.active).length], ['Roles', roles.length]].map(([label, value]) => <div key={label} className="surface p-4 sm:p-5"><p className="text-xs text-navy-500 dark:text-navy-200">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}</div>
       {error && <p role="alert" className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-800 dark:bg-rose-950 dark:text-rose-200">{error}</p>}

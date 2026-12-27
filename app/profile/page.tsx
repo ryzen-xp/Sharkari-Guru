@@ -99,11 +99,11 @@ export default function ProfilePage() {
 
         {isStaff ? (
           <section aria-labelledby="workspace-heading" className="surface border-saffron-200 p-5 sm:p-6 dark:border-saffron-800">
-            <div className="flex items-center gap-2 text-saffron-700 dark:text-saffron-300"><KeyIcon size={20} /><h2 id="workspace-heading" className="text-lg font-bold">{isOwner ? "Owner workspace" : "Staff workspace"}</h2></div>
-            <p className="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200">{isOwner ? "Manage site content and your team's access." : "Manage content and keep your updates moving."}</p>
+            <div className="flex items-center gap-2 text-saffron-700 dark:text-saffron-300"><KeyIcon size={20} /><h2 id="workspace-heading" className="text-lg font-bold">{isOwner ? "Administration" : "Publishing workspace"}</h2></div>
+            <p className="mt-2 text-sm leading-6 text-navy-600 dark:text-navy-200">{isOwner ? "Manage publishing and team access." : "Create and manage your posts."}</p>
             <div className="mt-5 space-y-3">
-              <Link href="/staff" className={linkStyle}><BriefcaseIcon className="shrink-0 text-navy-500 dark:text-navy-200" /><span className="flex-1 text-sm font-semibold">Staff dashboard</span><ArrowRightIcon size={17} className="shrink-0" /></Link>
-              {isOwner && <Link href="/admin" className={linkStyle}><UserIcon className="shrink-0 text-navy-500 dark:text-navy-200" /><span className="flex-1"><span className="block text-sm font-semibold">Manage staff</span><span className="mt-1 block text-xs text-navy-500 dark:text-navy-200">Team members, roles, and permissions</span></span><ArrowRightIcon size={17} className="shrink-0" /></Link>}
+              <Link href="/staff" className={linkStyle}><BriefcaseIcon className="shrink-0 text-navy-500 dark:text-navy-200" /><span className="flex-1 text-sm font-semibold">Manage posts</span><ArrowRightIcon size={17} className="shrink-0" /></Link>
+              {isOwner && <Link href="/admin" className={linkStyle}><UserIcon className="shrink-0 text-navy-500 dark:text-navy-200" /><span className="flex-1"><span className="block text-sm font-semibold">Team & permissions</span><span className="mt-1 block text-xs text-navy-500 dark:text-navy-200">Manage team access</span></span><ArrowRightIcon size={17} className="shrink-0" /></Link>}
             </div>
           </section>
         ) : currentAccess?.failed ? (
@@ -113,7 +113,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy-100 pt-5 dark:border-navy-800">
-        <Link href="/contact" className="inline-flex min-h-11 items-center text-sm text-navy-600 hover:text-saffron-700 dark:text-navy-200">Need help? Contact us</Link>
+        <Link href="/contact" className="inline-flex min-h-11 items-center text-sm text-navy-600 hover:text-saffron-700 dark:text-navy-200">Contact support</Link>
         <button type="button" disabled={signingOut} onClick={async () => {
           setError("");
           setSigningOut(true);
