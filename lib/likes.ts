@@ -1,6 +1,5 @@
 "use client";
 
-import { dummyLikeCount } from "@/lib/likes-count";
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 const KEY = "sharkari-liked-ids";
@@ -59,17 +58,12 @@ export function useLikes() {
 
   const isLiked = useCallback((id: string) => likedIds.includes(id), [likedIds]);
 
-  const countFor = useCallback(
-    (id: string) => dummyLikeCount(id) + (likedIds.includes(id) ? 1 : 0),
-    [likedIds],
-  );
-
   const toggle = useCallback((id: string) => {
     write(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
   }, []);
 
   return useMemo(
-    () => ({ likedIds, isLiked, countFor, toggle }),
-    [likedIds, isLiked, countFor, toggle],
+    () => ({ likedIds, isLiked, toggle }),
+    [likedIds, isLiked, toggle],
   );
 }

@@ -9,12 +9,12 @@
   --color-navy-800: #122c54;
   --color-navy-700: #1b3d6e;
   --color-navy-600: #274f88;
-  --color-navy-500: #3a66a4;
+  --color-navy-500: #64748b;
   --color-navy-400: #66809f;
   --color-navy-300: #94abc8;
-  --color-navy-200: #b7c9e3;
-  --color-navy-100: #d7e3f4;
-  --color-navy-50: #eef3fa;
+  --color-navy-200: #cbd5e1;
+  --color-navy-100: #e2e8f0;
+  --color-navy-50: #f1f5f9;
   --color-saffron-800: #873d10;
   --color-saffron-200: #fbd2ac;
   --color-saffron-700: #a84d0c;
@@ -24,7 +24,7 @@
   --color-saffron-300: #f5b782;
   --color-saffron-100: #fde8d4;
   --color-saffron-50: #fff4ea;
-  --color-cream: #f7f9fc;
+  --color-cream: #f8f9fa;
 }
 
 html {
@@ -91,7 +91,7 @@ canvas {
 /* Shared surfaces and interaction styles keep every route consistent. */
 @layer components {
   .surface {
-    @apply rounded-3xl border border-navy-100/80 bg-white shadow-[0_4px_24px_-12px_rgba(11,31,58,0.16)] dark:border-navy-800 dark:bg-navy-900;
+    @apply rounded-xl border border-navy-100 bg-white dark:border-navy-800 dark:bg-navy-900;
   }
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.16em] text-navy-500 dark:text-navy-200;

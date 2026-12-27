@@ -1,5 +1,6 @@
 "use client";
 
+import { ListingSkeleton } from "@/components/shared/PageSkeletons";
 import { PostList } from "@/components/listing/PostList";
 import { useApp } from "@/components/providers/AppProvider";
 import { EmptyState } from "@/components/shared/EmptyState";
@@ -11,7 +12,7 @@ export function SavedView({ posts }: { posts: Post[] }) {
   const saved = posts.filter((p) => savedIds.includes(p.id));
 
   if (!hydrated) {
-    return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-navy-500">…</div>;
+    return <ListingSkeleton />;
   }
 
   return (

@@ -1,5 +1,4 @@
 import { cache } from 'react';
-import { posts as samplePosts } from '@/data/posts';
 import { sortByPublished } from '@/lib/filters';
 import { CATEGORIES, EXAM_BODIES, INDIAN_STATES, QUALIFICATIONS, type Post, type Category } from '@/lib/types';
 
@@ -37,13 +36,14 @@ export function toPublicPost(notice: PublishedNotice): Post {
 }
 
 // Cache public responses across requests; refresh stale content in the background after 60 seconds.
-export const getPublicPosts = cache(async (category?: Category, slug?: string): Promise<Post[]> => {
+export const getPublicPosts = cache(async (category?: Category, slug?: string, limit?: number): Promise<Post[]> => {
   const origin = process.env.API_ORIGIN;
-  if (!origin) return samplePosts.filter(post => (!category || post.category === category) && (!slug || post.slug === slug)).sort(sortByPublished);
+  if (!origin) return [];
   const posts: Post[] = [];
-  for (let offset = 0; ; offset += 100) {
+  const pageSize = Math.min(limit ?? 100, 100);
+  for (let offset = 0; ; offset += pageSize) {
     const url = new URL('/api/v1/notices', origin);
-    url.searchParams.set('limit', '100');
+    url.searchParams.set('limit', String(pageSize));
     url.searchParams.set('offset', String(offset));
     if (category) url.searchParams.set('category', category);
     if (slug) url.searchParams.set('slug', slug);
@@ -51,7 +51,7 @@ export const getPublicPosts = cache(async (category?: Category, slug?: string): 
     if (!response.ok) throw new Error('Published posts are temporarily unavailable. Please try again.');
     const { items } = await response.json() as { items: PublishedNotice[] };
     posts.push(...items.filter(item => CATEGORIES.includes(item.category)).map(toPublicPost));
-    if (items.length < 100) break;
+    if (items.length < pageSize || (limit !== undefined && posts.length >= limit)) break;
   }
-  return posts.sort(sortByPublished);
+  return posts.sort(sortByPublished).slice(0, limit);
 });

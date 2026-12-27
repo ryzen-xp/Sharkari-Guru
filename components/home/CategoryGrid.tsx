@@ -10,7 +10,7 @@ export function CategoryGrid() {
   const { t } = useApp();
   return (
     <section className="mx-auto max-w-6xl px-4">
-      <div className="mb-5 flex items-center justify-between gap-3"><h2 className="text-lg font-bold tracking-tight sm:text-xl">{t("exploreCategories")}</h2><span className="eyebrow">08</span></div>
+      <div className="mb-5 flex items-center justify-between gap-3"><h2 className="text-lg font-bold tracking-tight sm:text-xl">{t("exploreCategories")}</h2></div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {CATEGORIES.map((c) => {
           const meta = CATEGORY_META[c];
@@ -19,9 +19,9 @@ export function CategoryGrid() {
             <Link
               key={c}
               href={meta.href}
-              className="surface group flex min-w-0 items-center gap-2 p-3 transition duration-200 hover:-translate-y-1 hover:border-saffron-300 hover:shadow-md sm:gap-3 sm:p-5"
+              className="group flex min-w-0 items-center gap-2 rounded-lg border border-navy-100 bg-white p-3 transition-colors hover:border-navy-300 sm:gap-3 dark:border-navy-800 dark:bg-navy-900 dark:hover:border-navy-600"
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-10 sm:w-10 ${meta.accent}`}>
+              <span className="flex size-8 shrink-0 items-center justify-center text-navy-500 dark:text-navy-300">
                 <Icon size={18} />
               </span>
               <span className="min-w-0 text-xs font-semibold leading-snug text-navy-900 sm:text-sm dark:text-white">

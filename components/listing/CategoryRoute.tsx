@@ -1,3 +1,4 @@
+import { toPostPreview } from "@/lib/post-preview";
 import { ListingPage } from "@/components/listing/ListingPage";
 import { getPublicPosts } from "@/lib/public-posts";
 import { CATEGORY_META } from "@/lib/constants";
@@ -24,7 +25,7 @@ async function CategoryListing({
   return (
     <ListingPage
       titleKey={CATEGORY_META[category].listingKey}
-      posts={paged.items}
+      posts={paged.items.map(toPostPreview)}
       query={{ ...query, category }}
       lockedCategory={category}
       page={paged.page}

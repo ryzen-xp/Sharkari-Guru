@@ -72,7 +72,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/experts" className="hover:text-white">
-                {t("expertsTitle")}
+                {t("expertsTitle")} <span className="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-saffron-300">Coming soon</span>
               </Link>
             </li>
             <li>

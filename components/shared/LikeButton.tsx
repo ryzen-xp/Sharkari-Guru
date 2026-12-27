@@ -6,7 +6,7 @@ import { useLikes } from "@/lib/likes";
 
 export function LikeButton({ id }: { id: string }) {
   const { t } = useApp();
-  const { isLiked, countFor, toggle } = useLikes();
+  const { isLiked, toggle } = useLikes();
   const liked = isLiked(id);
   return (
     <button
@@ -25,7 +25,7 @@ export function LikeButton({ id }: { id: string }) {
       }`}
     >
       <HeartIcon size={14} />
-      {countFor(id)}
+      {t("like")}
     </button>
   );
 }

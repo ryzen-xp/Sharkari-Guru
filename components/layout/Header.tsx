@@ -24,7 +24,7 @@ export function Header() {
   function navClass(href: string) {
     const active =
       href !== "" && (pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)));
-    return `whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition ${
+    return `whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition ${
       active
         ? "bg-navy-900 text-white dark:bg-saffron-500 dark:text-navy-950"
         : "text-navy-700 hover:bg-navy-50 dark:text-navy-100 dark:hover:bg-navy-800"
@@ -32,7 +32,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-navy-100/80 bg-white/95 backdrop-blur-xl dark:border-navy-800 dark:bg-navy-950/90">
+    <header className="sticky top-0 z-40 border-b border-navy-100/80 bg-white dark:border-navy-800 dark:bg-navy-950">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-saffron-500 focus:px-3 focus:py-2 focus:text-navy-950"
@@ -47,6 +47,7 @@ export function Header() {
           {PRIMARY_NAV.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined} className={navClass(item.href)}>
               {t(item.labelKey)}
+              {item.href === "/experts" ? <span className="ml-2 rounded-full bg-saffron-50 px-2 py-0.5 text-[10px] font-semibold text-saffron-700 dark:bg-saffron-500/15 dark:text-saffron-300">Coming soon</span> : null}
             </Link>
           ))}
           <details className="relative" onKeyDown={(e) => { if (e.key === "Escape") { e.currentTarget.open = false; e.currentTarget.querySelector("summary")?.focus(); } }}>
@@ -63,6 +64,7 @@ export function Header() {
                     className="block rounded-xl px-3 py-2 text-sm text-navy-800 hover:bg-navy-50 dark:text-navy-50 dark:hover:bg-navy-800"
                   >
                     {t(item.labelKey)}
+                    {item.href === "/experts" ? <span className="ml-2 rounded-full bg-saffron-50 px-2 py-0.5 text-[10px] font-semibold text-saffron-700 dark:bg-saffron-500/15 dark:text-saffron-300">Coming soon</span> : null}
                   </Link>
                 ))}
               </div>
@@ -132,10 +134,11 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`${navClass(item.href)} flex min-h-11 items-center !rounded-xl !px-3 !py-3`}
+                className={`${navClass(item.href)} flex min-h-11 flex-wrap items-center gap-y-1 !rounded-xl !px-3 !py-3`}
                 onClick={() => setOpen(false)}
               >
                 {t(item.labelKey)}
+                {item.href === "/experts" ? <span className="ml-2 rounded-full bg-saffron-50 px-2 py-0.5 text-[10px] font-semibold text-saffron-700 dark:bg-saffron-500/15 dark:text-saffron-300">Coming soon</span> : null}
               </Link>
             ))}
           </div>

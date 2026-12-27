@@ -142,7 +142,7 @@ export type Post = {
   faqs?: FaqItem[];
 };
 
-export const SORT_OPTIONS = ["recent", "liked", "closing", "new"] as const;
+export const SORT_OPTIONS = ["recent", "closing", "new"] as const;
 export type SortOption = (typeof SORT_OPTIONS)[number];
 
 export type FilterQuery = {

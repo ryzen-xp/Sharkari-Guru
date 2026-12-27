@@ -1,6 +1,7 @@
+import { toPostPreview } from "@/lib/post-preview";
 import { PostDetail } from "@/components/post/PostDetail";
 import { getPublicPosts } from "@/lib/public-posts";
-import { getPost, getRelated, isCategory } from "@/lib/filters";
+import { getRelated, isCategory } from "@/lib/filters";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -13,8 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category, slug } = await params;
   if (!isCategory(category)) return { title: "Not found" };
-  const posts = await getPublicPosts(category);
-  const post = getPost(posts, category, slug);
+  const [post] = await getPublicPosts(category, slug, 1);
   if (!post) return { title: "Not found" };
   return {
     title: post.titleEn,
@@ -25,8 +25,10 @@ export async function generateMetadata({
 export default async function PostPage({ params }: { params: Params }) {
   const { category, slug } = await params;
   if (!isCategory(category)) notFound();
-  const posts = await getPublicPosts(category);
-  const post = getPost(posts, category, slug);
+  const [[post], posts] = await Promise.all([
+    getPublicPosts(category, slug, 1),
+    getPublicPosts(category, undefined, 8),
+  ]);
   if (!post) notFound();
-  return <PostDetail post={post} related={getRelated(posts, post)} />;
+  return <PostDetail post={post} related={getRelated(posts, post).map(toPostPreview)} />;
 }

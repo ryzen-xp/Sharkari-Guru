@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowRightIcon, BriefcaseIcon, TrophyIcon } from "@/components/shared/Icons";
+import { BriefcaseIcon, TrophyIcon } from "@/components/shared/Icons";
 import { UpdateColumn } from "./UpdateColumn";
 import { useApp } from "@/components/providers/AppProvider";
 import { daysUntil, formatDate } from "@/lib/filters";
 import type { MessageKey } from "@/data/i18n";
 import type { Post } from "@/lib/types";
 import Link from "next/link";
+import { LinkFeedback } from "@/components/ui/LinkFeedback";
 
 export function PostColumn({
   id,
@@ -22,6 +23,7 @@ export function PostColumn({
   const { lang, t } = useApp();
   return (
     <UpdateColumn id={id} titleKey={titleKey} href={href} icon={href === "/jobs" ? <BriefcaseIcon /> : <TrophyIcon />}>
+      {posts.length === 0 ? <p className="py-6 text-sm text-navy-500 dark:text-navy-300">No published notices yet.</p> : null}
       <ul className="mt-4 divide-y divide-navy-100 dark:divide-navy-800">
         {posts.map((post) => {
           const title = lang === "hi" ? post.titleHi : post.titleEn;
@@ -41,7 +43,7 @@ export function PostColumn({
                   {left !== null && left >= 0 && left <= 7
                     ? ` · ${left} ${left === 1 ? t("dayLeft") : t("daysLeft")}`
                     : ""}
-                </p></div><ArrowRightIcon size={16} className="shrink-0 text-navy-400 transition group-hover:translate-x-1 group-hover:text-saffron-600" />
+                </p></div><LinkFeedback />
               </Link>
             </li>
           );

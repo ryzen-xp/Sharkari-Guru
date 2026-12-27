@@ -1,9 +1,10 @@
+import { LoadingStatus } from "@/components/ui/Spinner";
 import type { ReactNode } from "react";
 
 function LoadingFrame({ children, className = "max-w-6xl" }: { children: ReactNode; className?: string }) {
   return (
-    <div role="status" aria-busy="true" className={`mx-auto px-4 py-8 ${className}`}>
-      <span className="sr-only">Loading content…</span>
+    <div aria-busy="true" className={`mx-auto px-4 py-8 ${className}`}>
+      <div className="mb-5"><LoadingStatus label="Loading content…" /></div>
       <div aria-hidden="true">{children}</div>
     </div>
   );
@@ -26,19 +27,19 @@ export function ListingSkeleton() {
 
 export function HomeSkeleton() {
   return (
-    <div role="status" aria-busy="true">
-      <span className="sr-only">Loading latest updates…</span>
-      <div aria-hidden="true">
-        <div className="bg-navy-900 px-4 py-10 sm:py-16">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 xl:grid-cols-2">
-            <div className="space-y-5"><div className="skeleton h-12 w-5/6 !bg-navy-700" /><div className="skeleton h-12 w-2/3 !bg-navy-700" /><div className="skeleton h-5 w-4/5 !bg-navy-700" /><div className="skeleton h-14 w-full !bg-navy-700" /></div>
-            <div className="grid grid-cols-2 gap-3">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton h-28 !bg-navy-700" />)}</div>
+    <div aria-busy="true">
+      <div className="border-b border-navy-100 bg-white px-4 py-8 sm:py-12 dark:border-navy-800 dark:bg-navy-950">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-6"><LoadingStatus label="Loading notices…" /></div>
+          <div aria-hidden="true" className="grid gap-10 lg:grid-cols-2">
+            <div className="space-y-5"><div className="skeleton h-4 w-48" /><div className="skeleton h-10 w-5/6" /><div className="skeleton h-10 w-2/3" /><div className="skeleton h-5 w-4/5" /><div className="skeleton h-12 w-full" /></div>
+            <div className="space-y-5 border-l-2 border-navy-100 pl-5 dark:border-navy-800">{Array.from({ length: 4 }, (_, i) => <div key={i} className="space-y-2"><div className="skeleton h-3 w-20" /><div className="skeleton h-5 w-5/6" /></div>)}</div>
           </div>
         </div>
-        <div className="mx-auto max-w-6xl space-y-8 px-4 py-8">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton h-20" />)}</div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="surface space-y-6 p-5"><div className="skeleton h-7 w-1/2" />{Array.from({ length: 6 }, (_, j) => <div key={j} className="space-y-2"><div className="skeleton h-4 w-full" /><div className="skeleton h-4 w-2/3" /></div>)}</div>)}</div>
-        </div>
+      </div>
+      <div aria-hidden="true" className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton h-14" />)}</div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <CardSkeleton key={i} />)}</div>
       </div>
     </div>
   );

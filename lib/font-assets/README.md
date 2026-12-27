@@ -10,3 +10,5 @@ included here. Keep the licenses when updating the fonts.
 
 `lib/fonts.ts` loads these files with `next/font/local` so development and
 production builds do not fetch Google Fonts or parse its remote font URLs.
+
+The `.woff2` files are compressed from the matching variable TTF files with FontTools/Brotli. The app serves WOFF2; original TTFs and licenses remain here for regeneration. Devanagari is loaded when needed instead of preloaded on English pages.

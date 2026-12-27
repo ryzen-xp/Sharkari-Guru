@@ -1,3 +1,4 @@
+import { toPostPreview } from "@/lib/post-preview";
 import { Suspense } from "react";
 import { HomeSkeleton } from "@/components/shared/PageSkeletons";
 import { HomeView } from "@/components/home/HomeView";
@@ -12,10 +13,10 @@ async function HomeContent() {
   const now = new Date();
   return (
     <HomeView
-      portalPosts={posts}
-      jobs={getLatestByCategory(posts, "jobs", 8)}
-      results={getLatestByCategory(posts, "results", 8)}
-      closingSoon={getClosingSoon(posts, 6, now)}
+      portalPosts={posts.map(({ category, slug, titleEn, titleHi, publishedAt }) => ({ category, slug, titleEn, titleHi, publishedAt }))}
+      jobs={getLatestByCategory(posts, "jobs", 8).map(toPostPreview)}
+      results={getLatestByCategory(posts, "results", 8).map(toPostPreview)}
+      closingSoon={getClosingSoon(posts, 6, now).map(toPostPreview)}
       announcements={getAnnouncements(posts, now)}
       upcoming={getUpcomingEvents(posts, now, 8)}
     />

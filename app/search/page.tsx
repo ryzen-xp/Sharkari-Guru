@@ -1,3 +1,4 @@
+import { toPostPreview } from "@/lib/post-preview";
 import { ListingPage } from "@/components/listing/ListingPage";
 import { ListingSkeleton } from "@/components/shared/PageSkeletons";
 import { getPublicPosts } from "@/lib/public-posts";
@@ -19,7 +20,7 @@ async function SearchResults({
   return (
     <ListingPage
       titleKey="searchResultsFor"
-      posts={paged.items}
+      posts={paged.items.map(toPostPreview)}
       query={query}
       showCategory
       page={paged.page}

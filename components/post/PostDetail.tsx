@@ -116,14 +116,11 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
           {t(meta.ctaKey)}
           <ExternalIcon size={16} />
         </a>
-        <Link
-          href={`/experts/hire?post=${encodeURIComponent(post.slug)}&category=${post.category}`}
-          className="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border-2 border-navy-800 px-5 py-3.5 text-center text-sm font-bold text-navy-900 hover:bg-navy-50 dark:border-saffron-400 dark:text-white dark:hover:bg-navy-800 sm:flex-none"
-        >
-          {t("hireExpert")}
-        </Link>
+        <div className="inline-flex min-h-12 flex-wrap items-center justify-center gap-2 rounded-2xl border border-navy-200 px-5 py-3 text-sm text-navy-500 dark:border-navy-700 dark:text-navy-300">
+          <span>Expert application help</span>
+          <span className="rounded-full bg-navy-100 px-2 py-1 text-xs font-semibold dark:bg-navy-800">Coming soon</span>
+        </div>
       </div>
-      <p className="mt-3 text-xs leading-5 text-navy-500 dark:text-navy-300">{t("hireExpertHint")}</p>
       <p className="mt-3 text-xs leading-5 text-navy-500 dark:text-navy-300">{t("verifyOfficial")}</p>
       <p className="mt-2 rounded-xl bg-navy-50 p-3 text-xs leading-5 text-navy-700 dark:bg-navy-800 dark:text-navy-100">
         {t("weDontConduct")}

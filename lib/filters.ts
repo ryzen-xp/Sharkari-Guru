@@ -1,4 +1,3 @@
-import { dummyLikeCount } from "@/lib/likes-count";
 import { CATEGORIES } from "@/lib/types";
 import type {
   Category,
@@ -217,9 +216,6 @@ export function sortByPublished(a: Post, b: Post): number {
 
 export function sortPosts(list: Post[], sort: SortOption | undefined, now = new Date()): Post[] {
   const copy = [...list];
-  if (sort === "liked") {
-    return copy.sort((a, b) => dummyLikeCount(b.id) - dummyLikeCount(a.id));
-  }
   if (sort === "closing") {
     return copy.sort((a, b) => {
       const da = daysUntil(a.dates.last, now);

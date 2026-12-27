@@ -24,7 +24,7 @@ export function HomeView({
   announcements,
   upcoming,
 }: {
-  portalPosts: Post[];
+  portalPosts: Pick<Post, "category" | "slug" | "titleEn" | "titleHi" | "publishedAt">[];
   jobs: Post[];
   results: Post[];
   closingSoon: Post[];
@@ -53,10 +53,10 @@ export function HomeView({
           <HeroHighlights jobs={jobs} schemes={highlightedSchemes} />
         </HeroSearch>
       </div>
-      <div className="mx-auto max-w-6xl space-y-10 px-0 py-8 sm:space-y-12 sm:py-10">
+      <div className="mx-auto max-w-6xl space-y-8 px-0 py-8 sm:space-y-10 sm:py-10">
         <CategoryGrid />
 
-        <div className="grid min-w-0 gap-4 px-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid min-w-0 items-start gap-4 px-4 md:grid-cols-2 xl:grid-cols-3">
           <PostColumn id="updates-jobs" titleKey="latestJobs" href="/jobs" posts={jobs} />
           <PostColumn titleKey="latestResults" href="/results" posts={results} />
           {(["yojana", "admit-card", "answer-key", "admission", "documents", "10th-iti", "syllabus"] satisfies PortalCategory[]).map((category) => (
@@ -81,6 +81,7 @@ export function HomeView({
             </div>
           </section>
         ) : null}
+
 
         <UpcomingEvents events={upcoming} />
 

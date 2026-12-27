@@ -53,7 +53,7 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
   const Icon = CATEGORY_ICONS[post.category];
 
   return (
-    <article className="surface group relative h-full min-w-0 overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:border-saffron-300 hover:shadow-md sm:p-5 dark:hover:border-saffron-500/50">
+    <article className="surface group relative h-full min-w-0 overflow-hidden p-4 transition-colors hover:border-navy-300 sm:p-5 dark:hover:border-saffron-500/50">
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold ${meta.accent}`}>
