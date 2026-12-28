@@ -2,11 +2,11 @@ import { toPostPreview } from "@/lib/post-preview";
 export const revalidate = 60;
 import { getPublicPosts } from "@/lib/public-posts";
 import { PostList } from "@/components/listing/PostList";
-import type { Metadata } from "next";
+import { categoryMetadata } from "@/lib/seo";
 import { SchemeIndex } from "@/components/yojana/SchemeDetail";
 import { schemes } from "@/data/yojana";
 
-export const metadata: Metadata = { title: "Yojana — Eligibility, Documents & Fees", description: "Understand government schemes, benefits, eligibility, required documents and costs before visiting the official portal." };
+export const metadata = categoryMetadata("yojana");
 
 export default async function YojanaPage() {
   const posts = await getPublicPosts("yojana");

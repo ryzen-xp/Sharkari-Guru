@@ -31,10 +31,15 @@ Commit `pnpm-lock.yaml` when dependencies change. In CI, use
 ## Deployment URL
 
 Set `SITE_URL` to the full public URL (for example, `https://your-domain.com`)
-in your deployment environment before building. It is used to create absolute
-Open Graph and Twitter image URLs. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL`
-is used automatically when `SITE_URL` is unset. Local development defaults to
-`http://localhost:3000` (or the port in `PORT`).
+in your deployment environment before building. The default canonical origin is
+`https://www.sharkariguru.online`. It is used for canonical links, the sitemap,
+structured data, and social image URLs. Preview deployment hostnames are never
+automatically substituted for the public domain. Set an explicit local
+`SITE_URL=http://localhost:3000` only when testing local URL generation.
+
+See [Google Search setup](docs/google-search.md) for verification, sitemap
+submission, job-search fields and the publishing checklist. Frontend environment
+variables are documented in `.env.example`.
 
 ## What’s included
 

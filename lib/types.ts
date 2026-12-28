@@ -98,6 +98,14 @@ export type FaqItem = {
 };
 
 export type Post = {
+  jobPosting?: {
+    title: string;
+    organization: string;
+    datePosted: string;
+    city: string;
+    region: string;
+    country: string;
+  };
   id: string;
   slug: string;
   category: Category;

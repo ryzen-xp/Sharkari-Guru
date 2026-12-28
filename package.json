@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:seo": "node --experimental-strip-types tests/seo.test.mts",
     "dev:api": "pnpm --filter @sharkari/api dev",
     "dev:all": "pnpm --parallel --filter sharkari-job --filter @sharkari/api dev",
     "build:all": "pnpm run build && pnpm --filter @sharkari/api build",

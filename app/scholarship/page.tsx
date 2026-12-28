@@ -1,8 +1,11 @@
+import { categoryMetadata } from "@/lib/seo";
 import { CategoryRoute, type SearchParamsPromise } from "@/components/listing/CategoryRoute";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Scholarship" };
 
 export default function Page({ searchParams }: { searchParams: SearchParamsPromise }) {
   return <CategoryRoute category="scholarship" searchParams={searchParams} />;
+}
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParamsPromise }) {
+  return categoryMetadata("scholarship", await searchParams);
 }

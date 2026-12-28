@@ -5,6 +5,11 @@ import { HomeView } from "@/components/home/HomeView";
 import { getAnnouncements } from "@/lib/announcements";
 import { getPublicPosts } from "@/lib/public-posts";
 import { getClosingSoon, getLatestByCategory, getUpcomingEvents } from "@/lib/filters";
+import { pageMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/shared/JsonLd";
+
+export const metadata = pageMetadata("Sarkari Jobs, Results & Exam Updates", "Find government jobs, exam results, admit cards, scholarships and government scheme guides with eligibility, deadlines and official links.", "/");
 
 export const revalidate = 60;
 
@@ -24,5 +29,5 @@ async function HomeContent() {
 }
 
 export default function Home() {
-  return <Suspense fallback={<HomeSkeleton />}><HomeContent /></Suspense>;
+  return <><JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "Sharkari Guru", url: siteUrl() }} /><Suspense fallback={<HomeSkeleton />}><HomeContent /></Suspense></>;
 }

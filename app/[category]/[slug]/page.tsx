@@ -4,6 +4,10 @@ import { getPublicPosts } from "@/lib/public-posts";
 import { getRelated, isCategory } from "@/lib/filters";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { postMetadata, postStructuredData } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
+
+export const revalidate = 60;
 
 type Params = Promise<{ category: string; slug: string }>;
 
@@ -13,13 +17,10 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { category, slug } = await params;
-  if (!isCategory(category)) return { title: "Not found" };
+  if (!isCategory(category)) notFound();
   const [post] = await getPublicPosts(category, slug, 1);
-  if (!post) return { title: "Not found" };
-  return {
-    title: post.titleEn,
-    description: post.eligibilityEn,
-  };
+  if (!post) notFound();
+  return postMetadata(post);
 }
 
 export default async function PostPage({ params }: { params: Params }) {
@@ -30,5 +31,5 @@ export default async function PostPage({ params }: { params: Params }) {
     getPublicPosts(category, undefined, 8),
   ]);
   if (!post) notFound();
-  return <PostDetail post={post} related={getRelated(posts, post).map(toPostPreview)} />;
+  return <><JsonLd data={postStructuredData(post)} /><PostDetail post={post} related={getRelated(posts, post).map(toPostPreview)} /></>;
 }

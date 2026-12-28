@@ -75,6 +75,17 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
 
       <p className="mt-6 text-sm leading-7 text-navy-800 dark:text-navy-100">{d.summary}</p>
 
+      {post.jobPosting && <section className="surface mt-6 p-5" aria-label="Job information">
+        <h2 className="text-lg font-semibold">Job information</h2>
+        <dl className="mt-3 space-y-2 text-sm">
+          <div><dt className="font-semibold">Role</dt><dd>{post.jobPosting.title}</dd></div>
+          <div><dt className="font-semibold">Employer</dt><dd>{post.jobPosting.organization}</dd></div>
+          <div><dt className="font-semibold">Work location</dt><dd>{[post.jobPosting.city, post.jobPosting.region, post.jobPosting.country].filter(Boolean).join(", ")}</dd></div>
+          <div><dt className="font-semibold">Original posting date</dt><dd>{post.jobPosting.datePosted}</dd></div>
+          <div><dt className="font-semibold">Application deadline</dt><dd>{post.dates.last}</dd></div>
+        </dl>
+      </section>}
+
       {post.bodyMarkdown ? <section className="surface mt-8 p-5 sm:p-8" aria-label="Post details"><Markdown>{post.bodyMarkdown}</Markdown></section> : <>
       <div className="mt-8">
         <ShortDetails
@@ -122,6 +133,7 @@ export function PostDetail({ post, related }: { post: Post; related: Post[] }) {
         </div>
       </div>
       <p className="mt-3 text-xs leading-5 text-navy-500 dark:text-navy-300">{t("verifyOfficial")}</p>
+      {post.sourceUrl && <p className="mt-2 text-sm"><a href={post.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-saffron-700 underline dark:text-saffron-300">Read the official source notice</a></p>}
       <p className="mt-2 rounded-xl bg-navy-50 p-3 text-xs leading-5 text-navy-700 dark:bg-navy-800 dark:text-navy-100">
         {t("weDontConduct")}
       </p>

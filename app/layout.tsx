@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { inter, noto, themeInitScript } from "@/lib/fonts";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -21,12 +22,8 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": "ca-pub-2705999165319394",
   },
-  metadataBase: new URL(
-    process.env.SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : `http://localhost:${process.env.PORT || "3000"}`),
-  ),
+  metadataBase: new URL(siteUrl()),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
   title: {
     default: "Sharkari Guru — Sarkari Jobs, Results & Exam Updates",
     template: "%s | Sharkari Guru",
