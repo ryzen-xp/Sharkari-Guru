@@ -178,4 +178,13 @@ body { overflow-wrap: break-word; }
   .markdown-body th, .markdown-body td { @apply border border-navy-200 px-3 py-2 dark:border-navy-700; }
   .markdown-body th { @apply bg-navy-50 font-semibold dark:bg-navy-800; }
   .markdown-body hr { @apply border-navy-100 dark:border-navy-700; }
+  .rich-content { overflow-wrap: anywhere; }
+  .rich-content table { min-width: 28rem; }
+  .rich-content td, .rich-content th { vertical-align: top; min-width: 5rem; }
+  .rich-content td > p, .rich-content th > p { margin: 0; }
+  .rich-content .tableWrapper { overflow-x: auto; }
+  .rich-content .selectedCell { position: relative; background-color: rgb(251 191 36 / 0.25); }
+  .rich-content p:empty::before { content: '\00a0'; }
+  .job-article > header h1 { margin-top: 0; }
+  .job-article > section { margin-top: 2rem; }
 }

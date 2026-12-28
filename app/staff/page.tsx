@@ -1,12 +1,14 @@
 "use client";
 
+import { JobArticle } from "@/components/post/JobArticle";
+import { isJobContent } from "@/api/src/job-content";
 import { useSession } from "@/lib/session";
 import { useWorkspaceAccess } from "@/components/staff/WorkspaceAccess";
 import { BriefcaseIcon, SearchIcon } from "@/components/shared/Icons";
 import Link from "next/link";
 import { startTransition, useCallback, useEffect, useState } from "react";
 
-type Notice = { id: string; category: string; version: number; title: string; state: string; published: boolean; author_name: string; updated_at: string; actions: string[]; revision_author_id: string; content: Record<string, string | number | Record<string, string>> };
+type Notice = { id: string; category: string; version: number; title: string; state: string; published: boolean; author_name: string; updated_at: string; actions: string[]; revision_author_id: string; content: Record<string, unknown> };
 const button = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-navy-200 px-4 py-2 text-sm font-semibold transition hover:bg-navy-50 dark:border-navy-700 dark:hover:bg-navy-800';
 const statuses: Record<string, string> = { all: 'All posts', draft: 'Drafts', submitted: 'Needs review', approved: 'Ready to publish', live: 'Live' };
 const stateLabels: Record<string, string> = { draft: 'Draft', submitted: 'Needs review', approved: 'Approved', published: 'Published revision' };
@@ -37,7 +39,7 @@ export default function StaffPage() {
     setPending(notice.id); setError(''); setSuccess('');
     try {
       const response = await fetch(`/api/v1/staff/notices/${notice.id}${name === 'delete' ? '' : `/${name}`}`, { method: name === 'delete' ? 'DELETE' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: notice.version }) });
-      if (!response.ok) throw new Error(response.status === 409 ? 'This post changed. Refresh the list before trying again.' : response.status === 403 ? 'Your role cannot perform this action. Refresh the page to check your access.' : 'Unable to save this change.');
+      if (!response.ok) { const data = await response.json().catch(() => ({})); throw new Error(response.status === 422 ? data.error || 'Complete the required content before submitting.' : response.status === 409 ? 'This post changed. Refresh the list before trying again.' : response.status === 403 ? 'Your role cannot perform this action. Refresh the page to check your access.' : 'Unable to save this change.'); }
       setSuccess({ submit: 'Post sent for review.', review: 'Post approved.', publish: 'Post published.', unpublish: 'Post taken offline.', delete: 'Post deleted.' }[name] || 'Post updated.');
       await load();
     } catch (error) { setError(error instanceof Error ? error.message : 'Action failed'); }
@@ -55,7 +57,7 @@ export default function StaffPage() {
       {fetching ? <p role="status" className="py-12 text-center text-sm">Loading posts…</p> : <ul className="divide-y divide-navy-100 dark:divide-navy-800">{visible.map(notice => <li key={notice.id} className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs"><span className="rounded-full bg-navy-50 px-2.5 py-1 capitalize text-navy-700 dark:bg-navy-800 dark:text-navy-100">{notice.category.replaceAll('-', ' ')}</span><span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800 dark:bg-amber-950 dark:text-amber-200">{stateLabels[notice.state] || notice.state}</span>{notice.published && <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">Live on site</span>}</div>
         <h2 className="mt-3 text-lg font-semibold">{notice.title}</h2><p className="mt-2 text-xs text-navy-500 dark:text-navy-200">{notice.author_name ? `${notice.author_name} · ` : ''}Updated {new Date(notice.updated_at).toLocaleDateString()}</p>
-        <details className="mt-4"><summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-navy-600 dark:text-navy-200">View post details</summary><dl className="mt-2 grid gap-4 rounded-2xl bg-navy-50 p-4 sm:grid-cols-2 dark:bg-navy-950">{Object.entries(notice.content).map(([field, value]) => <div key={field} className="min-w-0"><dt className="text-xs font-semibold capitalize text-navy-500 dark:text-navy-200">{field.replace(/([A-Z])/g, ' $1')}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6">{typeof value === 'object' && value !== null ? Object.entries(value).map(([key, date]) => `${key}: ${date}`).join(' · ') : String(value)}</dd></div>)}</dl></details>
+        <details className="mt-4"><summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-navy-600 dark:text-navy-200">View post details</summary><div className="mt-2">{isJobContent(notice.content) ? <JobArticle content={notice.content} /> : <dl className="mt-2 grid gap-4 rounded-2xl bg-navy-50 p-4 sm:grid-cols-2 dark:bg-navy-950">{Object.entries(notice.content).map(([field, value]) => <div key={field} className="min-w-0"><dt className="text-xs font-semibold capitalize text-navy-500 dark:text-navy-200">{field.replace(/([A-Z])/g, ' $1')}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6">{typeof value === 'object' && value !== null ? Object.entries(value).map(([key, date]) => `${key}: ${date}`).join(' · ') : String(value)}</dd></div>)}</dl>}</div></details>
         <div className="mt-3 flex flex-wrap gap-2">{notice.actions.includes('content.edit') && <Link href={`/staff/${notice.id}`} className={button}>Edit post</Link>}{([
           ['submit', 'Send for review', notice.state === 'draft'],
           ['review', 'Approve post', notice.state === 'submitted' && notice.revision_author_id !== user?.id],

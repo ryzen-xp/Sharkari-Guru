@@ -47,7 +47,7 @@ export function postPath(post: Pick<Post, "category" | "slug">): string {
 }
 
 export function postMetadata(post: Post): Metadata {
-  return pageMetadata(post.titleEn, post.summaryEn || post.eligibilityEn || post.titleEn, postPath(post));
+  return pageMetadata(post.seoTitle || post.titleEn, post.seoDescription || post.summaryEn || post.eligibilityEn || post.titleEn, postPath(post));
 }
 
 export function breadcrumbs(category: Category, title: string, path: string) {

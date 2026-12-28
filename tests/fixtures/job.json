@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "titleEn": "Fictional Example Board — Records Assistant",
+  "summary": "Fictional recruitment data used only for automated editor tests.",
+  "sourceUrl": "https://example.org/fictional-notice.pdf",
+  "officialUrl": "https://example.org/fictional-application",
+  "seoTitle": "Fictional Records Assistant Recruitment",
+  "seoDescription": "Fictional test notice for the Example Board editor test suite.",
+  "examBody": "Other",
+  "state": "All India",
+  "qualification": "graduate",
+  "vacancies": 3,
+  "dates": { "start": "2027-01-01", "last": "2027-02-01" },
+  "dateStatus": { "exam": "tba", "result": "tba" },
+  "jobDetails": {
+    "organization": "Example Board (fictional)",
+    "advertisement": "FICTIONAL-TEST-01",
+    "websiteUrl": "https://example.org",
+    "ageMin": 18,
+    "ageMax": 30,
+    "vacancyRows": [{ "role": "Records Assistant", "category": "Example category", "count": 3 }],
+    "fees": [{ "category": "Fictional applicants", "amount": 0 }]
+  },
+  "richSections": {
+    "qualifications": { "type": "doc", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "A fictional qualification for test purposes only.", "marks": [{ "type": "bold" }] }] }] },
+    "selection": { "type": "doc", "content": [{ "type": "orderedList", "attrs": { "start": 1 }, "content": [{ "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Fictional assessment." }] }] }] }] },
+    "howToApply": { "type": "doc", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Do not apply; this is fictional test data." }] }] },
+    "faqs": { "type": "doc", "content": [{ "type": "heading", "attrs": { "level": 3 }, "content": [{ "type": "text", "text": "Is this a real vacancy?" }] }, { "type": "paragraph", "content": [{ "type": "text", "text": "No. This is a fictional test notice." }] }] }
+  }
+}

@@ -4,6 +4,7 @@ import type { Post } from "@/lib/types";
 export function toPostPreview(post: Post): Post {
   return {
     ...post,
+    jobContent: undefined,
     bodyMarkdown: "",
     summaryEn: "",
     summaryHi: "",

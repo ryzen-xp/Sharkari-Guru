@@ -1,6 +1,13 @@
 import type pg from 'pg';
 import { transaction } from './db/database.ts';
 import { HttpError, requirePermission, type Actor } from './policy.ts';
+import { jobContentErrors } from './job-content.ts';
+
+function validateContent(content: unknown, category: string, publish = false) {
+  const errors = jobContentErrors(content, publish);
+  if (content && typeof content === 'object' && 'formatVersion' in content && !['jobs', '10th-iti'].includes(category)) errors.push('The rich job template is supported only for Jobs and 10th/ITI notices.');
+  if (errors.length) throw new HttpError(422, errors.join('\n'));
+}
 
 export type Content = {
   titleEn: string;
@@ -15,6 +22,7 @@ async function audit(client: pg.PoolClient, actor: string, action: string, resou
 }
 export async function createNotice(pool: pg.Pool, actor: Actor, input: { category: string; slug: string; content: Content }) {
   requirePermission(actor,'content.create',{ category: input.category, authorId: actor.id });
+  validateContent(input.content, input.category);
   return transaction(pool, async client => {
     const { rows: [notice] } = await client.query('INSERT INTO notices(category,slug,author_id) VALUES ($1,$2,$3) RETURNING *', [input.category,input.slug,actor.id]);
     await client.query('INSERT INTO revisions(notice_id,number,content,author_id) VALUES ($1,1,$2,$3)', [notice.id,input.content,actor.id]);
@@ -36,6 +44,7 @@ export async function transition(pool: pg.Pool, actor: Actor, id: string, versio
       if (revision.author_id === actor.id) throw new HttpError(403,'Self approval is forbidden');
     }
     if (action === 'publish' && revision.state !== 'approved') throw new HttpError(409,'Approval required');
+    if (action !== 'unpublish') validateContent(revision.content, notice.category, true);
     if (action === 'unpublish') {
       await client.query('UPDATE notices SET published_revision=NULL WHERE id=$1', [id]);
     } else {
@@ -56,6 +65,7 @@ export async function editNotice(pool: pg.Pool,actor: Actor,id: string,version: 
     if(!notice || notice.archived)throw new HttpError(404,'Not found');
     requirePermission(actor,'content.edit',{category:notice.category,authorId:notice.author_id});
     if(notice.version!==version)throw new HttpError(409,'Stale revision');
+    validateContent(content, notice.category);
     await client.query(`INSERT INTO revisions(notice_id,number,content,author_id) SELECT $1,coalesce(max(number),0)+1,$2,$3 FROM revisions WHERE notice_id=$1`,[id,content,actor.id]);
     await client.query('UPDATE notices SET version=version+1,updated_at=now() WHERE id=$1',[id]);
     await audit(client,actor.id,'content.edit',id);

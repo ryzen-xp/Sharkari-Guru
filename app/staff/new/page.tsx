@@ -1,2 +1,2 @@
-import { NoticeEditor } from "@/components/staff/NoticeEditor";
-export default function NewPostPage() {return <NoticeEditor />;}
+import { NoticeEditorEntry } from "@/components/staff/NoticeEditorEntry";
+export default function NewPostPage() {return <NoticeEditorEntry />;}

@@ -1,5 +1,10 @@
 export const categories=['jobs','results','admit-card','answer-key','admission','scholarship','important','syllabus','yojana','documents','10th-iti'];
 export const contentSchema={type:'object',additionalProperties:false,required:['titleEn','summary','sourceUrl','officialUrl'],properties:{
+  formatVersion:{type:'integer',const:2},
+  seoTitle:{type:'string',maxLength:120},seoDescription:{type:'string',maxLength:300},
+  // Deep validation is shared with the editor and runs at the content-service boundary.
+  jobDetails:{type:'object',additionalProperties:true},richSections:{type:'object',additionalProperties:true},
+  dateStatus:{type:'object',additionalProperties:false,properties:Object.fromEntries(['start','last','exam','result'].map(key=>[key,{const:'tba'}]))},
   ...Object.fromEntries(['examBody','state','qualification','fee','ageLimit','eligibilityEn','eligibilityHi','howToEn','howToHi','beneficiaries','benefit','requiredDocuments'].map(key=>[key,{type:'string',maxLength:10000}])),
   vacancies:{type:'integer',minimum:0},
   editorFields:{type:'object',maxProperties:200,additionalProperties:{type:'string',maxLength:30000}},

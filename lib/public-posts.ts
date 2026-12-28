@@ -1,17 +1,21 @@
 import { cache } from 'react';
+import { isJobContent } from '@/api/src/job-content';
 import { sortByPublished } from '@/lib/filters';
 import { CATEGORIES, EXAM_BODIES, INDIAN_STATES, QUALIFICATIONS, type Post, type Category } from '@/lib/types';
 
 type PublishedNotice = { id: string; category: Category; slug: string; published_at: string; created_at: string; content: Record<string, unknown> };
 export function toPublicPost(notice: PublishedNotice): Post {
   const content = notice.content;
+  const jobContent = isJobContent(content) ? content : undefined;
   const editor = content.editorFields && typeof content.editorFields === 'object' ? content.editorFields as Record<string, unknown> : {};
   const editorText = (key: string) => typeof editor[key] === 'string' ? (editor[key] as string).trim() : '';
   const text = (key: string, fallback = '') => typeof content[key] === 'string' ? content[key] as string : fallback;
   const choice = <T extends string>(values: readonly T[], value: string, fallback: T): T => values.includes(value as T) ? value as T : fallback;
   return {
     id: notice.id, category: notice.category, slug: notice.slug,
-    organizationEn: editorText('organization') || undefined,
+    jobContent,
+    seoTitle: text('seoTitle') || undefined, seoDescription: text('seoDescription') || undefined,
+    organizationEn: jobContent?.jobDetails.organization || editorText('organization') || undefined,
     jobPosting: editorText('jobSeoEnabled') === 'true' && ['jobs', '10th-iti'].includes(notice.category) ? {
       title: editorText('jobTitle'), organization: editorText('organization'), datePosted: editorText('jobDatePosted'),
       city: editorText('jobCity'), region: editorText('jobRegion'), country: editorText('jobCountry').toUpperCase(),

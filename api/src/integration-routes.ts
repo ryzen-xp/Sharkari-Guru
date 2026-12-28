@@ -61,7 +61,7 @@ export async function registerIntegrationRoutes(app: FastifyInstance, pool: pg.P
     const { actor, allowedCategories } = await authenticate(request);
     const input = request.body as { category: string; slug: string; content: Content };
     if (!allowedCategories.includes(input.category)) throw new HttpError(403, 'This connection cannot create posts in that category');
-    const qualityErrors = draftQualityErrors({ bodyMarkdown: input.content.bodyMarkdown });
+    const qualityErrors = draftQualityErrors(input.content);
     if (qualityErrors.length) return reply.code(422).send({ error: 'Draft needs more verified detail', issues: qualityErrors });
     const notice = await createNotice(pool, actor, input);
     return reply.code(201).send({ id: notice.id, version: notice.version, state: 'draft', reviewRequired: true, editPath: `/staff/${notice.id}` });

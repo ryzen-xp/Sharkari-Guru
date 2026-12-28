@@ -1,3 +1,5 @@
+import type { JobContent } from '@/api/src/job-content';
+
 export const CATEGORIES = [
   "jobs",
   "results",
@@ -98,6 +100,9 @@ export type FaqItem = {
 };
 
 export type Post = {
+  jobContent?: JobContent;
+  seoTitle?: string;
+  seoDescription?: string;
   jobPosting?: {
     title: string;
     organization: string;

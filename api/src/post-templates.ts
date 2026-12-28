@@ -60,7 +60,7 @@ export function assembleTemplate(input: z.infer<typeof templateInput>) {
   if (input.dates && Object.keys(input.dates).length) {
     content.dates = input.dates;
     const dateLabels: Record<string, string> = { start: 'Applications / access opens', last: 'Deadline', exam: 'Exam', result: 'Result' };
-    section('Important dates', Object.entries(input.dates).map(([key, day]) => { editorFields[`dates.${key}`] = day; return `- ${dateLabels[key]}: ${day}`; }).join('\n'));
+    section('Important dates', Object.entries(input.dates).filter((entry): entry is [string, string] => typeof entry[1] === 'string').map(([key, day]) => { editorFields[`dates.${key}`] = day; return `- ${dateLabels[key]}: ${day}`; }).join('\n'));
   }
   if (input.vacancies !== undefined) { content.vacancies = input.vacancies; editorFields.vacancies = String(input.vacancies); section('Total vacancies', String(input.vacancies)); }
   for (const table of input.tables ?? []) {
