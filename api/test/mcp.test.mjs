@@ -38,7 +38,7 @@ test('MCP stdio handshake, tool discovery, and draft submission work end to end'
   assert.ok(initialized.result.serverInfo);
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
   const list = await request('tools/list', {});
-  assert.deepEqual(list.result.tools.map(tool => tool.name).sort(), ['create_draft', 'get_posting_access']);
+  assert.deepEqual(list.result.tools.map(tool => tool.name).sort(), ['create_draft', 'create_template_draft', 'get_post_template', 'get_posting_access']);
   const access = await request('tools/call', { name: 'get_posting_access', arguments: {} });
   assert.equal(access.result.isError, false);
   const draft = await request('tools/call', { name: 'create_draft', arguments: { category: 'jobs', slug: 'verified-example', content: { titleEn: 'Verified example', summary: 'Official source summary.', officialUrl: 'https://example.gov', sourceUrl: 'https://example.gov/notice', bodyMarkdown: article } } });
