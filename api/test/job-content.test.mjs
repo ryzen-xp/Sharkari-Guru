@@ -72,7 +72,7 @@ test('HTTP saves validated JSON unchanged and rejects unsafe data before inserti
 });
 
 test('editing and publishing keep version checks, independent review and draft isolation', async () => {
-  const actor = { id: 'writer', active: true, owner: true, grants: [], delegation: [] };
+  const actor = { id: 'writer', active: true, owner: false, grants: ['edit', 'review', 'publish'].map(action => ({ permission: `content.${action}`, categories: ['jobs'], ownership: 'any' })), delegation: [] };
   const reviewer = { ...actor, id: 'reviewer' };
   const notice = { id: 'notice', category: 'jobs', author_id: 'writer', version: 1 };
   const revision = { id: 'revision', state: 'draft', author_id: 'writer', content: clone() };

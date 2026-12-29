@@ -60,12 +60,12 @@ export default function StaffPage() {
         <details className="mt-4"><summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-navy-600 dark:text-navy-200">View post details</summary><div className="mt-2">{isJobContent(notice.content) ? <JobArticle content={notice.content} /> : <dl className="mt-2 grid gap-4 rounded-2xl bg-navy-50 p-4 sm:grid-cols-2 dark:bg-navy-950">{Object.entries(notice.content).map(([field, value]) => <div key={field} className="min-w-0"><dt className="text-xs font-semibold capitalize text-navy-500 dark:text-navy-200">{field.replace(/([A-Z])/g, ' $1')}</dt><dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6">{typeof value === 'object' && value !== null ? Object.entries(value).map(([key, date]) => `${key}: ${date}`).join(' · ') : String(value)}</dd></div>)}</dl>}</div></details>
         <div className="mt-3 flex flex-wrap gap-2">{notice.actions.includes('content.edit') && <Link href={`/staff/${notice.id}`} className={button}>Edit post</Link>}{([
           ['submit', 'Send for review', notice.state === 'draft'],
-          ['review', 'Approve post', notice.state === 'submitted' && notice.revision_author_id !== user?.id],
-          ['publish', 'Publish', notice.state === 'approved'],
+          ['review', 'Approve post', notice.state === 'submitted' && (access.isOwner || notice.revision_author_id !== user?.id)],
+          ['publish', 'Publish', notice.state === 'approved' || (access.isOwner && ['draft', 'submitted'].includes(notice.state))],
           ['unpublish', 'Take offline', notice.published],
           ['delete', 'Delete', true],
         ] as const).map(([key, label, show]) => show && notice.actions.includes(`content.${key}`) ? <button key={key} disabled={!!pending} onClick={() => void action(notice, key)} className={`${button} ${key === 'delete' ? 'text-rose-700 dark:text-rose-300' : ''}`}>{pending === notice.id ? 'Working…' : label}</button> : null)}</div>
-        {notice.state === 'submitted' && notice.revision_author_id === user?.id && notice.actions.includes('content.review') && <p className="mt-3 text-xs text-navy-500 dark:text-navy-200">Another reviewer must approve your work.</p>}
+        {!access.isOwner && notice.state === 'submitted' && notice.revision_author_id === user?.id && notice.actions.includes('content.review') && <p className="mt-3 text-xs text-navy-500 dark:text-navy-200">Another reviewer must approve your work.</p>}
       </li>)}</ul>}
       {!fetching && !visible.length && !error && <div className="px-5 py-12 text-center"><BriefcaseIcon size={32} className="mx-auto text-navy-400" /><h2 className="mt-4 font-semibold">{query || filter !== 'all' ? 'No matching posts' : 'No posts to show yet'}</h2><p className="mt-2 text-sm text-navy-500 dark:text-navy-200">{query || filter !== 'all' ? 'Try a different search or status.' : canCreate ? 'Create your first draft to get started.' : 'Posts will appear here when they are available for your role.'}</p></div>}
     </section>

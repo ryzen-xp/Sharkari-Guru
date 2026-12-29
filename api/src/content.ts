@@ -41,9 +41,9 @@ export async function transition(pool: pg.Pool, actor: Actor, id: string, versio
     if (action === 'submit' && revision.state !== 'draft') throw new HttpError(409,'Not a draft');
     if (action === 'review') {
       if (revision.state !== 'submitted') throw new HttpError(409,'Not submitted');
-      if (revision.author_id === actor.id) throw new HttpError(403,'Self approval is forbidden');
+      if (revision.author_id === actor.id && !actor.owner) throw new HttpError(403,'Self approval is forbidden');
     }
-    if (action === 'publish' && revision.state !== 'approved') throw new HttpError(409,'Approval required');
+    if (action === 'publish' && revision.state !== 'approved' && !(actor.owner && ['draft', 'submitted'].includes(revision.state))) throw new HttpError(409,'Approval required');
     if (action !== 'unpublish') validateContent(revision.content, notice.category, true);
     if (action === 'unpublish') {
       await client.query('UPDATE notices SET published_revision=NULL WHERE id=$1', [id]);

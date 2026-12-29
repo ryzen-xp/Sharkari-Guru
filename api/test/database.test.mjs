@@ -9,7 +9,7 @@ test('PostgreSQL migration and publication preserve review and concurrency const
   const pool = createDatabase(url);
   await migrate(pool);
   await migrate(pool);
-  const actor = {id:'integration-writer',active:true,owner:true,grants:[],delegation:[]};
+  const actor = {id:'integration-writer',active:true,owner:false,grants:['create','edit','submit','review','publish','unpublish','delete'].map(action=>({permission:`content.${action}`,categories:['jobs'],ownership:'any'})),delegation:[]};
   const reviewer = {...actor,id:'integration-reviewer'};
   const notice = await createNotice(pool,actor,{category:'jobs',slug:`test-${Date.now()}`,content:{titleEn:'Test notice',summary:'Integration test',sourceUrl:'https://example.com/source',officialUrl:'https://example.com'}});
   t.after(async () => {
