@@ -18,9 +18,10 @@ async function CategoryListing({
   category: Category;
   searchParams: SearchParamsPromise;
 }) {
-  const posts = await getPublicPosts(category);
   const query = queryFromSearchParams(await searchParams);
-  const filtered = sortPosts(filterPosts(posts, { ...query, category }), query.sort);
+  const posts = await getPublicPosts(category, undefined, undefined, query.q);
+  const matches = filterPosts(posts, { ...query, category, q: undefined });
+  const filtered = query.sort || !query.q ? sortPosts(matches, query.sort) : matches;
   const paged = paginate(filtered, query.page ?? 1);
   return (
     <ListingPage

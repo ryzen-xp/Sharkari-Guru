@@ -59,7 +59,7 @@ export function HomeView({
         <div className="grid min-w-0 items-start gap-4 px-4 md:grid-cols-2 xl:grid-cols-3">
           <PostColumn id="updates-jobs" titleKey="latestJobs" href="/jobs" posts={jobs} />
           <PostColumn titleKey="latestResults" href="/results" posts={results} />
-          {(["yojana", "admit-card", "answer-key", "admission", "documents", "10th-iti", "syllabus"] satisfies PortalCategory[]).map((category) => (
+          {(["admit-card", "answer-key", "admission", "10th-iti", "yojana", "documents", "syllabus"] satisfies PortalCategory[]).map((category) => (
             <PortalColumn key={category} category={category} entries={[...portalPosts.filter(post => post.category === category).map(post => ({ title: post.titleEn, titleHi: post.titleHi, href: `/${post.category}/${post.slug}`, detailPath: `/${post.category}/${post.slug}`, source: "Sharkari Guru" })), ...portalUpdates.groups[category].filter(entry => !portalPosts.some(post => `/${post.category}/${post.slug}` === ("detailPath" in entry ? entry.detailPath : entry.href)))]} fetchedAt={portalPosts.find(post => post.category === category)?.publishedAt ?? portalUpdates.fetchedAt} />
           ))}
         </div>

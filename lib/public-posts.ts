@@ -47,7 +47,7 @@ export function toPublicPost(notice: PublishedNotice): Post {
 }
 
 // Cache public responses across requests; refresh stale content in the background after 60 seconds.
-export const getPublicPosts = cache(async (category?: Category, slug?: string, limit?: number): Promise<Post[]> => {
+export const getPublicPosts = cache(async (category?: Category, slug?: string, limit?: number, search?: string): Promise<Post[]> => {
   const origin = process.env.API_ORIGIN;
   if (!origin) return [];
   const posts: Post[] = [];
@@ -58,11 +58,12 @@ export const getPublicPosts = cache(async (category?: Category, slug?: string, l
     url.searchParams.set('offset', String(offset));
     if (category) url.searchParams.set('category', category);
     if (slug) url.searchParams.set('slug', slug);
+    if (search) url.searchParams.set('q', search.slice(0, 200));
     const response = await fetch(url, { next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Published posts are temporarily unavailable. Please try again.');
     const { items } = await response.json() as { items: PublishedNotice[] };
     posts.push(...items.filter(item => CATEGORIES.includes(item.category)).map(toPublicPost));
     if (items.length < pageSize || (limit !== undefined && posts.length >= limit)) break;
   }
-  return posts.sort(sortByPublished).slice(0, limit);
+  return (search ? posts : posts.sort(sortByPublished)).slice(0, limit);
 });

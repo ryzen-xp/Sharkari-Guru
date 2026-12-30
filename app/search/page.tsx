@@ -13,9 +13,11 @@ async function SearchResults({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const posts = await getPublicPosts();
   const query = queryFromSearchParams(await searchParams);
-  const filtered = sortPosts(filterPosts(posts, query), query.sort);
+  const posts = await getPublicPosts(query.category, undefined, undefined, query.q);
+  // Preserve the API's relevance order unless a date sort was explicitly selected.
+  const matches = filterPosts(posts, { ...query, q: undefined });
+  const filtered = query.sort || !query.q ? sortPosts(matches, query.sort) : matches;
   const paged = paginate(filtered, query.page ?? 1);
   return (
     <ListingPage

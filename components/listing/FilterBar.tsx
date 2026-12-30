@@ -59,7 +59,8 @@ export function FilterBar({ query, showCategory = false, lockedCategory }: { que
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-navy-100 px-4 py-3 sm:px-5 dark:border-navy-800">
         <span className="text-xs text-navy-500 dark:text-navy-300">{t("sortBy")}</span>
-        <ToggleGroup.Root type="single" value={selected.sort ?? "recent"} disabled={pending} onValueChange={value => { if (value) update("sort", value === "recent" ? "" : value); }} aria-label={t("sortBy")} className="flex flex-wrap gap-1">
+        <ToggleGroup.Root type="single" value={selected.sort ?? (query.q ? "relevance" : "recent")} disabled={pending} onValueChange={value => { if (value) update("sort", value === "relevance" || (value === "recent" && !query.q) ? "" : value); }} aria-label={t("sortBy")} className="flex flex-wrap gap-1">
+          {query.q ? <ToggleGroup.Item value="relevance" className="min-h-10 rounded-md px-3 py-2 text-xs font-medium text-navy-500 transition-colors hover:bg-navy-50 data-[state=on]:bg-navy-100 data-[state=on]:text-navy-900 sm:text-sm dark:text-navy-300 dark:hover:bg-navy-800 dark:data-[state=on]:bg-navy-800 dark:data-[state=on]:text-white">{t("sortRelevance")}</ToggleGroup.Item> : null}
           {SORT_OPTIONS.map(sort => <ToggleGroup.Item key={sort} value={sort} className="min-h-10 rounded-md px-3 py-2 text-xs font-medium text-navy-500 transition-colors hover:bg-navy-50 data-[state=on]:bg-navy-100 data-[state=on]:text-navy-900 sm:text-sm dark:text-navy-300 dark:hover:bg-navy-800 dark:data-[state=on]:bg-navy-800 dark:data-[state=on]:text-white">{t(sortLabels[sort])}</ToggleGroup.Item>)}
         </ToggleGroup.Root>
         <span role="status" className="ml-auto inline-flex items-center gap-2 text-xs text-navy-500 dark:text-navy-300">{pending ? <><Spinner />Updating…</> : null}</span>

@@ -5,6 +5,7 @@ import { fromNodeHeaders } from 'better-auth/node';
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import type { Auth } from './auth.ts';
+import { searchNotices, type NoticeQuery } from './search.ts';
 
 export async function registerRoutes(app: FastifyInstance, pool: pg.Pool, auth: Auth, origin: string) {
   app.route({
@@ -45,15 +46,10 @@ export async function registerRoutes(app: FastifyInstance, pool: pg.Pool, auth: 
   });
   app.get('/api/v1/notices', {
     schema:{querystring:{type:'object',additionalProperties:false,properties:{
-      category:{type:'string',maxLength:40},slug:{type:'string',maxLength:180},offset:{type:'integer',minimum:0,default:0},limit:{type:'integer',minimum:1,maximum:100,default:20},
+      q:{type:'string',maxLength:200},category:{type:'string',maxLength:40},slug:{type:'string',maxLength:180},offset:{type:'integer',minimum:0,default:0},limit:{type:'integer',minimum:1,maximum:100,default:20},
     }}},
   }, async request => {
-    const query = request.query as {category?:string;slug?:string;limit:number;offset:number};
-    const {rows} = await pool.query(`SELECT n.id,n.category,n.slug,n.updated_at,n.published_at,n.created_at,r.content
-      FROM notices n JOIN revisions r ON r.id=n.published_revision
-      WHERE NOT n.archived AND ($1::text IS NULL OR n.category=$1) AND ($4::text IS NULL OR n.slug=$4)
-      ORDER BY n.published_at DESC,n.created_at DESC,n.id LIMIT $2 OFFSET $3`,[query.category??null,query.limit,query.offset,query.slug??null]);
-    return {items:rows};
+    return {items: await searchNotices(pool, request.query as NoticeQuery)};
   });
   app.get('/api/v1/notices/:id', {
     schema:{params:{type:'object',required:['id'],properties:{id:{type:'string',format:'uuid'}}}},
